@@ -11,6 +11,7 @@ mod ID `gastrolithicguerk` now (earlier 1.7.10 test versions used `minecraftrequ
 - Support for Tinkers' Construct, IndustrialCraft 2, Mekanism, Thermal Expansion, Ender IO, Applied Energistics 2 and
   Railcraft (see the README).
 - Food Leech is shown like the vanilla attributes in the tooltip: `+1 Food Leech` below `+5 Attack Damage`.
+- A logo in the mod list: the Guerk Ingot.
 
 ### Changed because 1.7.10 lacks something
 
