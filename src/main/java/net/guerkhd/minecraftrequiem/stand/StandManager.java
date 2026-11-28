@@ -53,7 +53,7 @@ public class StandManager
     }
 
     /**
-     * Called every tick: Magicians Red's fire resistance lasts as long as the stand is summoned.
+     * Called every tick: Magician's Red's fire resistance lasts as long as the stand is summoned.
      * 1.19 only gave it once when summoning, so it was gone after 30 minutes, after drinking milk and after dying.
      */
     public static void keepStandEffects(EntityPlayerMP player, PlayerStand stand)

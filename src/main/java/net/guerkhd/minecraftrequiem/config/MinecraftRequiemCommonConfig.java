@@ -44,22 +44,22 @@ public class MinecraftRequiemCommonConfig
         config.load();
 
         config.setCategoryComment(COSTS, "Stand ability costs");
-        THE_WORLD_COST = config.getInt("theWorldCost", COSTS, 6, 0, 20, "How much food the The World teleport costs.");
-        D4C_COST = config.getInt("d4cCost", COSTS, 17, 0, 20, "How much food D4Cs dimensional teleport costs.");
-        MAGICIANS_RED_COST = config.getInt("fireballCost", COSTS, 5, 0, 20, "How much food Magicians Reds fireball costs.");
-        C_MOON_COST = config.getInt("cMoonCost", COSTS, 7, 0, 20, "How much food C-Moons gravity reversal costs.");
-        WEATHER_REPORT_COST = config.getInt("weatherReportCost", COSTS, 6, 0, 20, "How much food Weather Reports weather control costs.");
-        ECHOS_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food Echos weight increase costs.");
-        KILLER_QUEEN_COST = config.getInt("bombCost", COSTS, 7, 0, 20, "How much food Killer Queens bomb costs.");
-        KING_CRIMSON_COST = config.getInt("epitaphCost", COSTS, 9, 0, 20, "How much food King Crimsons precognition costs.");
-        GREEN_DAY_COST = config.getInt("greenDayCost", COSTS, 12, 0, 20, "How much food Green Days fungus costs.");
+        THE_WORLD_COST = config.getInt("theWorldCost", COSTS, 6, 0, 20, "How much food The World's teleport costs.");
+        D4C_COST = config.getInt("d4cCost", COSTS, 17, 0, 20, "How much food D4C's dimension jump costs (outside the overworld; in it, D4C teleports for theWorldCost).");
+        MAGICIANS_RED_COST = config.getInt("fireballCost", COSTS, 5, 0, 20, "How much food Magician's Red's fireball costs.");
+        C_MOON_COST = config.getInt("cMoonCost", COSTS, 7, 0, 20, "How much food C-Moon's gravity reversal costs.");
+        WEATHER_REPORT_COST = config.getInt("weatherReportCost", COSTS, 6, 0, 20, "How much food Weather Report's weather control costs.");
+        ECHOS_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food each hit with Echoes Act 3 (3 Freeze) costs.");
+        KILLER_QUEEN_COST = config.getInt("bombCost", COSTS, 7, 0, 20, "How much food detonating Killer Queen's bombs costs.");
+        KING_CRIMSON_COST = config.getInt("epitaphCost", COSTS, 9, 0, 20, "How much food King Crimson's Epitaph costs.");
+        GREEN_DAY_COST = config.getInt("greenDayCost", COSTS, 12, 0, 20, "How much food Green Day's mold costs.");
 
-        config.setCategoryComment(KILLER_QUEEN, "Killer Queens bombs blockinteraction");
+        config.setCategoryComment(KILLER_QUEEN, "Block damage from Killer Queen's explosions");
         BOMB_DESTRUCTION = blockInteraction(config.getString("firstBombBlockDamage", KILLER_QUEEN, "NONE",
-                "If Killer Queens bomb does block damage. NONE = no block damage, BREAK = blocks drop as items, DESTROY = blocks drop like TNT.",
+                "How Killer Queen's bombs damage blocks. NONE = no block damage, BREAK = blocks drop as items, DESTROY = blocks drop like TNT.",
                 BLOCK_INTERACTIONS), ModExplosion.BlockInteraction.NONE);
         HEART_ATTACK_DESTRUCTION = blockInteraction(config.getString("secondBombBlockDamage", KILLER_QUEEN, "BREAK",
-                "If Killer Queens Sheer Heart Attack does block damage. NONE = no block damage, BREAK = blocks drop as items, DESTROY = blocks drop like TNT.",
+                "How Sheer Heart Attack damages blocks. NONE = no block damage, BREAK = blocks drop as items, DESTROY = blocks drop like TNT.",
                 BLOCK_INTERACTIONS), ModExplosion.BlockInteraction.BREAK);
 
         config.setCategoryComment(POTIONS, "Potion IDs for the custom effects. Must be below 128 and identical on client and server.\n"

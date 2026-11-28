@@ -61,7 +61,7 @@ public class StandHudOverlay
         StandType standType = StandType.byId(ClientStandData.getStandID());
 
         int textX = x;
-        if(standType.hasStandEntity()) // Highway To Hell has no body and so no face
+        if(standType.hasStandEntity()) // Highway to Hell has no body and so no face
         {
             drawHead(mc, standType, x, y + 1);
             textX += HEAD_SIZE + 4;

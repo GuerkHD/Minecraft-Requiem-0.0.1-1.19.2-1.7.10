@@ -1,6 +1,6 @@
 item.minecraftrequiem.stand_arrow.name=Standpfeil
 item.minecraftrequiem.requiem_arrow.name=Requiem-Pfeil
-item.minecraftrequiem.stand_arrow_tip.name=Stand-Pfeilspitze
+item.minecraftrequiem.stand_arrow_tip.name=Standpfeilspitze
 item.minecraftrequiem.requiem_arrow_tip.name=Requiem-Pfeilspitze
 item.minecraftrequiem.remover_arrow.name=Stand-Entferner-Pfeil
 
@@ -18,6 +18,6 @@ effect.minecraftrequiem.bomb=Bombe
 effect.minecraftrequiem.epitaph=Epitaph
 effect.minecraftrequiem.green_day=Green Day
 effect.minecraftrequiem.three_freeze=Three Freeze
-effect.minecraftrequiem.levitation=Schweben
+effect.minecraftrequiem.levitation=Schwebekraft
 
 itemGroup.minecraftrequiemtab=Minecraft Requiem
