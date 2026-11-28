@@ -163,13 +163,18 @@ public class EntityStand extends EntityLiving
     }
 
     /**
-     * A see-through stand is drawn in Forge's second entity pass, after water and glass. In the first pass it would hide
-     * the water behind it, because its depth is already written when the water is drawn.
+     * See-through stands (and Sheer Heart Attack) are drawn in Forge's second entity pass, after water and glass.
+     * In the first pass they would hide the water behind them, because their depth is already written when it's drawn.
      */
+    public static int renderPass()
+    {
+        return MinecraftRequiemCommonConfig.STAND_OPACITY < 1f ? 1 : 0;
+    }
+
     @Override
     public boolean shouldRenderInPass(int pass)
     {
-        return pass == (MinecraftRequiemCommonConfig.STAND_OPACITY < 1f ? 1 : 0);
+        return pass == renderPass();
     }
 
     @Override

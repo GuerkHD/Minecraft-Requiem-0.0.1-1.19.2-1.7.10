@@ -56,6 +56,12 @@ public class EntitySheerHeartAttack extends EntityLiving
     }
 
     @Override
+    public boolean shouldRenderInPass(int pass)
+    {
+        return pass == EntityStand.renderPass(); // see-through like the stands
+    }
+
+    @Override
     public boolean isEntityInvulnerable()
     {
         return true;
