@@ -10,6 +10,7 @@ public class MinecraftRequiemCommonConfig
     private static final String COSTS = "stand_ability_costs";
     private static final String KILLER_QUEEN = "killer_queen_bombs";
     private static final String POTIONS = "potion_ids";
+    private static final String STANDS = "stands";
 
     private static final String[] BLOCK_INTERACTIONS = {"NONE", "BREAK", "DESTROY"};
 
@@ -33,6 +34,9 @@ public class MinecraftRequiemCommonConfig
     public static int THREE_FREEZE_ID = 73;
     public static int EPITAPH_ID = 74;
     public static int LEVITATION_ID = 76;
+
+    public static boolean ONLY_STAND_USERS_SEE_STANDS = true;
+    public static float STAND_OPACITY = 0.5f;
 
     public static void load(File file)
     {
@@ -67,6 +71,12 @@ public class MinecraftRequiemCommonConfig
         EPITAPH_ID = config.getInt("epitaph", POTIONS, 74, 24, 127, "");
         LEVITATION_ID = config.getInt("levitation", POTIONS, 76, 24, 127,
                 "Levitation does not exist in 1.7.10, so C-Moon brings its own.");
+
+        config.setCategoryComment(STANDS, "How stands are shown");
+        ONLY_STAND_USERS_SEE_STANDS = config.getBoolean("onlyStandUsersSeeStands", STANDS, true,
+                "Server setting: players without a stand can't see stands, like in the series. The server sends it to every client that joins.");
+        STAND_OPACITY = (float) config.get(STANDS, "standOpacity", 0.5,
+                "Client setting: how solid stands are drawn. 1.0 = solid, 0.5 = half transparent.", 0.1, 1.0).getDouble(0.5);
 
         if(config.hasChanged()) config.save();
     }
