@@ -45,7 +45,7 @@ public class ModItems
         REQUIEM_ARROW = register("requiem_arrow", new RequiemArrowItem().setMaxStackSize(1));
         STAND_ARROW_TIP = register("stand_arrow_tip", new Item().setMaxStackSize(1));
         REQUIEM_ARROW_TIP = register("requiem_arrow_tip", new Item().setMaxStackSize(1));
-        REMOVER_ARROW = register("remover_arrow", new StandRemoveArrowItem().setMaxStackSize(1));
+        REMOVER_ARROW = register("remover_arrow", new StandRemoverArrowItem().setMaxStackSize(1));
 
         GUERK_SWORD = register("guerk_sword", new ItemSword(Item.ToolMaterial.STONE));
         GUERK_PICKAXE = register("guerk_pickaxe", new ModPickaxeItem(Item.ToolMaterial.STONE));

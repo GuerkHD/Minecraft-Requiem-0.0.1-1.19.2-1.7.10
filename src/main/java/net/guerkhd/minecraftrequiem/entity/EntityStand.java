@@ -32,6 +32,8 @@ public class EntityStand extends EntityLiving
         setSize(0.6F, 1.8F);
         this.isImmuneToFire = true;
         this.noClip = false;
+        // Highway to Hell is drawn above the hitbox; don't let it vanish at the screen edge.
+        this.ignoreFrustumCheck = true;
     }
 
     public EntityStand(World level, EntityPlayer owner, StandType standType)

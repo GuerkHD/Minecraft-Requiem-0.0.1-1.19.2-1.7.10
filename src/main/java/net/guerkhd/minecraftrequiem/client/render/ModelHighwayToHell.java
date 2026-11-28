@@ -10,7 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 /**
  * Highway to Hell as in the series: four protrusions with small propellers on their ends, purple. Here they grow out
- * of a small bulb that floats at its user's shoulder, held up by the spinning propellers (neighbours turn opposite
+ * of a small bulb that floats behind and a bit above its user's head, held up by the spinning propellers (neighbours turn opposite
  * ways, like a quadcopter's).
  * Living entity models are drawn with y = 24 at the ground, -y is up; the texture is 64x64 (tools/stand_textures.py),
  * its bottom right 16x16 corner is the HUD icon.
@@ -22,6 +22,10 @@ public class ModelHighwayToHell extends ModelBase
     private static final float BLADE_PITCH = 0.35F;
     private static final float SPIN = 1.1F;           // radians per tick, a bit over 3 turns a second
     private static final float BOB = 0.8F;            // up and down, in model pixels
+    private static final float SIZE = 0.6F;           // drawn smaller than it is built
+    private static final float BULB_Y = 12F;          // the bulb's middle in the parts below
+    private static final float HOVER_Y = -6F;         // where the bulb is drawn: 24 - HOVER_Y = 30 pixels above the
+                                                      // entity, which floats half a block up, so a bit above its user's head
 
     private final ModelRenderer bulb;
     private final ModelRenderer[] stalks = new ModelRenderer[4];
@@ -32,8 +36,7 @@ public class ModelHighwayToHell extends ModelBase
         textureWidth = 64;
         textureHeight = 64;
 
-        // The bulb, rounded off with a smaller plate above and below. Its middle is 0.75 blocks above the entity,
-        // which floats half a block above the ground like every stand: shoulder height.
+        // The bulb, rounded off with a smaller plate above and below.
         bulb = new ModelRenderer(this, 0, 0);
         bulb.addBox(-3F, 9F, -3F, 6, 6, 6);
         ModelRenderer top = new ModelRenderer(this, 0, 12);
@@ -98,7 +101,9 @@ public class ModelHighwayToHell extends ModelBase
         setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, entity);
 
         GL11.glPushMatrix();
-        GL11.glTranslatef(0F, MathHelper.sin(ageInTicks * 0.1F) * BOB * scale, 0F);
+        GL11.glTranslatef(0F, (HOVER_Y + MathHelper.sin(ageInTicks * 0.1F) * BOB) * scale, 0F);
+        GL11.glScalef(SIZE, SIZE, SIZE);
+        GL11.glTranslatef(0F, -BULB_Y * scale, 0F);
         bulb.render(scale);
         for(ModelRenderer stalk : stalks) stalk.render(scale);
         GL11.glPopMatrix();
