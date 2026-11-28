@@ -11,7 +11,7 @@ import net.minecraft.world.World;
  * Crafted from a Requiem Arrow and a Milk Bucket.
  * Used up when it removes a stand; otherwise a Requiem Arrow and one Remover Arrow would allow endless free rerolls.
  */
-public class StandRemoveArrowItem extends Item
+public class StandRemoverArrowItem extends Item
 {
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World level, EntityPlayer player)
