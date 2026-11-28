@@ -95,8 +95,8 @@ The Tinkers' material ID (default 218) can be changed in `config/minecraftrequie
 - While a stand is summoned, the top left corner shows its head, its name and what the ability key costs, as hunger
   shanks. They turn grey while there isn't enough food and flash red when the ability fails for that reason.
   The costs are the server's, not the ones in the client's own config.
-- Stands are drawn half transparent and, like in the series, only for players who have a stand themselves.
-  Both can be changed in `config/minecraftrequiem-common.cfg`, category `stands`: `onlyStandUsersSeeStands` on the
+- Stands and Killer Queen's Sheer Heart Attack are drawn half transparent, and stands are, like in the series,
+  only shown to players who have a stand themselves. Both can be changed in `config/minecraftrequiem-common.cfg`, category `stands`: `onlyStandUsersSeeStands` on the
   server (it's sent to every client that joins), `standOpacity` on each client (1.0 = solid).
 - Green Day's effect shows green particles.
 
