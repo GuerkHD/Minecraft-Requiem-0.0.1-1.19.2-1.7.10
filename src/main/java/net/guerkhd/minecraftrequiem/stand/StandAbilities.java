@@ -140,21 +140,12 @@ public class StandAbilities
                     standSound(level, player, standType, false);
                 }
                 break;
-            case ECHOS:
+            case ECHOES:
                 // Act 3 works on hit, see ModEvents.
                 break;
             case HIGHWAY_TO_HELL:
                 // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
-                ItemStack held = player.getHeldItem();
-
-                if(held != null && (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool))
-                {
-                    player.attackEntityFrom(DamageSource.causePlayerDamage(player), getAttackDamage(held) + 1f);
-                }
-                else
-                {
-                    player.attackEntityFrom(DamageSource.causePlayerDamage(player), 1f);
-                }
+                player.attackEntityFrom(DamageSource.causePlayerDamage(player), highwayToHellDamage(player.getHeldItem()));
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST;
@@ -277,6 +268,16 @@ public class StandAbilities
         fireball.motionZ = view.zCoord * 3;
         fireball.velocityChanged = true;
         level.spawnEntityInWorld(fireball);
+    }
+
+    /**
+     * What Highway to Hell's ability deals to its user, and so to the target: a sword's or tool's attack damage + 1,
+     * or 1 with anything else in hand. The HUD shows it as hearts.
+     */
+    public static float highwayToHellDamage(ItemStack held)
+    {
+        if(held != null && (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool)) return getAttackDamage(held) + 1f;
+        return 1f;
     }
 
     /**

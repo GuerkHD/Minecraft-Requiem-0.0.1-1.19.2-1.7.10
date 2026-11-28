@@ -1,9 +1,9 @@
 """
-Generates the stand skins (64x64: classic 64x32 biped layout on top, extra model parts below) and the
-Sheer Heart Attack texture, plus preview sheets.
+Generates the stand skins (64x64: classic 64x32 biped layout on top, extra model parts below), the Highway to Hell
+and Sheer Heart Attack textures, plus preview sheets.
 
 usage: python3 tools/stand_textures.py src/main/resources/assets/minecraftrequiem/textures/entity <preview dir>
-(on the split branch: stands/src/main/resources/...). Needs Pillow. Each stand is a palette plus small pixel grids.
+Needs Pillow. Each stand is a palette plus small pixel grids.
 """
 import random
 import sys
@@ -136,7 +136,8 @@ STANDS = {
         arm=['LWWL', 'WWWW', 'LWWL', 'LLLL', 'LLLL', 'LWLL', 'WWWL', 'LWLL', 'BBBB', 'LLLL', 'WLLW', 'LLLL'],
         leg=['LLLL', 'LWWL', 'WWWW', 'LWWL', 'LLLL', 'LLLL', 'LLWL', 'LWWW', 'LLWL', 'BBBB', 'LLLL', 'LLLL'],
     ),
-    'echos': dict(
+    'echoes': dict(
+        seed=530,  # the shading noise of the skin from before the rename (it was called 'echos')
         palette={'G': '#6BBF3F', 'D': '#2F6A23', 'W': '#F5F5F5', 'P': '#E879A8', 'k': '#141414', 'Y': '#EAD24A'},
         base='G',
         head_front=['DDDDDDDD', 'DGGGGGGD', 'GYYGGYYG', 'GYkGGkYG', 'GGGGGGGG', 'GGkkkkGG', 'DGGGGGGD', 'DDGGGGDD'],
@@ -201,7 +202,7 @@ STANDS = {
 
 def make_stand(name, s):
     img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
-    p = Painter(img, s['palette'], sum(map(ord, name)))
+    p = Painter(img, s['palette'], s.get('seed', sum(map(ord, name))))
     b = s['base']
 
     # Head: addBox(-4, -8, -4, 8, 8, 8) at (0, 0)
@@ -259,6 +260,66 @@ def make_sheer_heart_attack():
     return img
 
 
+# --- Highway to Hell: a bulb with four propeller-tipped stalks, see ModelHighwayToHell ---
+HTH_PALETTE = {'K': '#2B0F42', 'D': '#6A2C99', 'P': '#8E44C8', 'p': '#A660DA', 'L': '#C99AEB',
+               'W': '#D9B6F5', 'w': '#A86ED8'}
+
+# The HUD icon (16x16 at 48, 48), the stand seen from the front. Left half; the right half is its mirror image.
+# It gets a dark outline (outlined), like item sprites, so it reads in front of sky and stone alike.
+HTH_ICON_LEFT = [
+    '........',
+    '..wWDWw.',
+    '....P...',
+    '.....P..',
+    '...W.P..',
+    '..D...P.',
+    '.w.P..P.',
+    '....P.pL',
+    '.....pLL',
+    '....PpLL',
+    '....PpLp',
+    '....PPpP',
+    '....DPPP',
+    '.....DDP',
+    '......DD',
+    '........',
+]
+
+
+def outlined(rows):
+    """Every empty pixel next to a filled one (not diagonally) becomes the darkest colour."""
+    h, w = len(rows), len(rows[0])
+    filled = lambda x, y: 0 <= x < w and 0 <= y < h and rows[y][x] != '.'
+    return [''.join(rows[y][x] if filled(x, y) else
+                    ('K' if any(filled(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) else '.')
+                    for x in range(w)) for y in range(h)]
+
+
+def make_highway_to_hell():
+    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    p = Painter(img, HTH_PALETTE, 666)
+    side = ['pLppLp', 'PpPPpP', 'PDPPDP', 'PDPPDP', 'DPDDPD', 'DDKKDD']
+    # Bulb: addBox(-3, 9, -3, 6, 6, 6) at (0, 0); the four stalks come out of the dark spots on top
+    p.box(0, 0, 6, 6, 6, ['pppppp', 'pKLLKp', 'pLLLLp', 'pLLLLp', 'pKLLKp', 'pppppp'],
+          ['DDDDDD', 'DDDDDD', 'DDKKDD', 'DDKKDD', 'DDDDDD', 'DDDDDD'], side, side, side, side)
+    # Plate on top: addBox(-2, 8, -2, 4, 1, 4) at (0, 12); plate below: addBox(-2, 15, -2, 4, 1, 4) at (16, 12)
+    p.box(0, 12, 4, 1, 4, ['LLLL', 'LLLL', 'LLLL', 'LLLL'], 'p', 'p', 'p', 'p', 'p')
+    p.box(16, 12, 4, 1, 4, 'D', ['DDDD', 'DKKD', 'DKKD', 'DDDD'], 'D', 'D', 'D', 'D')
+    # Stalk: addBox(-0.5, -7, -0.5, 1, 7, 1) at (24, 0), tip first; ringed like the series' protrusions
+    stalk = ['P', 'P', 'D', 'P', 'P', 'D', 'P']
+    p.box(24, 0, 1, 7, 1, 'P', 'P', stalk, stalk, stalk, stalk)
+    # Knob at the tip: addBox(-1, -9, -1, 2, 2, 2) at (28, 0)
+    p.box(28, 0, 2, 2, 2, 'L', 'D', ['pL', 'DP'], ['Lp', 'PD'], ['pL', 'DP'], ['Lp', 'PD'])
+    # Propeller hub: addBox(-0.5, -2, -0.5, 1, 2, 1) at (36, 0)
+    p.box(36, 0, 1, 2, 1, 'K', 'K', 'K', 'K', 'K', 'K')
+    # Blade: addBox(x, -0.5, -1, 3, 1, 2) at (40, 0), light leading edge
+    p.box(40, 0, 3, 1, 2, ['WWW', 'www'], ['www', 'www'], 'w', ['WWW'], 'w', ['www'])
+    icon = outlined([row + row[::-1] for row in HTH_ICON_LEFT])
+    p.face(48, 48, 16, 16, icon)
+    img.save(f'{OUT}/stand/highway_to_hell.png')
+    return img
+
+
 if __name__ == '__main__':
     import os
     os.makedirs(f'{OUT}/stand', exist_ok=True)
@@ -272,5 +333,12 @@ if __name__ == '__main__':
         draw.text((i * 180 + 8, 8), name.replace('_', ' ').title(), fill=(255, 255, 255, 255))
         sheet.paste(skin.resize((128, 128), Image.NEAREST), (i * 180 + 25, 230))
     sheet.save(f'{PREVIEW}/stands_preview.png')
+    hth = make_highway_to_hell()
+    hth.resize((256, 256), Image.NEAREST).save(f'{PREVIEW}/hth_texture.png')
+    icon = Image.new('RGBA', (272, 136), (120, 167, 255, 255))
+    icon.paste((60, 60, 60, 255), (136, 0, 272, 136))
+    for x in (4, 140):
+        icon.paste(hth.crop((48, 48, 64, 64)).resize((128, 128), Image.NEAREST), (x, 4), hth.crop((48, 48, 64, 64)).resize((128, 128), Image.NEAREST))
+    icon.save(f'{PREVIEW}/hth_icon.png')
     make_sheer_heart_attack().resize((256, 128), Image.NEAREST).save(f'{PREVIEW}/sha_texture.png')
     print('ok', names)

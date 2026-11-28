@@ -97,7 +97,7 @@ public class ModTickEvents
 
     private static void refreshThreeFreeze(EntityPlayer player, PlayerStand stand)
     {
-        if(stand.getStandType() == StandType.ECHOS && stand.getStandActive())
+        if(stand.getStandType() == StandType.ECHOES && stand.getStandActive())
         {
             List<EntityLivingBase> list = player.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, player.boundingBox.expand(5, 5, 5));
             list.remove(player);

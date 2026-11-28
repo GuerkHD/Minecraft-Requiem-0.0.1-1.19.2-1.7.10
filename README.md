@@ -44,4 +44,4 @@ the potion IDs (70-76), Guerk Ore spawn and the Tinkers' Construct material ID (
 The jar ends up in `build/libs/` (the `-dev` jar is for development only). The build uses
 [RetroFuturaGradle](https://github.com/GTNewHorizons/RetroFuturaGradle) and downloads a Java 8 JDK by itself if needed.
 `./gradlew runClient` starts a development client. `tools/guerk_palette.py` checks the Guerk textures against the
-ingot's five colors and generates Molten Guerk, `tools/stand_textures.py` draws the stand skins (both need Pillow).
+ingot's five colors and generates Molten Guerk, `tools/stand_textures.py` draws the stands and Sheer Heart Attack (both need Pillow).

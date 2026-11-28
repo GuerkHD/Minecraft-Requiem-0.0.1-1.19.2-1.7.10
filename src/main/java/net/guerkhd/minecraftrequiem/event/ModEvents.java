@@ -173,14 +173,14 @@ public class ModEvents
     {
         if(!(source instanceof EntityPlayerMP) || isStand(entity)) return;
         EntityPlayerMP player = (EntityPlayerMP) source;
-        if(getStandType(player) != StandType.ECHOS || !standIsActive(player)) return;
+        if(getStandType(player) != StandType.ECHOES || !standIsActive(player)) return;
 
         int food = player.getFoodStats().getFoodLevel();
 
-        if(food >= MinecraftRequiemCommonConfig.ECHOS_ACT_3_COST)
+        if(food >= MinecraftRequiemCommonConfig.ECHOES_ACT_3_COST)
         {
             entity.addPotionEffect(new PotionEffect(ModEffects.THREE_FREEZE.id, 20, 0));
-            if(StandManager.isSurvival(player)) StandManager.setFoodLevel(player, food - MinecraftRequiemCommonConfig.ECHOS_ACT_3_COST);
+            if(StandManager.isSurvival(player)) StandManager.setFoodLevel(player, food - MinecraftRequiemCommonConfig.ECHOES_ACT_3_COST);
             StandManager.playSound(entity.worldObj, player, ModSounds.THREE_FREEZE, 1f);
         }
         else

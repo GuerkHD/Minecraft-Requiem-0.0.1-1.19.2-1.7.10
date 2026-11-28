@@ -38,11 +38,13 @@ and fixes as the separate mods Gastrolithic Guerk 1.0.0 and Minecraft Requiem 1.
 
 - A HUD instead of chat messages: the summoned stand's head, name and ability cost in the top left corner, grey while
   there isn't enough food, flashing red when the ability fails for that reason. The costs shown are the server's.
+  Highway to Hell's cost is the damage its ability deals, shown as hearts, black if it would kill you.
 - Getting a stand shows a menacing ゴゴゴ in the stand's color. The Stand Remover Arrow takes the stand with a sound and
   2 hearts of magic damage. Without a stand, the summon key does nothing (1.19 wrote "Skill issue." into the chat).
-- Stands and Sheer Heart Attack are half transparent, and only players with a stand see stands. Both can be configured.
+- Stands and Sheer Heart Attack are half transparent, have no name tag, and only players with a stand see them.
+  Transparency and visibility can be configured. In 1.19 Sheer Heart Attack showed its name and everyone saw it.
 - Every stand has its own skin instead of dyed leather armor; D4C, Killer Queen and Magician's Red have ears, cat ears
-  or a beak.
+  or a beak. Highway to Hell, invisible in 1.19, is a purple bulb with four propeller-tipped stalks, as in the series.
 - The Stand Remover Arrow can be crafted: Requiem Arrow + milk bucket. It is used up when it removes a stand,
   otherwise one Requiem Arrow and one Remover Arrow would mean endless free rerolls.
 - Green Day's effect shows green particles.
@@ -82,5 +84,7 @@ and fixes as the separate mods Gastrolithic Guerk 1.0.0 and Minecraft Requiem 1.
   the attacker's view angle, down to landing inside it.
 - Green Day only ends its own poison when going back up (1.19 removed any poison), and going deeper makes the poison
   stronger right away instead of after the weaker one ran out.
+- Stand names are spelled as in the series: Magician's Red, Echoes Act 3, Highway to Hell and the effect 3 Freeze
+  (1.19: Magicians Red, Echos Act 3, Highway To Hell, Three Freeze).
 - Highway to Hell ignores stands and Sheer Heart Attack. In 1.19 another player's stand or Sheer Heart Attack, both
   invulnerable, could be the closest entity and swallow the damage.
