@@ -4,6 +4,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
+import net.guerkhd.minecraftrequiem.entity.EntitySheerHeartAttack;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandManager;
@@ -134,7 +135,8 @@ public class ModTickEvents
     }
 
     /**
-     * The closest living entity around the user, ignoring the user and stands.
+     * The closest living entity around the user, ignoring the user, stands and Sheer Heart Attack: none of them can be
+     * hurt, so Highway to Hell's damage would be lost on them.
      */
     static EntityLivingBase getClosest(EntityLivingBase user, double range)
     {
@@ -143,7 +145,7 @@ public class ModTickEvents
 
         for(EntityLivingBase livingEntity : list)
         {
-            if(livingEntity == user || ModEvents.isStand(livingEntity)) continue;
+            if(livingEntity == user || ModEvents.isStand(livingEntity) || livingEntity instanceof EntitySheerHeartAttack) continue;
 
             if(closest == null || livingEntity.getDistanceSqToEntity(user) < closest.getDistanceSqToEntity(user))
             {
