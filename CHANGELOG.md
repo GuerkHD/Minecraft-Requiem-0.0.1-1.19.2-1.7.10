@@ -1,0 +1,32 @@
+# Changelog
+
+## 1.0.0-1.7.10 (2026-11-28)
+
+First release for Minecraft 1.7.10 / Forge 10.13.4.1614. It is the Guerk part of the 1.19.2 version 1.0.2; the stands
+became their own mod, Minecraft Requiem. Worlds can't be carried over between Minecraft versions, and the items use the
+mod ID `gastrolithicguerk` now (earlier 1.7.10 test versions used `minecraftrequiem` and `guerk`).
+
+### New
+
+- Support for Tinkers' Construct, IndustrialCraft 2, Mekanism, Thermal Expansion, Ender IO, Applied Energistics 2 and
+  Railcraft (see the README).
+- Food Leech is shown like the vanilla attributes in the tooltip: `+1 Food Leech` below `+5 Attack Damage`.
+
+### Changed because 1.7.10 lacks something
+
+- **Deepslate** doesn't exist, so there is no Deepslate Guerk Ore.
+- **Ore generation:** the ore generates in every dimension that has stone (1.19: overworld biomes). Its height range
+  was squeezed from the 1.19 world height onto the 1.7.10 one.
+- **Raw ores** came in 1.17. Like iron and gold in 1.7.10, Guerk Ore drops itself (no Fortune bonus) and smelts into an
+  ingot. Raw Guerk is what ore crushers make out of it: 2 per ore, each smelting into an ingot.
+- **Blasting** doesn't exist, only the furnace recipes are left. Item tags became ore dictionary names.
+- **Enchanted golden apples** still have their vanilla recipe (8 gold blocks + apple), so the Edible Block of Gold and
+  its recipe were dropped.
+- **Potion IDs:** Constipation uses the configurable ID 75, because 1.7.10 has no effect registry.
+- The config is a Forge `.cfg` file, `config/gastrolithicguerk-common.cfg`.
+
+### Fixed 1.19 bugs
+
+- The ore config values are used. 1.19 always used the defaults.
+- Constipation is a harmful effect (1.19 registered it as beneficial, which matters for mods that cure bad effects),
+  and it also stops eating cake.

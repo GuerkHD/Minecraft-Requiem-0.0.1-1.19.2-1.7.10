@@ -3,7 +3,7 @@ plugins {
     id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 
-version = '0.3.0-1.7.10'
+version = '1.0.0-1.7.10'
 group = 'net.guerkhd.gastrolithicguerk'
 base {
     archivesName = 'gastrolithicguerk'
