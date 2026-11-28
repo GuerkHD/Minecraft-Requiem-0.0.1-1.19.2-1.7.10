@@ -39,7 +39,9 @@ public class EntityStand extends EntityLiving
         this(level);
 
         setOwnerName(owner.getCommandSenderName());
-        setPosition(owner.posX - 0.5, owner.boundingBox.minY + 0.5, owner.posZ - 0.5);
+        // Start on the spot behind the user: see followOwner for why the first move must not be needed.
+        Vec3 behind = behindSpot(owner, 0.5);
+        setPosition(behind.xCoord, behind.yCoord, behind.zCoord);
         rotationYaw = owner.rotationYaw;
         rotationYawHead = owner.rotationYawHead;
         renderYawOffset = owner.renderYawOffset;
@@ -109,6 +111,11 @@ public class EntityStand extends EntityLiving
         extinguish();
         motionX = motionY = motionZ = 0;
 
+        // The entity tracker swallows whatever an entity does in its first tick (EntityTrackerEntry only sends
+        // movement once ticks > 0) and later only sends relative moves, so a first-tick move would leave the stand
+        // misplaced on every client until the next forced teleport, up to 20 seconds later.
+        if(ticksExisted <= 1) return;
+
         Vec3 move = behindMove(owner, 0.5);
         moveEntity(move.xCoord, move.yCoord, move.zCoord);
 
@@ -125,12 +132,18 @@ public class EntityStand extends EntityLiving
      */
     private Vec3 behindMove(EntityPlayer target, double yOffset)
     {
+        Vec3 spot = behindSpot(target, yOffset);
+        return Vec3.createVectorHelper(spot.xCoord - posX, spot.yCoord - posY, spot.zCoord - posZ);
+    }
+
+    private static Vec3 behindSpot(EntityPlayer target, double yOffset)
+    {
         float yaw = target.rotationYaw * (float) Math.PI / 180F;
         double x = target.posX + MathHelper.sin(yaw) * 1.5;
         double y = target.boundingBox.minY + yOffset;
         double z = target.posZ - MathHelper.cos(yaw) * 1.5;
 
-        return Vec3.createVectorHelper(x - posX, y - posY, z - posZ);
+        return Vec3.createVectorHelper(x, y, z);
     }
 
     // --- Everything below turns this into a harmless prop (1.19: NoAI, NoGravity, Silent, Invulnerable). ---
