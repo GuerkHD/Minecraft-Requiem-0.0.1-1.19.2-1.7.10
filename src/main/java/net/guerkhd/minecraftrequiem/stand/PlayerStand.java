@@ -27,11 +27,11 @@ public class PlayerStand implements IExtendedEntityProperties
     private double maxY;
     //ID 0 = The World
     //ID 1 = D4C
-    //ID 2 = Magicians Red
+    //ID 2 = Magician's Red
     //ID 3 = C-Moon
     //ID 4 = Weather Report
-    //ID 5 = Echos Act 3
-    //ID 6 = Highway To Hell
+    //ID 5 = Echoes Act 3
+    //ID 6 = Highway to Hell
     //ID 7 = Killer Queen
     //ID 8 = King Crimson
     //ID 9 = Green Day

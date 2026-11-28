@@ -12,11 +12,11 @@ public enum StandType
     //                 HUD name          color
     THE_WORLD(        "The World",      EnumChatFormatting.GOLD),
     D4C(              "D4C",            EnumChatFormatting.BLUE),
-    MAGICIANS_RED(    "Magicians Red",  EnumChatFormatting.RED),
+    MAGICIANS_RED(    "Magician's Red",EnumChatFormatting.RED),
     C_MOON(           "C-Moon",         EnumChatFormatting.DARK_GREEN),
     WEATHER_REPORT(   "Weather Report", EnumChatFormatting.WHITE),
-    ECHOS(            "Echos Act 3",    EnumChatFormatting.GREEN),
-    HIGHWAY_TO_HELL(  "Highway To Hell",EnumChatFormatting.DARK_PURPLE), // no stand entity
+    ECHOS(            "Echoes Act 3",   EnumChatFormatting.GREEN),
+    HIGHWAY_TO_HELL(  "Highway to Hell",EnumChatFormatting.DARK_PURPLE), // no stand entity
     KILLER_QUEEN(     "Killer Queen",   EnumChatFormatting.LIGHT_PURPLE),
     KING_CRIMSON(     "King Crimson",   EnumChatFormatting.DARK_RED),
     GREEN_DAY(        "Green Day",      EnumChatFormatting.DARK_GREEN),
@@ -88,7 +88,7 @@ public enum StandType
     }
 
     /**
-     * Highway To Hell has no visible stand.
+     * Highway to Hell has no visible stand.
      */
     public boolean hasStandEntity()
     {
