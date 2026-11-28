@@ -19,7 +19,7 @@ public class MinecraftRequiemCommonConfig
     public static int MAGICIANS_RED_COST = 5;
     public static int C_MOON_COST = 7;
     public static int WEATHER_REPORT_COST = 6;
-    public static int ECHOS_ACT_3_COST = 12;
+    public static int ECHOES_ACT_3_COST = 12;
     public static int KILLER_QUEEN_COST = 7;
     public static int KING_CRIMSON_COST = 9;
     public static int GREEN_DAY_COST = 12;
@@ -49,7 +49,7 @@ public class MinecraftRequiemCommonConfig
         MAGICIANS_RED_COST = config.getInt("fireballCost", COSTS, 5, 0, 20, "How much food Magician's Red's fireball costs.");
         C_MOON_COST = config.getInt("cMoonCost", COSTS, 7, 0, 20, "How much food C-Moon's gravity reversal costs.");
         WEATHER_REPORT_COST = config.getInt("weatherReportCost", COSTS, 6, 0, 20, "How much food Weather Report's weather control costs.");
-        ECHOS_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food each hit with Echoes Act 3 (3 Freeze) costs.");
+        ECHOES_ACT_3_COST = config.getInt("act3Cost", COSTS, 12, 0, 20, "How much food each hit with Echoes Act 3 (3 Freeze) costs.");
         KILLER_QUEEN_COST = config.getInt("bombCost", COSTS, 7, 0, 20, "How much food detonating Killer Queen's bombs costs.");
         KING_CRIMSON_COST = config.getInt("epitaphCost", COSTS, 9, 0, 20, "How much food King Crimson's Epitaph costs.");
         GREEN_DAY_COST = config.getInt("greenDayCost", COSTS, 12, 0, 20, "How much food Green Day's mold costs.");
@@ -74,7 +74,7 @@ public class MinecraftRequiemCommonConfig
 
         config.setCategoryComment(STANDS, "How stands are shown");
         ONLY_STAND_USERS_SEE_STANDS = config.getBoolean("onlyStandUsersSeeStands", STANDS, true,
-                "Server setting: players without a stand can't see stands, like in the series. The server sends it to every client that joins.");
+                "Server setting: players without a stand can't see stands or Sheer Heart Attack, like in the series. The server sends it to every client that joins.");
         STAND_OPACITY = (float) config.get(STANDS, "standOpacity", 0.5,
                 "Client setting: how solid stands are drawn. 1.0 = solid, 0.5 = half transparent.", 0.1, 1.0).getDouble(0.5);
 

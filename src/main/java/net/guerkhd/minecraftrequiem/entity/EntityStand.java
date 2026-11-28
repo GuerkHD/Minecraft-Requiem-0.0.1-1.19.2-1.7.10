@@ -47,7 +47,7 @@ public class EntityStand extends EntityLiving
         renderYawOffset = owner.renderYawOffset;
 
         dataWatcher.updateObject(DATA_TYPE, standType.ordinal());
-        if(standType == StandType.ECHOS) setChild(true);
+        if(standType == StandType.ECHOES) setChild(true);
         setCanPickUpLoot(false);
     }
 

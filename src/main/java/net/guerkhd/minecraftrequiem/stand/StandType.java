@@ -15,8 +15,8 @@ public enum StandType
     MAGICIANS_RED(    "Magician's Red",EnumChatFormatting.RED),
     C_MOON(           "C-Moon",         EnumChatFormatting.DARK_GREEN),
     WEATHER_REPORT(   "Weather Report", EnumChatFormatting.WHITE),
-    ECHOS(            "Echoes Act 3",   EnumChatFormatting.GREEN),
-    HIGHWAY_TO_HELL(  "Highway to Hell",EnumChatFormatting.DARK_PURPLE), // no stand entity
+    ECHOES(            "Echoes Act 3",   EnumChatFormatting.GREEN),
+    HIGHWAY_TO_HELL(  "Highway to Hell",EnumChatFormatting.DARK_PURPLE),
     KILLER_QUEEN(     "Killer Queen",   EnumChatFormatting.LIGHT_PURPLE),
     KING_CRIMSON(     "King Crimson",   EnumChatFormatting.DARK_RED),
     GREEN_DAY(        "Green Day",      EnumChatFormatting.DARK_GREEN),
@@ -49,7 +49,7 @@ public enum StandType
     }
 
     /**
-     * The stand's skin, in the 64x64 player skin layout.
+     * The stand's skin, 64x64: the player skin layout, or for Highway to Hell its own (tools/stand_textures.py).
      */
     public String getSkinPath()
     {
@@ -68,8 +68,8 @@ public enum StandType
         costs[MAGICIANS_RED.ordinal()] = MinecraftRequiemCommonConfig.MAGICIANS_RED_COST;
         costs[C_MOON.ordinal()] = MinecraftRequiemCommonConfig.C_MOON_COST;
         costs[WEATHER_REPORT.ordinal()] = MinecraftRequiemCommonConfig.WEATHER_REPORT_COST;
-        costs[ECHOS.ordinal()] = MinecraftRequiemCommonConfig.ECHOS_ACT_3_COST;
-        costs[HIGHWAY_TO_HELL.ordinal()] = 0; // costs health, not food
+        costs[ECHOES.ordinal()] = MinecraftRequiemCommonConfig.ECHOES_ACT_3_COST;
+        costs[HIGHWAY_TO_HELL.ordinal()] = 0; // costs health, not food (StandAbilities.highwayToHellDamage)
         costs[KILLER_QUEEN.ordinal()] = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST;
         costs[KING_CRIMSON.ordinal()] = MinecraftRequiemCommonConfig.KING_CRIMSON_COST;
         costs[GREEN_DAY.ordinal()] = MinecraftRequiemCommonConfig.GREEN_DAY_COST;
@@ -87,10 +87,16 @@ public enum StandType
         return costs[ordinal()];
     }
 
-    /**
-     * Highway to Hell has no visible stand.
-     */
     public boolean hasStandEntity()
+    {
+        return this != UNKNOWN;
+    }
+
+    /**
+     * All stands but Highway to Hell have a player-shaped body (ModelStand) and a face for the HUD.
+     * Highway to Hell is four propellers on stalks (ModelHighwayToHell) with its own HUD icon.
+     */
+    public boolean isHumanoid()
     {
         return this != HIGHWAY_TO_HELL && this != UNKNOWN;
     }

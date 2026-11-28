@@ -10,18 +10,15 @@ import net.minecraft.world.World;
 /**
  * Killer Queen's second bomb. 1.19 used a baby turtle (NoAI, Silent, Invulnerable); turtles don't exist in 1.7.10.
  * It stays where it was placed and disappears once it no longer carries the Bomb effect.
+ * Part of Killer Queen, so only stand users see it (RenderSeeThrough), and it has no name tag.
  */
 public class EntitySheerHeartAttack extends EntityLiving
 {
-    public static final String NAME = "Sheer Heart Attack";
-
     public EntitySheerHeartAttack(World level)
     {
         super(level);
         setSize(0.5F, 0.5F);
         this.isImmuneToFire = true;
-        setCustomNameTag(NAME);
-        setAlwaysRenderNameTag(true);
     }
 
     @Override
@@ -69,6 +66,15 @@ public class EntitySheerHeartAttack extends EntityLiving
 
     @Override
     public boolean allowLeashing()
+    {
+        return false;
+    }
+
+    /**
+     * Like the stands it can't be hit or clicked, and arrows fly through it: no invisible wall for those who can't see it.
+     */
+    @Override
+    public boolean canBeCollidedWith()
     {
         return false;
     }

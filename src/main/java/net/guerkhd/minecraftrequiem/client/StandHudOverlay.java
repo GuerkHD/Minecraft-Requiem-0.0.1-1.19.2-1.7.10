@@ -3,12 +3,14 @@ package net.guerkhd.minecraftrequiem.client;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
+import net.guerkhd.minecraftrequiem.stand.StandAbilities;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
@@ -17,7 +19,8 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * The stand HUD. While a stand is summoned: its head, its name and what the ability key costs, in the top left corner.
+ * The stand HUD. While a stand is summoned: its head (Highway to Hell: its icon), its name and what the ability key costs,
+ * in the top left corner.
  * Right after the Stand Arrow: a menacing "go go go" in the middle of the screen.
  * Both replace the chat messages of the 1.19 version.
  */
@@ -25,7 +28,8 @@ import java.util.Random;
 public class StandHudOverlay
 {
     private static final int HEAD_SIZE = 16;   // the 8x8 face of the skin, doubled
-    private static final int ICON_SIZE = 9;    // vanilla hunger icon
+    private static final int STAND_ICON_UV = 48; // Highway to Hell: a 16x16 icon in the bottom right corner of its texture
+    private static final int ICON_SIZE = 9;    // vanilla hunger and heart icons
     private static final long FAILED_FLASH_MS = 1000;
 
     private static final String GO = "ゴ"; // katakana GO, the sound effect from the series
@@ -61,7 +65,7 @@ public class StandHudOverlay
         StandType standType = StandType.byId(ClientStandData.getStandID());
 
         int textX = x;
-        if(standType.hasStandEntity()) // Highway to Hell has no body and so no face
+        if(standType.hasStandEntity())
         {
             drawHead(mc, standType, x, y + 1);
             textX += HEAD_SIZE + 4;
@@ -70,12 +74,19 @@ public class StandHudOverlay
         // The color code has to come first, it resets bold.
         mc.fontRenderer.drawStringWithShadow(standType.getColor() + "" + EnumChatFormatting.BOLD + standType.getHudName(), textX, y, 0xFFFFFF);
 
+        if(standType == StandType.HIGHWAY_TO_HELL)
+        {
+            drawDamage(mc, textX, y + 10, StandAbilities.highwayToHellDamage(mc.thePlayer.getHeldItem()));
+            return;
+        }
+
         int cost = standType.getCost(ClientStandData.getCosts(), mc.thePlayer.dimension);
         if(cost > 0) drawCost(mc, textX, y + 10, cost, now);
     }
 
     /**
      * The face of the skin with the hat layer on top, like player heads in later versions' tab list.
+     * Highway to Hell has no face; its texture has an icon of the whole stand instead.
      */
     private static void drawHead(Minecraft mc, StandType standType, int x, int y)
     {
@@ -90,8 +101,40 @@ public class StandHudOverlay
         GL11.glColor4f(1f, 1f, 1f, 1f);
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        Gui.func_152125_a(x, y, 8, 8, 8, 8, HEAD_SIZE, HEAD_SIZE, 64, 64);  // face
-        Gui.func_152125_a(x, y, 40, 8, 8, 8, HEAD_SIZE, HEAD_SIZE, 64, 64); // hat layer
+        if(standType.isHumanoid())
+        {
+            Gui.func_152125_a(x, y, 8, 8, 8, 8, HEAD_SIZE, HEAD_SIZE, 64, 64);  // face
+            Gui.func_152125_a(x, y, 40, 8, 8, 8, HEAD_SIZE, HEAD_SIZE, 64, 64); // hat layer
+        }
+        else
+        {
+            Gui.func_152125_a(x, y, STAND_ICON_UV, STAND_ICON_UV, HEAD_SIZE, HEAD_SIZE, HEAD_SIZE, HEAD_SIZE, 64, 64);
+        }
+    }
+
+    /**
+     * Highway to Hell costs health, not food: the damage the ability deals to its user (and to the target) as hearts,
+     * like the health bar. Armor and Resistance soften the user's share, the target always gets all of it.
+     * Black (withered) hearts if the hit would kill the user.
+     */
+    private static void drawDamage(Minecraft mc, int x, int y, float damage)
+    {
+        int points = MathHelper.ceiling_float_int(damage);
+        boolean lethal = !mc.thePlayer.capabilities.isCreativeMode && damage >= mc.thePlayer.getHealth() + mc.thePlayer.getAbsorptionAmount();
+        int heart = lethal ? 124 : 52; // full heart; the half heart is right of it
+
+        GL11.glColor4f(1f, 1f, 1f, 1f);
+        mc.getTextureManager().bindTexture(Gui.icons);
+
+        int hearts = (points + 1) / 2;
+        for(int i = 0; i < hearts; i++)
+        {
+            int iconX = x + i * 8;
+            boolean half = i * 2 + 1 == points;
+
+            Gui.func_146110_a(iconX, y, 16, 0, ICON_SIZE, ICON_SIZE, 256, 256);                            // outline
+            Gui.func_146110_a(iconX, y, half ? heart + 9 : heart, 0, ICON_SIZE, ICON_SIZE, 256, 256);  // full or half heart
+        }
     }
 
     /**
