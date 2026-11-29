@@ -10,8 +10,8 @@ and fixes as the separate mods Gastrolithic Guerk 1.0.0 and Minecraft Requiem 1.
 
 #### New
 
-- Support for Tinkers' Construct, IndustrialCraft 2, Mekanism, Thermal Expansion, Ender IO, Applied Energistics 2 and
-  Railcraft (see Gastrolithic Guerk's README).
+- Support for Tinkers' Construct, IndustrialCraft 2, Mekanism, Thermal Expansion, Ender IO, Applied Energistics 2,
+  Railcraft and Thaumcraft 4 (see Gastrolithic Guerk's README).
 - Food Leech is shown like the vanilla attributes in the tooltip: `+1 Food Leech` below `+5 Attack Damage`.
 
 #### Changed because 1.7.10 lacks something
@@ -48,6 +48,8 @@ and fixes as the separate mods Gastrolithic Guerk 1.0.0 and Minecraft Requiem 1.
 - The Stand Remover Arrow can be crafted: Requiem Arrow + milk bucket. It is used up when it removes a stand,
   otherwise one Requiem Arrow and one Remover Arrow would mean endless free rerolls.
 - Green Day's effect shows green particles.
+- Thaumcraft 4: the arrows, arrow tips and Gold Infused Obsidian have aspects, so they can be scanned and turned
+  into essentia.
 
 #### Changed because 1.7.10 lacks something
 
