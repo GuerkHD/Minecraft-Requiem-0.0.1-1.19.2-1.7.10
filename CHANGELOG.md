@@ -19,6 +19,8 @@ ore became its own mod, Gastrolithic Guerk. Worlds can't be carried over between
 - The Stand Remover Arrow can be crafted: Requiem Arrow + milk bucket. It is used up when it removes a stand,
   otherwise one Requiem Arrow and one Remover Arrow would mean endless free rerolls.
 - Green Day's effect shows green particles.
+- Thaumcraft 4: the arrows, arrow tips and Gold Infused Obsidian have aspects, so they can be scanned and turned
+  into essentia.
 
 ### Changed because 1.7.10 lacks something
 

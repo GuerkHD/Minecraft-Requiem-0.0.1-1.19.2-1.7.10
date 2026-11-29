@@ -1,11 +1,13 @@
 package net.guerkhd.minecraftrequiem;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.guerkhd.minecraftrequiem.block.ModBlocks;
+import net.guerkhd.minecraftrequiem.compat.ThaumcraftCompat;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.ModEntities;
@@ -54,6 +56,19 @@ public class MinecraftRequiem
     public void init(FMLInitializationEvent event)
     {
         ModRecipes.register();
+
+        if(Loader.isModLoaded("Thaumcraft"))
+        {
+            try
+            {
+                ThaumcraftCompat.init();
+                LOGGER.info("Loaded Thaumcraft integration.");
+            }
+            catch(Throwable t)
+            {
+                LOGGER.error("Could not load the Thaumcraft integration.", t);
+            }
+        }
 
         MinecraftForge.EVENT_BUS.register(new ModEvents());
         FMLCommonHandler.instance().bus().register(new ModTickEvents());
