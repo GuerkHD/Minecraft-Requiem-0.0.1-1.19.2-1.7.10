@@ -2,26 +2,20 @@ package net.guerkhd.minecraftrequiem.compat;
 
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.block.ModBlocks;
-import net.guerkhd.minecraftrequiem.entity.EntityStand;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.block.Block;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 
 /**
  * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, and for the
- * stands and Sheer Heart Attack, which only stand users can scan (EntityStand.shownHere). Your own stand floats
- * behind you, so pointing the Thaumometer at nothing scans it.
+ * stands and Sheer Heart Attack, which only stand users can scan (EntityStand.shownHere).
  * Thaumcraft adds the tool aspects (Telum, Perfodio, Instrumentum, Meto) to the tools by itself.
  * At most 50 in total per item, or the Alchemical Furnace won't take it.
  */
@@ -65,38 +59,6 @@ public class ThaumcraftCompat
         stand(StandType.KING_CRIMSON, "vacuos", 4, "cognitio", 2);
         stand(StandType.GREEN_DAY, "venenum", 4, "herba", 2);
         entity("sheer_heart_attack", "SHEER_HEART_ATTACK", "spiritus", 2, "perditio", 4, "machina", 2);
-
-        Class<?> handler = Class.forName("thaumcraft.api.research.IScanEventHandler");
-        Class<?> scanResultClass = Class.forName("thaumcraft.api.research.ScanResult");
-        Constructor<?> scanResult = scanResultClass.getConstructor(byte.class, int.class, int.class, Entity.class, String.class);
-        // Thaumcraft doesn't check results from scan handlers for being scanned already; without this check the own
-        // stand could be scanned again and again for research points.
-        Method notScannedYet = Class.forName("thaumcraft.common.lib.research.ScanManager")
-                .getMethod("isValidScanTarget", EntityPlayer.class, scanResultClass, String.class);
-        Object ownStand = Proxy.newProxyInstance(handler.getClassLoader(), new Class<?>[]{handler}, (proxy, method, args) ->
-        {
-            if(method.getDeclaringClass() == Object.class)
-            {
-                if(method.getName().equals("equals")) return proxy == args[0];
-                if(method.getName().equals("hashCode")) return System.identityHashCode(proxy);
-                return "ThaumcraftCompat own stand scan";
-            }
-            EntityStand stand = ownStand((World) args[1], (EntityPlayer) args[2]);
-            if(stand == null) return null;
-            Object result = scanResult.newInstance((byte) 2, 0, 0, stand, ""); // 2 = entity
-            return Boolean.TRUE.equals(notScannedYet.invoke(null, args[2], result, "@")) ? result : null;
-        });
-        api.getMethod("registerScanEventhandler", handler).invoke(null, ownStand);
-    }
-
-    private static EntityStand ownStand(World world, EntityPlayer player)
-    {
-        for(Object entity : world.loadedEntityList)
-        {
-            if(entity instanceof EntityStand && !((EntityStand) entity).isDead
-                    && ((EntityStand) entity).getOwnerName().equals(player.getCommandSenderName())) return (EntityStand) entity;
-        }
-        return null;
     }
 
     private static void stand(StandType type, Object... aspects) throws Exception

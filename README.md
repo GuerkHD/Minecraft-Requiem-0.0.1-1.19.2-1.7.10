@@ -14,8 +14,7 @@ in general. Don't take it too seriously.
 Put `minecraftrequiem-1.0.0-1.7.10.jar` into the `mods` folder of every client and of the server.
 The companion mod [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-0.0.1-1.19.2-1.7.10/tree/claude/gastrolithic-guerk-1.7.10),
 an edible ore that helps keeping the food bar up, is optional. Each mod works without the other.
-With Thaumcraft 4, the mod's items and block have aspects, and stand users can scan stands. Your own stand is
-behind you: point the Thaumometer at nothing to scan it.
+With Thaumcraft 4, the mod's items and block have aspects, and stand users can scan stands.
 
 ## Getting a stand
 

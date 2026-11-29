@@ -98,7 +98,6 @@ public class EntityStand extends EntityLiving
         renderYawOffset = rotationYaw;
 
         if(!worldObj.isRemote) followOwner();
-        else placeHitbox(this);
     }
 
     private void followOwner()
@@ -249,17 +248,6 @@ public class EntityStand extends EntityLiving
     public static boolean shownHere(Entity entity)
     {
         return !entity.worldObj.isRemote || MinecraftRequiem.proxy.canSeeStands();
-    }
-
-    /**
-     * On clients that can't see stands the hitbox sits far below the world, so nothing that looks for entities there
-     * finds them. Stands can't be hit or collided with anyway, so nothing else uses it.
-     */
-    static void placeHitbox(EntityLiving entity)
-    {
-        double half = entity.width / 2.0;
-        double y = shownHere(entity) ? entity.posY : -1000;
-        entity.boundingBox.setBounds(entity.posX - half, y, entity.posZ - half, entity.posX + half, y + entity.height, entity.posZ + half);
     }
 
     @Override
