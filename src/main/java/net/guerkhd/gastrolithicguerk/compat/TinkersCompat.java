@@ -10,7 +10,6 @@ import net.minecraft.block.Block;
 import net.guerkhd.gastrolithicguerk.effect.ModEffects;
 import net.guerkhd.gastrolithicguerk.food.FoodProperties;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -116,7 +115,8 @@ public class TinkersCompat
 
     // --- Snack ---
 
-    private static final int SNACK_DURABILITY = 10;
+    /** Every bite (half a shank) costs this share of the tool's full durability, however much that is: 20 bites per tool. */
+    private static final int SNACK_DURABILITY_PERCENT = 5;
     private static final int SNACK_COOLDOWN = 20;
     /** Same as a Guerk Nugget. */
     private static final FoodProperties SNACK = new FoodProperties.Builder().nutrition(1).saturationMod(0.3f).build();
@@ -152,24 +152,30 @@ public class TinkersCompat
     }
 
     /**
-     * Server side: eat a piece of the held tool.
+     * Server side: eat a piece of the held tool, half a shank for 5 % of its durability.
      */
     public static void snack(EntityPlayer player)
     {
         ItemStack stack = player.getHeldItem();
         if(!canSnack(player, stack) || !snackCooldownOver(player)) return;
 
-        try
+        // Tinkers keeps the durability in its own NBT data. Written here directly instead of through Tinkers'
+        // AbilityHelper.damageTool, which lets Reinforced skip part of the damage: Reinforced protects against wear,
+        // not against being eaten. The bite that eats the last of the durability breaks the tool, so it lasts 20 bites.
+        NBTTagCompound tool = stack.getTagCompound().getCompoundTag("InfiTool");
+        int durability = tool.getInteger("TotalDurability");
+        if(durability <= 0) return;
+
+        int bite = Math.max(1, (durability * SNACK_DURABILITY_PERCENT + 99) / 100); // rounded up
+        int damage = tool.getInteger("Damage") + bite;
+        if(damage >= durability)
         {
-            // Tinkers keeps the durability in its own NBT data, so its own method has to do the damage (and the breaking).
-            Class.forName("tconstruct.library.tools.AbilityHelper")
-                    .getMethod("damageTool", ItemStack.class, int.class, EntityLivingBase.class, boolean.class)
-                    .invoke(null, stack, SNACK_DURABILITY, player, false);
+            tool.setBoolean("Broken", true);
+            player.worldObj.playSoundAtEntity(player, "random.break", 1.0F, 1.0F);
         }
-        catch(Exception e)
+        else
         {
-            GastrolithicGuerk.LOGGER.error("Could not damage the Tinkers tool for a snack.", e);
-            return;
+            tool.setInteger("Damage", damage);
         }
 
         player.getFoodStats().addStats(SNACK.getNutrition(), SNACK.getSaturationModifier());

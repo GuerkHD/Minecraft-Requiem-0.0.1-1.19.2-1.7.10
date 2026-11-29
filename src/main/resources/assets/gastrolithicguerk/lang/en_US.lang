@@ -20,5 +20,5 @@ itemGroup.gastrolithicguerk=Gastrolithic Guerk
 fluid.gastrolithicguerk.molten_guerk=Molten Guerk
 material.gastrolithicguerk.guerk=Guerk
 material.gastrolithicguerk.guerk.ability=Hungry
-tooltip.gastrolithicguerk.snack=Snack (Sneak + Right Click)
+tooltip.gastrolithicguerk.snack=Snack (Sneak + Right Click, 5% durability)
 tooltip.gastrolithicguerk.constipation_on_hit=Constipation on Hit
