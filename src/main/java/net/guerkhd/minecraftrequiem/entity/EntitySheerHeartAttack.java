@@ -1,15 +1,19 @@
 package net.guerkhd.minecraftrequiem.entity;
 
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
+import net.guerkhd.minecraftrequiem.event.ModEvents;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 
 /**
  * Killer Queen's second bomb. 1.19 used a baby turtle (NoAI, Silent, Invulnerable); turtles don't exist in 1.7.10.
- * It stays where it was placed and disappears once it no longer carries the Bomb effect.
+ * It stays where it was placed and disappears once it no longer carries the Bomb effect, or once no Killer Queen
+ * with a placed bomb is within 50 blocks.
  * Part of Killer Queen, so only stand users see it (RenderSeeThrough), and it has no name tag.
  */
 public class EntitySheerHeartAttack extends EntityLiving
@@ -28,7 +32,36 @@ public class EntitySheerHeartAttack extends EntityLiving
         // No AI turns the body, so keep it facing where it was placed (towards its user).
         renderYawOffset = rotationYaw;
 
-        if(!worldObj.isRemote && !isPotionActive(ModEffects.BOMB)) setDead();
+        if(!worldObj.isRemote && (!isPotionActive(ModEffects.BOMB) || ticksExisted % 20 == 0 && !killerQueenNearby())) setDead();
+        if(worldObj.isRemote) EntityStand.placeHitbox(this);
+    }
+
+    /**
+     * Normally the Bomb effect runs out a second after Killer Queen is gone; this also covers longer ones (/summon).
+     */
+    private boolean killerQueenNearby()
+    {
+        for(Object player : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(50, 50, 50)))
+        {
+            if(ModEvents.getBomb((EntityPlayer) player)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String getCommandSenderName()
+    {
+        return EntityStand.shownHere(this) ? super.getCommandSenderName() : "";
+    }
+
+    /**
+     * Only for Thaumcraft's entity aspects (ThaumcraftCompat).
+     */
+    @Override
+    public void writeEntityToNBT(NBTTagCompound nbt)
+    {
+        super.writeEntityToNBT(nbt);
+        if(EntityStand.shownHere(this)) nbt.setString("Stand", "SHEER_HEART_ATTACK");
     }
 
     @Override

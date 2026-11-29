@@ -270,7 +270,7 @@ public class ModEvents
         return stand != null && stand.getStandActive();
     }
 
-    static boolean getBomb(EntityPlayer player)
+    public static boolean getBomb(EntityPlayer player)
     {
         PlayerStand stand = PlayerStand.get(player);
         return stand != null && stand.getStandUser() && stand.getStandType() == StandType.KILLER_QUEEN && stand.getBomb();

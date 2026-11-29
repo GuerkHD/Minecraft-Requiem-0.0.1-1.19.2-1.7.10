@@ -49,7 +49,7 @@ and fixes as the separate mods Gastrolithic Guerk 1.0.0 and Minecraft Requiem 1.
   otherwise one Requiem Arrow and one Remover Arrow would mean endless free rerolls.
 - Green Day's effect shows green particles.
 - Thaumcraft 4: the arrows, arrow tips and Gold Infused Obsidian have aspects, so they can be scanned and turned
-  into essentia.
+  into essentia. Stand users can scan stands and Sheer Heart Attack.
 
 #### Changed because 1.7.10 lacks something
 
