@@ -52,6 +52,7 @@ None of these are needed; each integration only runs if the mod is installed.
 | Ender IO | SAG Mill: ore to 2 Raw Guerk (+15 % cobblestone), ingot to 1 |
 | Applied Energistics 2 | Quartz Grindstone: ore to 1 Raw Guerk + 90 % chance of a second, ingot to 1 |
 | Railcraft | Rock Crusher: ore to 2 Raw Guerk |
+| Thaumcraft 4 | Aspects for all items and blocks: scannable, and they give essentia in the Crucible and Alchemical Furnace |
 
 ## Configuration
 

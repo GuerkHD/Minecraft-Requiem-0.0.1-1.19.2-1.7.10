@@ -22,6 +22,7 @@ public class ModCompat
     public static final String ENDER_IO = "EnderIO";
     public static final String AE2 = "appliedenergistics2";
     public static final String RAILCRAFT = "Railcraft";
+    public static final String THAUMCRAFT = "Thaumcraft";
 
     /** For the @Mod annotation: load after these mods, so their recipe managers exist in init. */
     public static final String LOAD_AFTER = "after:" + TINKERS + ";after:" + IC2 + ";after:" + MEKANISM + ";after:ThermalExpansion;after:"
@@ -40,6 +41,7 @@ public class ModCompat
         if(Loader.isModLoaded(ENDER_IO)) run(ENDER_IO, EnderIOCompat::init);
         if(Loader.isModLoaded(AE2)) run(AE2, AE2Compat::init);
         if(Loader.isModLoaded(RAILCRAFT)) run(RAILCRAFT, RailcraftCompat::init);
+        if(Loader.isModLoaded(THAUMCRAFT)) run(THAUMCRAFT, ThaumcraftCompat::init);
     }
 
     /**
