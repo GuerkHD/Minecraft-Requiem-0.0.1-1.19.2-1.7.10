@@ -1,5 +1,6 @@
 package net.guerkhd.minecraftrequiem.entity;
 
+import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandType;
@@ -97,6 +98,7 @@ public class EntityStand extends EntityLiving
         renderYawOffset = rotationYaw;
 
         if(!worldObj.isRemote) followOwner();
+        else placeHitbox(this);
     }
 
     private void followOwner()
@@ -238,6 +240,42 @@ public class EntityStand extends EntityLiving
     protected boolean canDespawn()
     {
         return false;
+    }
+
+    /**
+     * False on clients of players who can't see stands, so mods that show names or scan entities (Thaumcraft's
+     * Thaumometer) give nothing away there.
+     */
+    public static boolean shownHere(Entity entity)
+    {
+        return !entity.worldObj.isRemote || MinecraftRequiem.proxy.canSeeStands();
+    }
+
+    /**
+     * On clients that can't see stands the hitbox sits far below the world, so nothing that looks for entities there
+     * finds them. Stands can't be hit or collided with anyway, so nothing else uses it.
+     */
+    static void placeHitbox(EntityLiving entity)
+    {
+        double half = entity.width / 2.0;
+        double y = shownHere(entity) ? entity.posY : -1000;
+        entity.boundingBox.setBounds(entity.posX - half, y, entity.posZ - half, entity.posX + half, y + entity.height, entity.posZ + half);
+    }
+
+    @Override
+    public String getCommandSenderName()
+    {
+        return shownHere(this) ? getStandType().getHudName() : "";
+    }
+
+    /**
+     * The stand type is only written for Thaumcraft, which tells the stands apart by it (ThaumcraftCompat).
+     */
+    @Override
+    public void writeEntityToNBT(NBTTagCompound nbt)
+    {
+        super.writeEntityToNBT(nbt);
+        if(shownHere(this)) nbt.setString("Stand", getStandType().name());
     }
 
     /**

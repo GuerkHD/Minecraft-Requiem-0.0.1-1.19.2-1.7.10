@@ -20,7 +20,7 @@ ore became its own mod, Gastrolithic Guerk. Worlds can't be carried over between
   otherwise one Requiem Arrow and one Remover Arrow would mean endless free rerolls.
 - Green Day's effect shows green particles.
 - Thaumcraft 4: the arrows, arrow tips and Gold Infused Obsidian have aspects, so they can be scanned and turned
-  into essentia.
+  into essentia. Stand users can scan stands and Sheer Heart Attack.
 
 ### Changed because 1.7.10 lacks something
 

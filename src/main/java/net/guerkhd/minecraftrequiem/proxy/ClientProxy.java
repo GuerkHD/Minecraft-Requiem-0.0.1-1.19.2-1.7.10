@@ -5,6 +5,7 @@ import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import net.guerkhd.minecraftrequiem.client.render.RenderSeeThrough;
 import net.guerkhd.minecraftrequiem.client.render.RenderSheerHeartAttack;
 import net.guerkhd.minecraftrequiem.client.render.RenderStand;
 import net.guerkhd.minecraftrequiem.entity.EntitySheerHeartAttack;
@@ -34,5 +35,11 @@ public class ClientProxy extends CommonProxy
 
         MinecraftForge.EVENT_BUS.register(new ClientEvents.ClientForgeEvents());
         FMLCommonHandler.instance().bus().register(new ClientEvents.ClientFmlEvents());
+    }
+
+    @Override
+    public boolean canSeeStands()
+    {
+        return RenderSeeThrough.visibleToMe();
     }
 }

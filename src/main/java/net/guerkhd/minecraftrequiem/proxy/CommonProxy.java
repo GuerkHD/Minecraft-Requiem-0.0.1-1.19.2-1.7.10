@@ -8,4 +8,10 @@ public class CommonProxy
     public void preInit(FMLPreInitializationEvent event) {    }
 
     public void init(FMLInitializationEvent event) {    }
+
+    /** Whether this side may see stands; the server always can. */
+    public boolean canSeeStands()
+    {
+        return true;
+    }
 }
