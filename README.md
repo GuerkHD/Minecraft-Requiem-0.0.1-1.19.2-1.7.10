@@ -12,7 +12,7 @@ what changed is in [CHANGELOG.md](CHANGELOG.md).
 ## Installation
 
 Put `gastrolithicguerk-1.0.0-1.7.10.jar` into the `mods` folder of every client and of the server.
-It was made for [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-0.0.1-1.19.2-1.7.10/tree/claude/minecraft-requiem-1.7.10),
+It was made for [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10),
 whose stands run on food, but each mod works without the other.
 
 ## Content
