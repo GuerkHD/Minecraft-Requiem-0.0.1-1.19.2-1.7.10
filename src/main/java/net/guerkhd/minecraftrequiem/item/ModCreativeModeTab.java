@@ -13,7 +13,7 @@ public class ModCreativeModeTab
         @SideOnly(Side.CLIENT)
         public Item getTabIconItem()
         {
-            return ModItems.STAND_ARROW;
+            return ModItems.REQUIEM_ARROW_TIP;
         }
     };
 }

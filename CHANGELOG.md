@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The creative tab shows the Requiem Arrow Tip instead of the Stand Arrow.
+
 ## 1.0.0-1.7.10 (2026-11-28)
 
 First release for Minecraft 1.7.10 / Forge 10.13.4.1614. It is the stand part of the 1.19.2 version 1.0.2; the Guerk
