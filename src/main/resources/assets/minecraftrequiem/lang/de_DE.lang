@@ -40,3 +40,9 @@ itemGroup.minecraftrequiemtab=Minecraft Requiem
 fluid.minecraftrequiem.molten_guerk=Geschmolzenes Guerk
 material.minecraftrequiem.guerk=Guerk
 material.minecraftrequiem.guerk.ability=Hungrig
+
+commands.minecraftrequiem.stand.usage=/stand give <Spieler> <Stand|random> oder /stand remove <Spieler>
+commands.minecraftrequiem.stand.give=%s an %s gegeben
+commands.minecraftrequiem.stand.remove=Stand von %s entfernt
+commands.minecraftrequiem.stand.none=%s hat keinen Stand
+commands.minecraftrequiem.stand.unknown=Unbekannter Stand: %s

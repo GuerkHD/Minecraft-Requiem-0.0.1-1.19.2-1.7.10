@@ -6,6 +6,8 @@
   Hungry. Every Guerk part is a 1/3 chance that a hit steals half a shank and that a mined ore restores half a shank.
   Like Tinkers' own abilities, the tooltip only says Hungry.
 - The stand name in the HUD is no longer bold, like vanilla HUD text.
+- `/stand give <player> <stand|random>` and `/stand remove <player>` for operators. They sound like the arrows,
+  but removing doesn't hurt, and give replaces a stand the player already has.
 
 ## 1.0.0-1.7.10 (2026-11-28)
 

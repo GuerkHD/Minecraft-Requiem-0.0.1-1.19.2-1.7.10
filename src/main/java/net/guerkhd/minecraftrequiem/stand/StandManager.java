@@ -74,48 +74,59 @@ public class StandManager
      */
     public static void giveStand(EntityPlayerMP player)
     {
-        WorldServer level = player.getServerForPlayer();
         PlayerStand stand = PlayerStand.get(player);
-
-        if(stand != null && !stand.getStandUser())
-        {
-            playSound(level, player, ModSounds.WITHER_DEATH, 0.5f);
-
-            stand.makeStandUser();
-            stand.setStandID(level.rand.nextInt(StandType.STAND_COUNT));
-            stand.sync();
-
-            // Instead of the stand's name in chat (1.19): a menacing "go go go" in the middle of the screen.
-            // Which stand it is shows once it's summoned.
-            ModMessages.sendToPlayer(new StandFeedbackS2CPacket(StandFeedbackS2CPacket.AWAKENED), player);
-        }
+        if(stand != null && !stand.getStandUser()) awaken(player, stand, StandType.byId(player.getRNG().nextInt(StandType.STAND_COUNT)));
     }
 
     /**
-     * Stand Remover Arrow. Returns true if the player had a stand.
+     * /stand give: this stand, in place of the one the player has.
      */
-    public static boolean removeStand(EntityPlayerMP player)
+    public static void setStand(EntityPlayerMP player, StandType type)
     {
-        WorldServer level = player.getServerForPlayer();
         PlayerStand stand = PlayerStand.get(player);
+        if(stand == null) return;
+        if(stand.getStandUser()) takeStand(player, stand);
+        awaken(player, stand, type);
+    }
 
-        if(stand != null && stand.getStandUser())
-        {
-            playSound(level, player, ModSounds.WITHER_SPAWN, 0.5f);
+    private static void awaken(EntityPlayerMP player, PlayerStand stand, StandType type)
+    {
+        playSound(player.getServerForPlayer(), player, ModSounds.WITHER_DEATH, 0.5f);
 
-            if(stand.getStandActive()) deactivate(level, player, stand, true);
+        stand.makeStandUser();
+        stand.setStandID(type.ordinal());
+        stand.sync();
 
-            stand.undoStandUser();
-            // Killer Queen's bombs go out within a second (ModEvents.refreshBomb). In 1.19 they and Sheer Heart Attack
-            // stayed forever, and no one could detonate them anymore.
-            stand.setBomb(false);
-            stand.sync();
+        // Instead of the stand's name in chat (1.19): a menacing "go go go" in the middle of the screen.
+        // Which stand it is shows once it's summoned.
+        ModMessages.sendToPlayer(new StandFeedbackS2CPacket(StandFeedbackS2CPacket.AWAKENED), player);
+    }
 
-            // No chat message anymore: the sound and a bit of magic damage say enough.
-            player.attackEntityFrom(DamageSource.magic, REMOVER_DAMAGE);
-            return true;
-        }
-        return false;
+    /**
+     * Stand Remover Arrow (with damage) and /stand remove (without). Returns true if the player had a stand.
+     */
+    public static boolean removeStand(EntityPlayerMP player, boolean damage)
+    {
+        PlayerStand stand = PlayerStand.get(player);
+        if(stand == null || !stand.getStandUser()) return false;
+
+        playSound(player.getServerForPlayer(), player, ModSounds.WITHER_SPAWN, 0.5f);
+        takeStand(player, stand);
+
+        // No chat message anymore: the sound and a bit of magic damage say enough.
+        if(damage) player.attackEntityFrom(DamageSource.magic, REMOVER_DAMAGE);
+        return true;
+    }
+
+    private static void takeStand(EntityPlayerMP player, PlayerStand stand)
+    {
+        if(stand.getStandActive()) deactivate(player.getServerForPlayer(), player, stand, true);
+
+        stand.undoStandUser();
+        // Killer Queen's bombs go out within a second (ModEvents.refreshBomb). In 1.19 they and Sheer Heart Attack
+        // stayed forever, and no one could detonate them anymore.
+        stand.setBomb(false);
+        stand.sync();
     }
 
     private static void deactivate(WorldServer level, EntityPlayerMP player, PlayerStand stand, boolean alsoClearRain)

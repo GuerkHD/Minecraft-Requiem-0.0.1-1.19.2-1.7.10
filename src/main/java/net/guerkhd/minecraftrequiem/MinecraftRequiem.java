@@ -5,8 +5,10 @@ import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.guerkhd.minecraftrequiem.block.ModBlocks;
+import net.guerkhd.minecraftrequiem.command.StandCommand;
 import net.guerkhd.minecraftrequiem.compat.ModCompat;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
@@ -67,5 +69,11 @@ public class MinecraftRequiem
         FMLCommonHandler.instance().bus().register(new ModTickEvents());
 
         proxy.init(event);
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event)
+    {
+        event.registerServerCommand(new StandCommand());
     }
 }
