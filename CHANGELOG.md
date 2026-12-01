@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1-1.7.10 (2026-12-01)
 
 - Tinkers' Construct: the Guerk parts' three effects (Food Leech, Snack, Constipation on hit) became one ability,
   Hungry. Every Guerk part is a 1/3 chance that a hit steals half a shank and that a mined ore restores half a shank.
