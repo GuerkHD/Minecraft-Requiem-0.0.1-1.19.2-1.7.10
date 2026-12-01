@@ -12,7 +12,6 @@ import net.guerkhd.gastrolithicguerk.effect.ModEffects;
 import net.guerkhd.gastrolithicguerk.event.ModEvents;
 import net.guerkhd.gastrolithicguerk.item.ModItems;
 import net.guerkhd.gastrolithicguerk.item.ModRecipes;
-import net.guerkhd.gastrolithicguerk.networking.ModMessages;
 import net.guerkhd.gastrolithicguerk.proxy.CommonProxy;
 import net.guerkhd.gastrolithicguerk.world.GuerkOreGenerator;
 import net.minecraftforge.common.MinecraftForge;
@@ -48,7 +47,6 @@ public class GastrolithicGuerk
         ModEffects.register();
         ModBlocks.register();
         ModItems.register();
-        ModMessages.register();
 
         ModCompat.preInit();
 

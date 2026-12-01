@@ -6,7 +6,6 @@ import net.guerkhd.gastrolithicguerk.food.FoodProperties;
 import net.guerkhd.gastrolithicguerk.item.Custom.GuerkFoodItem;
 import net.guerkhd.gastrolithicguerk.item.Custom.ModAxeItem;
 import net.guerkhd.gastrolithicguerk.item.Custom.ModPickaxeItem;
-import net.guerkhd.gastrolithicguerk.compat.TinkersCompat;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemSpade;
@@ -56,11 +55,11 @@ public class ModItems
     }
 
     /**
-     * Guerk tools and Tinkers' Construct tools with a Guerk head.
+     * Guerk tools. Tinkers' Construct tools get it by chance, see TinkersCompat.hungry.
      */
     public static boolean hasFoodLeech(ItemStack stack)
     {
-        return stack != null && (isGuerkTool(stack.getItem()) || TinkersCompat.hasGuerkHead(stack));
+        return stack != null && isGuerkTool(stack.getItem());
     }
 
     private static Item register(String name, Item item)
