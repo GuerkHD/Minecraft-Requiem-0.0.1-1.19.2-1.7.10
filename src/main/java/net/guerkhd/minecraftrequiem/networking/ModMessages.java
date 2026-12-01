@@ -6,7 +6,6 @@ import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.networking.packet.AbilityC2SPacket;
-import net.guerkhd.minecraftrequiem.networking.packet.SnackC2SPacket;
 import net.guerkhd.minecraftrequiem.networking.packet.StandC2SPacket;
 import net.guerkhd.minecraftrequiem.networking.packet.StandDataSyncS2CPacket;
 import net.guerkhd.minecraftrequiem.networking.packet.StandFeedbackS2CPacket;
@@ -30,7 +29,6 @@ public class ModMessages
 
         INSTANCE.registerMessage(StandC2SPacket.Handler.class, StandC2SPacket.class, id(), Side.SERVER);
         INSTANCE.registerMessage(AbilityC2SPacket.Handler.class, AbilityC2SPacket.class, id(), Side.SERVER);
-        INSTANCE.registerMessage(SnackC2SPacket.Handler.class, SnackC2SPacket.class, id(), Side.SERVER);
 
         INSTANCE.registerMessage(StandDataSyncS2CPacket.Handler.class, StandDataSyncS2CPacket.class, id(), Side.CLIENT);
         INSTANCE.registerMessage(StandSettingsS2CPacket.Handler.class, StandSettingsS2CPacket.class, id(), Side.CLIENT);

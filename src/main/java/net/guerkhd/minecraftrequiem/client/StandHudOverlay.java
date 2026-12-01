@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
@@ -71,8 +70,7 @@ public class StandHudOverlay
             textX += HEAD_SIZE + 4;
         }
 
-        // The color code has to come first, it resets bold.
-        mc.fontRenderer.drawStringWithShadow(standType.getColor() + "" + EnumChatFormatting.BOLD + standType.getHudName(), textX, y, 0xFFFFFF);
+        mc.fontRenderer.drawStringWithShadow(standType.getColor() + standType.getHudName(), textX, y, 0xFFFFFF);
 
         if(standType == StandType.HIGHWAY_TO_HELL)
         {

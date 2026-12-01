@@ -7,10 +7,7 @@ import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.block.ModBlocks;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.minecraft.block.Block;
-import net.guerkhd.minecraftrequiem.effect.ModEffects;
-import net.guerkhd.minecraftrequiem.food.FoodProperties;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
@@ -18,15 +15,14 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.Random;
 
 /**
  * Tinkers' Construct:
  * - Molten Guerk: melting ore (2 ingots), Raw Guerk, nuggets, ingots and blocks in the smeltery and casting them back.
  *   Tinkers generates all of these from the ore dictionary once a fluid type called "Guerk" exists.
  * - Guerk as a tool material (stats like the stone tier of the vanilla Guerk tools) that can be cast into tool parts.
- * - Guerk parts give tools the material's abilities: head = Food Leech, handle = Snack, binding/guard = Constipation on hit.
+ * - Guerk parts give tools the ability Hungry: Food Leech on hits and half a shank per mined ore, a 1/3 chance per part.
  */
 public class TinkersCompat
 {
@@ -83,103 +79,28 @@ public class TinkersCompat
         FMLInterModComms.sendMessage(ModCompat.TINKERS, "addPartCastingMaterial", casting);
     }
 
-    /** Guerk head: Food Leech (see ModEvents). */
-    public static boolean hasGuerkHead(ItemStack stack)
+    private static final String[] PARTS = {"Head", "Handle", "Accessory", "Extra"};
+
+    /**
+     * Hungry: every Guerk part of the tool is a 1/3 chance, so three or more always work.
+     * Rolled for every hit (Food Leech) and every mined ore (half a shank), see ModEvents.
+     */
+    public static boolean hungry(Random random, ItemStack stack)
     {
-        return hasGuerkPart(stack, "Head");
+        int parts = guerkParts(stack);
+        return parts > 0 && random.nextInt(3) < parts;
     }
 
-    /** Guerk handle: Snack, sneak + right click eats a piece of the tool. */
-    public static boolean hasGuerkHandle(ItemStack stack)
+    private static int guerkParts(ItemStack stack)
     {
-        return hasGuerkPart(stack, "Handle");
-    }
-
-    /** Guerk middle part (binding or guard): hit targets get Constipation. */
-    public static boolean hasGuerkAccessory(ItemStack stack)
-    {
-        return hasGuerkPart(stack, "Accessory");
-    }
-
-    public static boolean isTinkersTool(ItemStack stack)
-    {
-        return stack != null && stack.hasTagCompound() && stack.getTagCompound().hasKey("InfiTool");
-    }
-
-    private static boolean hasGuerkPart(ItemStack stack, String part)
-    {
-        if(moltenGuerk == null || !isTinkersTool(stack)) return false;
+        if(stack == null || !stack.hasTagCompound()) return 0;
         NBTTagCompound tool = stack.getTagCompound().getCompoundTag("InfiTool");
-        return tool.hasKey(part) && tool.getInteger(part) == MinecraftRequiemCommonConfig.TINKERS_MATERIAL_ID;
-    }
-
-    // --- Snack ---
-
-    /** Every bite (half a shank) costs this share of the tool's full durability, however much that is: 20 bites per tool. */
-    private static final int SNACK_DURABILITY_PERCENT = 5;
-    private static final int SNACK_COOLDOWN = 20;
-    /** Same as a Guerk Nugget. */
-    private static final FoodProperties SNACK = new FoodProperties.Builder().nutrition(1).saturationMod(0.3f).build();
-
-    // One map per side: in singleplayer the client and server player are equal (Entity.equals compares the entity ID),
-    // so a shared map would let the client's cooldown block the server.
-    private static final Map<EntityPlayer, Long> lastSnackClient = new WeakHashMap<EntityPlayer, Long>();
-    private static final Map<EntityPlayer, Long> lastSnackServer = new WeakHashMap<EntityPlayer, Long>();
-
-    /**
-     * Whether sneak + right click with this stack should be a snack (cooldown not included).
-     * Checked on both sides: the client cancels the normal right click action, the server checks it again before eating.
-     */
-    public static boolean canSnack(EntityPlayer player, ItemStack stack)
-    {
-        return player.isSneaking() && hasGuerkHandle(stack)
-                && !stack.getTagCompound().getCompoundTag("InfiTool").getBoolean("Broken")
-                && player.canEat(SNACK.canAlwaysEat())
-                && !player.isPotionActive(ModEffects.CONSTIPATION);
-    }
-
-    /**
-     * True (and starts the cooldown) if the player may snack now.
-     */
-    public static boolean snackCooldownOver(EntityPlayer player)
-    {
-        Map<EntityPlayer, Long> lastSnack = player.worldObj.isRemote ? lastSnackClient : lastSnackServer;
-        long now = player.worldObj.getTotalWorldTime();
-        Long last = lastSnack.get(player);
-        if(last != null && now - last < SNACK_COOLDOWN && now >= last) return false;
-        lastSnack.put(player, now);
-        return true;
-    }
-
-    /**
-     * Server side: eat a piece of the held tool, half a shank for 5 % of its durability.
-     */
-    public static void snack(EntityPlayer player)
-    {
-        ItemStack stack = player.getHeldItem();
-        if(!canSnack(player, stack) || !snackCooldownOver(player)) return;
-
-        // Tinkers keeps the durability in its own NBT data. Written here directly instead of through Tinkers'
-        // AbilityHelper.damageTool, which lets Reinforced skip part of the damage: Reinforced protects against wear,
-        // not against being eaten. The bite that eats the last of the durability breaks the tool, so it lasts 20 bites.
-        NBTTagCompound tool = stack.getTagCompound().getCompoundTag("InfiTool");
-        int durability = tool.getInteger("TotalDurability");
-        if(durability <= 0) return;
-
-        int bite = Math.max(1, (durability * SNACK_DURABILITY_PERCENT + 99) / 100); // rounded up
-        int damage = tool.getInteger("Damage") + bite;
-        if(damage >= durability)
+        int parts = 0;
+        for(String part : PARTS)
         {
-            tool.setBoolean("Broken", true);
-            player.worldObj.playSoundAtEntity(player, "random.break", 1.0F, 1.0F);
+            if(tool.hasKey(part) && tool.getInteger(part) == MinecraftRequiemCommonConfig.TINKERS_MATERIAL_ID) parts++;
         }
-        else
-        {
-            tool.setInteger("Damage", damage);
-        }
-
-        player.getFoodStats().addStats(SNACK.getNutrition(), SNACK.getSaturationModifier());
-        player.worldObj.playSoundAtEntity(player, "random.burp", 0.5F, player.worldObj.rand.nextFloat() * 0.1F + 0.9F);
+        return parts;
     }
 
     @SideOnly(Side.CLIENT)

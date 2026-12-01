@@ -4,7 +4,6 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.food.FoodProperties;
 import net.guerkhd.minecraftrequiem.item.Custom.*;
-import net.guerkhd.minecraftrequiem.compat.TinkersCompat;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemSpade;
@@ -66,11 +65,11 @@ public class ModItems
     }
 
     /**
-     * Guerk tools and Tinkers' Construct tools with a Guerk head.
+     * Guerk tools. Tinkers' Construct tools get it by chance, see TinkersCompat.hungry.
      */
     public static boolean hasFoodLeech(ItemStack stack)
     {
-        return stack != null && (isGuerkTool(stack.getItem()) || TinkersCompat.hasGuerkHead(stack));
+        return stack != null && isGuerkTool(stack.getItem());
     }
 
     private static Item register(String name, Item item)
