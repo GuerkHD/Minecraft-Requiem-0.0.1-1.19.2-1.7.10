@@ -16,7 +16,7 @@ public class StandRemoverArrowItem extends Item
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World level, EntityPlayer player)
     {
-        if(!level.isRemote && player instanceof EntityPlayerMP && StandManager.removeStand((EntityPlayerMP) player)
+        if(!level.isRemote && player instanceof EntityPlayerMP && StandManager.removeStand((EntityPlayerMP) player, true)
                 && !player.capabilities.isCreativeMode)
         {
             --stack.stackSize;

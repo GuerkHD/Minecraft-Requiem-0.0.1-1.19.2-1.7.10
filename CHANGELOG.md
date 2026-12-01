@@ -4,6 +4,8 @@
 
 - The creative tab shows the Requiem Arrow Tip instead of the Stand Arrow.
 - The stand name in the HUD is no longer bold, like vanilla HUD text.
+- `/stand give <player> <stand|random>` and `/stand remove <player>` for operators. They sound like the arrows,
+  but removing doesn't hurt, and give replaces a stand the player already has.
 
 ## 1.0.0-1.7.10 (2026-11-28)
 

@@ -29,6 +29,9 @@ With Thaumcraft 4, the mod's items and block have aspects, and stand users can s
 
 The arrows only work for players without a stand. Dying doesn't take the stand away.
 
+Operators can also use `/stand give <player> <stand|random>` (e.g. `the_world`, `king_crimson`; replaces the
+current stand) and `/stand remove <player>`.
+
 ## Controls
 
 - **G** summons and unsummons the stand, **V** uses its ability. Both can be changed under Controls, Minecraft Requiem.
