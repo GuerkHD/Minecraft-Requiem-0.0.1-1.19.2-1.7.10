@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1-1.7.10 (2026-12-01)
 
 - The creative tab shows the Requiem Arrow Tip instead of the Stand Arrow.
 - The stand name in the HUD is no longer bold, like vanilla HUD text.
