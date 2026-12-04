@@ -7,6 +7,7 @@
   the attack damage of its tooltip + 1; before, only swords and tools did and Tinkers' tools dealt 1.
 - Reworded names and config tooltips. Green Day's effect is now Green Day Mold, C-Moon's Reversed Gravity; in German,
   Gold Infused Obsidian is now Golddurchsetzter Obsidian.
+- New texture for Gold Infused Obsidian: obsidian with the veins of crying obsidian, in the gold of gilded blackstone.
 
 ## 1.1.0-1.7.10 (2026-12-04)
 
