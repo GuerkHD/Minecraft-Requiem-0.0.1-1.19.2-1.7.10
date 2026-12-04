@@ -1,13 +1,34 @@
 # Releases
 
-Built jars of Minecraft Requiem and Gastrolithic Guerk. The 1.7.10 jars need Forge 10.13.4.1614 and Java 8: the two separate mods each work on their own, the combined jar has both in one and must not be used together with them. The 1.19.2 jar needs Forge 43 and Java 17. Put the jar into the `mods` folder. The newest version is at the top; what changed is in each mod's CHANGELOG.md.
+Built jars of Minecraft Requiem and Gastrolithic Guerk. Put the jar into the `mods` folder of every client and of the
+server. What changed is in each mod's CHANGELOG.md.
+
+- **Minecraft 1.7.10** (Forge 10.13.4.1614, Java 8): either the two separate mods, which each also work on their own,
+  or the combined jar with both in one. Never both: the item IDs differ.
+- **Minecraft 1.19.2** (Forge 43, Java 17): one jar with everything.
+
+## Latest versions
 
 | Mod | Minecraft | Version | Download | Built from |
 |---|---|---|---|---|
-| Minecraft Requiem | 1.7.10 | 1.2.0 | [minecraftrequiem-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.2.0-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 7ae43b9 |
-| Gastrolithic Guerk | 1.7.10 | 1.2.0 | [gastrolithicguerk-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.2.0-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ f91d905 |
-| Minecraft Requiem (combined) | 1.7.10 | 1.2.0 | [minecraftrequiem-combined-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.2.0-1.7.10.jar) | `claude/eager-tesla-somnol` @ 7192118 |
-| Minecraft Requiem | 1.19.2 | 1.1.0 | [minecraftrequiem-1.1.0-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.1.0-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ c36a4de |
+| Minecraft Requiem | 1.7.10 | **1.2.0** | [minecraftrequiem-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.2.0-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 7ae43b9 |
+| Gastrolithic Guerk | 1.7.10 | **1.2.0** | [gastrolithicguerk-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.2.0-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ f91d905 |
+| Minecraft Requiem (combined) | 1.7.10 | **1.2.0** | [minecraftrequiem-combined-1.2.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-combined-1.2.0-1.7.10.jar) | `claude/eager-tesla-somnol` @ 7192118 |
+| Minecraft Requiem | 1.19.2 | **1.1.0** | [minecraftrequiem-1.1.0-1.19.2.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.1.0-1.19.2.jar) | `claude/minecraft-requiem-1.19.2-fixes` @ c36a4de |
+
+SHA-256:
+
+```
+4a0696491a160dd5552774302bdb43b0d54b52e81802388c5d255167840c2ddc  minecraftrequiem-1.2.0-1.7.10.jar
+cc03c1b7a99fd8d51d5e361aba6c840868a2cb30c4c6060edd9057ade89ed616  gastrolithicguerk-1.2.0-1.7.10.jar
+580d6029ffee772761e05ef0e2fab9f5a6ae81d89652544cf81268596ab349c8  minecraftrequiem-combined-1.2.0-1.7.10.jar
+b275e6280594747b68680c8d09c1b3de73221aea2f461b2166f53691b6163644  minecraftrequiem-1.1.0-1.19.2.jar
+```
+
+## Older versions
+
+| Mod | Minecraft | Version | Download | Built from |
+|---|---|---|---|---|
 | Minecraft Requiem | 1.7.10 | 1.1.0 | [minecraftrequiem-1.1.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.1.0-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ 0e05a4d |
 | Gastrolithic Guerk | 1.7.10 | 1.1.0 | [gastrolithicguerk-1.1.0-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/gastrolithicguerk-1.1.0-1.7.10.jar) | `claude/gastrolithic-guerk-1.7.10` @ ab289b2 |
 | Minecraft Requiem | 1.7.10 | 1.0.1 | [minecraftrequiem-1.0.1-1.7.10.jar](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/raw/claude/releases/minecraftrequiem-1.0.1-1.7.10.jar) | `claude/minecraft-requiem-1.7.10` @ cba07bc |
@@ -18,10 +39,6 @@ Built jars of Minecraft Requiem and Gastrolithic Guerk. The 1.7.10 jars need For
 SHA-256:
 
 ```
-4a0696491a160dd5552774302bdb43b0d54b52e81802388c5d255167840c2ddc  minecraftrequiem-1.2.0-1.7.10.jar
-cc03c1b7a99fd8d51d5e361aba6c840868a2cb30c4c6060edd9057ade89ed616  gastrolithicguerk-1.2.0-1.7.10.jar
-580d6029ffee772761e05ef0e2fab9f5a6ae81d89652544cf81268596ab349c8  minecraftrequiem-combined-1.2.0-1.7.10.jar
-b275e6280594747b68680c8d09c1b3de73221aea2f461b2166f53691b6163644  minecraftrequiem-1.1.0-1.19.2.jar
 d852dd223eef4b27d056397080f206fb4bbc7f7289069ef58037cc7a7fefb310  minecraftrequiem-1.1.0-1.7.10.jar
 7cc0c23b6c485e416afd12f1e0084c2799b43e3fde93200d61081198966be183  gastrolithicguerk-1.1.0-1.7.10.jar
 10335ec445e0349ac553c6319911af86ef697db7862f2b89b5b31b201d628550  minecraftrequiem-1.0.1-1.7.10.jar
