@@ -1,10 +1,12 @@
 package net.guerkhd.gastrolithicguerk.event;
 
+import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.gastrolithicguerk.GastrolithicGuerk;
 import net.guerkhd.gastrolithicguerk.compat.TinkersCompat;
+import net.guerkhd.gastrolithicguerk.config.GastrolithicGuerkConfig;
 import net.guerkhd.gastrolithicguerk.item.ModItems;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
@@ -17,6 +19,16 @@ import java.util.List;
 @SideOnly(Side.CLIENT)
 public class ClientEvents
 {
+    /** FML event bus: the config screen. */
+    public static class ClientFmlEvents
+    {
+        @SubscribeEvent
+        public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event)
+        {
+            if(event.modID.equals(GastrolithicGuerk.MOD_ID)) GastrolithicGuerkConfig.sync();
+        }
+    }
+
     @SubscribeEvent
     public void onTextureStitch(TextureStitchEvent.Pre event)
     {

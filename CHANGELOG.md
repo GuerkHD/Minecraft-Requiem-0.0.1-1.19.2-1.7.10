@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The config can be changed in game: Mods, Gastrolithic Guerk, Config. The ore settings apply to newly generated
+  chunks; potion ID and Tinkers' material ID need a restart.
+- Immersive Engineering is listed: its Crusher, Arc Furnace and Engineer's Hammer already handle Guerk through the ore
+  dictionary.
+
 ## 1.0.1-1.7.10 (2026-12-01)
 
 - Tinkers' Construct: the Guerk parts' three effects (Food Leech, Snack, Constipation on hit) became one ability,
