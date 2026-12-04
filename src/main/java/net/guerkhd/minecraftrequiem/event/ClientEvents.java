@@ -58,7 +58,7 @@ public class ClientEvents
         }
 
         /**
-         * Food Leech, like the vanilla attribute lines: "+1 Food Leech" in blue after "6 Attack Damage" and "1.6 Attack Speed".
+         * Food Leech, like the attack damage line above it: " 1 Food Leech" in dark green after " 1.6 Attack Speed".
          */
         @SubscribeEvent
         public static void onTooltip(ItemTooltipEvent event)
@@ -75,8 +75,8 @@ public class ClientEvents
                 if(darkGreen.equals(color) || blue.equals(color)) lastAttribute = i;
             }
 
-            Component line = Component.translatable("attribute.modifier.plus.0", ModItems.GUERK_FOOD_LEECH,
-                    Component.translatable("attribute.name.minecraftrequiem.food_leech")).withStyle(ChatFormatting.BLUE);
+            Component line = Component.literal(" ").append(Component.translatable("attribute.modifier.equals.0", ModItems.GUERK_FOOD_LEECH,
+                    Component.translatable("attribute.name.minecraftrequiem.food_leech"))).withStyle(ChatFormatting.DARK_GREEN);
             tooltips.add(lastAttribute >= 0 ? lastAttribute + 1 : tooltips.size(), line);
         }
     }
@@ -105,6 +105,7 @@ public class ClientEvents
             event.registerLayerDefinition(StandModel.KILLER_QUEEN, StandModel::killerQueen);
             event.registerLayerDefinition(StandModel.MAGICIANS_RED, StandModel::magiciansRed);
             event.registerLayerDefinition(HighwayToHellModel.LAYER, HighwayToHellModel::createLayer);
+            event.registerLayerDefinition(SheerHeartAttackModel.LAYER, SheerHeartAttackModel::createLayer);
         }
 
         @SubscribeEvent

@@ -18,14 +18,14 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
-import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -163,7 +163,9 @@ public class StandAbilities
                 break;
             case HIGHWAY_TO_HELL:
                 // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
-                player.hurt(DamageSource.playerAttack(player), highwayToHellDamage(player));
+                // Not as a player attack: that one is blocked with PvP off, and the user's own hit counted as one with a
+                // Guerk tool (Food Leech).
+                player.hurt(DamageSource.GENERIC, highwayToHellDamage(player));
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST.get();
@@ -324,15 +326,18 @@ public class StandAbilities
     }
 
     /**
-     * What Highway to Hell's ability deals to its user, and so to the target: a sword's or tool's attack damage + 1,
-     * otherwise as much as an unarmed hit at the current attack strength. The HUD shows it as hearts.
+     * What Highway to Hell's ability deals to its user, and so to the target: the attack damage of the held item as its
+     * tooltip shows it, 1 with an empty hand or anything that isn't a weapon or tool. No enchantments, effects or
+     * attack cooldown. The HUD shows it as hearts.
      */
     public static float highwayToHellDamage(Player player)
     {
-        Item held = player.getMainHandItem().getItem();
-        if(held instanceof SwordItem sword) return sword.getDamage() + 1f;
-        if(held instanceof DiggerItem tool) return tool.getAttackDamage() + 1f;
-        return player.getAttackStrengthScale(0);
+        double damage = player.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
+        for(AttributeModifier modifier : player.getMainHandItem().getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE))
+        {
+            if(modifier.getOperation() == AttributeModifier.Operation.ADDITION) damage += modifier.getAmount();
+        }
+        return (float) damage;
     }
 
     private static int bomb(ServerLevel level, ServerPlayer player, PlayerStand stand, int food, int cost)

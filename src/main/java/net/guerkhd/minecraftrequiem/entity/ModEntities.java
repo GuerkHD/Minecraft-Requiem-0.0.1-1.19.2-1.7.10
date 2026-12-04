@@ -27,10 +27,9 @@ public class ModEntities
                     .updateInterval(1) // every tick, otherwise following the user stutters
                     .build(new ResourceLocation(MinecraftRequiem.MOD_ID, "stand").toString()));
 
-    // A baby turtle's size.
     public static final RegistryObject<EntityType<SheerHeartAttack>> SHEER_HEART_ATTACK = ENTITY_TYPES.register("sheer_heart_attack",
             () -> EntityType.Builder.<SheerHeartAttack>of(SheerHeartAttack::new, MobCategory.MISC)
-                    .sized(1.2f, 0.4f)
+                    .sized(0.5f, 0.5f)
                     .fireImmune()
                     .noSummon()
                     .clientTrackingRange(8)

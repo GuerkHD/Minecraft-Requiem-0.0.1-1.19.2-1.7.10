@@ -16,7 +16,7 @@ The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where
 - Tinkers' Construct: Guerk is a tool material (stone tier, like the Guerk tools) with the trait Hungry, which the
   Guerk parts already had: every Guerk part is a 1/3 chance that a hit steals half a shank and that a mined ore
   restores half a shank. Molten Guerk melts from ore, Raw Guerk, dust, ingots, nuggets and blocks and casts into them.
-- Food Leech is shown like the vanilla attributes: `+1 Food Leech` below the attack speed.
+- Food Leech is shown like the attack damage: `1 Food Leech` in dark green below the attack speed.
 - Texture of Deepslate Guerk Ore in the Guerk palette.
 
 ### Stands
@@ -32,8 +32,11 @@ The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where
   a purple bulb with four propeller-tipped stalks.
 - Stands and Sheer Heart Attack are half transparent, have no name tag, and only players with a stand see them.
   Opacity (client) and visibility (server) can be configured.
-- Sheer Heart Attack is its own entity drawn as a baby turtle. It no longer grows up after 20 minutes, isn't hunted
-  by zombies and skeletons and shows no name.
+- Sheer Heart Attack is its own entity instead of a baby turtle: a small tank with a skull on the front, as in the
+  series. It no longer grows up after 20 minutes, isn't hunted by zombies and skeletons and shows no name.
+- Highway to Hell's ability deals as much as the tooltip of the held item says, Tinkers' tools and tridents included,
+  1 with an empty hand; the attack cooldown no longer matters. It works with PvP off, no longer knocks the user back
+  and no longer counts as a hit with the user's own weapon (Food Leech).
 - The ability key works at most once a second; the cooldown can be configured.
 - Creatures frozen by The World can't attack either: no hits, arrows or fireballs.
 - Killer Queen's bombs remember who placed them; only that player keeps them alive and detonates them.
@@ -47,3 +50,4 @@ The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where
   `minecraftrequiem-client.toml`: stand opacity. The server config and the unused ore values are gone; the ore vein
   is data (`data/minecraftrequiem/worldgen`).
 - Config screen in the mod list: Mods, Minecraft Requiem, Config.
+- Changes to the config file while a world runs reach the players right away, the HUD's costs included.
