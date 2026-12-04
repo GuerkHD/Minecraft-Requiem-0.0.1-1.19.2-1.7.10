@@ -17,8 +17,6 @@ import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityLargeFireball;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemSword;
-import net.minecraft.item.ItemTool;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChunkCoordinates;
@@ -151,7 +149,9 @@ public class StandAbilities
                 break;
             case HIGHWAY_TO_HELL:
                 // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
-                player.attackEntityFrom(DamageSource.causePlayerDamage(player), highwayToHellDamage(player.getHeldItem()));
+                // Not as a player attack: that one is blocked with PvP off, and the user's own hit counted as one with a
+                // Guerk tool (Food Leech, Hungry).
+                player.attackEntityFrom(DamageSource.generic, highwayToHellDamage(player.getHeldItem()));
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST;
@@ -277,17 +277,17 @@ public class StandAbilities
     }
 
     /**
-     * What Highway to Hell's ability deals to its user, and so to the target: a sword's or tool's attack damage + 1,
-     * or 1 with anything else in hand. The HUD shows it as hearts.
+     * What Highway to Hell's ability deals to its user, and so to the target: as much as a hit with the held item, its
+     * tooltip's attack damage + 1; 1 with an empty hand or anything that isn't a weapon or tool. No enchantments or
+     * effects. The HUD shows it as hearts.
      */
     public static float highwayToHellDamage(ItemStack held)
     {
-        if(held != null && (held.getItem() instanceof ItemSword || held.getItem() instanceof ItemTool)) return getAttackDamage(held) + 1f;
-        return 1f;
+        return held == null ? 1f : 1f + getAttackDamage(held) + getTinkersAttackDamage(held);
     }
 
     /**
-     * Attack damage of a sword or tool (1.19 SwordItem.getDamage / DiggerItem.getAttackDamage).
+     * Attack damage modifiers of an item, as in its tooltip.
      */
     private static float getAttackDamage(ItemStack stack)
     {
@@ -299,6 +299,24 @@ public class StandAbilities
             if(modifier.getOperation() == 0) damage += (float) modifier.getAmount();
         }
         return damage;
+    }
+
+    /**
+     * Tinkers' Construct tools keep their attack damage in NBT instead, scaled by the tool type (getDamageModifier:
+     * Cleaver 1.4, Rapier 0.8, ...), as in their tooltip.
+     */
+    private static float getTinkersAttackDamage(ItemStack stack)
+    {
+        if(!stack.hasTagCompound() || !stack.getTagCompound().hasKey("InfiTool")) return 0;
+        int attack = stack.getTagCompound().getCompoundTag("InfiTool").getInteger("Attack");
+        try
+        {
+            return (int) (attack * (Float) stack.getItem().getClass().getMethod("getDamageModifier").invoke(stack.getItem()));
+        }
+        catch(ReflectiveOperationException e)
+        {
+            return attack;
+        }
     }
 
     private static int bomb(WorldServer level, EntityPlayerMP player, PlayerStand stand, int food, int cost)
