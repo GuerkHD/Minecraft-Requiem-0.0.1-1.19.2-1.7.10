@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0-1.7.10 (2026-12-04)
 
 - Raw Guerk is now Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`; its ID is `gastrolithicguerk:guerk_dust`. Its
   texture is a dust heap, shaped like the dusts of vanilla, Thermal Foundation and Mekanism.
