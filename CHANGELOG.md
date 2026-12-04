@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Raw Guerk is now Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`; its ID is `minecraftrequiem:guerk_dust`.
+- Raw Guerk is now Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`; its ID is `minecraftrequiem:guerk_dust`. Its
+  texture is a dust heap, shaped like the dusts of vanilla, Thermal Foundation and Mekanism.
 - Reworded names and config tooltips. Green Day's effect is now Green Day Mold, C-Moon's Reversed Gravity; in German,
   Gold Infused Obsidian is now Golddurchsetzter Obsidian.
 
