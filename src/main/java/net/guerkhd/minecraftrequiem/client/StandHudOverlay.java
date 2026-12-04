@@ -1,86 +1,55 @@
 package net.guerkhd.minecraftrequiem.client;
 
-import com.mojang.blaze3d.platform.Window;
-import net.minecraft.ChatFormatting;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.guerkhd.minecraftrequiem.MinecraftRequiem;
+import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+
+import java.util.Locale;
 
 public class StandHudOverlay
 {
-    public static final IGuiOverlay STAND_HUD = (((gui, poseStack, partialTick, screenWidth, screenHeight) ->
+    //SNIPPET:36
+    public static final IGuiOverlay STAND_HUD = (gui, poseStack, partialTick, width, height) ->
     {
         Minecraft mc = Minecraft.getInstance();
-        Window window = mc.getWindow();
+        // Der F3-Bildschirm nutzt dieselbe Ecke.
+        if(!ClientStandData.getStandActive() || mc.options.hideGui || mc.options.renderDebug || mc.player == null) return;
 
-        int x = (int) (window.getGuiScaledWidth() / 30);
-        int y = (int) (window.getGuiScaledHeight() / 18);
+        StandType type = StandType.byId(ClientStandData.getStandID());
+        int x = width / 30;
+        int y = height / 18;
 
-        Font font = mc.font;
-
-        if(standIsActive())
+        if(type.hasStandEntity())
         {
-            font.draw(poseStack, getComponent(getStandType()), x, y, 0);
-
-            //font.draw(poseStack, "TEST1", (float) (window.getGuiScaledWidth() * 0.25), (float) (window.getGuiScaledHeight() * 0.25), 0);
-            //font.draw(poseStack, "TEST2", (float) (window.getGuiScaledWidth() * 0.25), (float) (window.getGuiScaledHeight() * 0.75), 0);
-            //font.draw(poseStack, "TEST3", (float) (window.getGuiScaledWidth() * 0.75), (float) (window.getGuiScaledHeight() * 0.75), 0);
-            //font.draw(poseStack, "TEST4", (float) (window.getGuiScaledWidth() * 0.75), (float) (window.getGuiScaledHeight() * 0.25), 0);
+            // Gesicht und Hutschicht aus dem 64×64-Skin, auf 16 px vergrößert
+            RenderSystem.enableBlend();
+            RenderSystem.setShaderTexture(0, new ResourceLocation(MinecraftRequiem.MOD_ID,
+                    "textures/entity/stand/" + type.name().toLowerCase(Locale.ROOT) + ".png"));
+            GuiComponent.blit(poseStack, x, y + 1, 16, 16, 8, 8, 8, 8, 64, 64);
+            GuiComponent.blit(poseStack, x, y + 1, 16, 16, 40, 8, 8, 8, 64, 64);
+            x += 20;
         }
-    }));
 
-    public enum StandType
-    {
-        THE_WORLD,
-        D4C,
-        MAGICIANS_RED,
-        C_MOON,
-        WEATHER_REPORT,
-        ECHOS,
-        HIGHWAY_TO_HELL,
-        KILLER_QUEEN,
-        KING_CRIMSON,
-        GREEN_DAY,
-        UNKNOWN;
-    }
+        mc.font.drawShadow(poseStack, type.getDisplayName(), x, y, 0xFFFFFF);
 
-    private static StandType getStandType()
-    {
-        return StandType.values()[ClientStandData.getStandID()];
-    }
-
-    private static boolean standIsActive()
-    {
-        return ClientStandData.getStandActive();
-    }
-
-    private static Component getComponent(StandType standType)
-    {
-        switch(standType)
+        int cost = type.getCost(); // aus der SERVER-Config, siehe oben
+        if(cost > 0)
         {
-            case THE_WORLD:
-                return Component.literal("The World").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.GOLD);
-            case D4C:
-                return Component.literal("D4C").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.BLUE);
-            case MAGICIANS_RED:
-                return Component.literal("Magicians Red").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.RED);
-            case C_MOON:
-                return Component.literal("C-Moon").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.DARK_GREEN);
-            case WEATHER_REPORT:
-                return Component.literal("Weather Report").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.WHITE);
-            case ECHOS:
-                return Component.literal("Echos Act 3").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.GREEN);
-            case HIGHWAY_TO_HELL:
-                return Component.literal("Highway To Hell").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.DARK_PURPLE);
-            case KILLER_QUEEN:
-                return Component.literal("Killer Queen").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.LIGHT_PURPLE);
-            case KING_CRIMSON:
-                return Component.literal("King Crimson").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.DARK_RED);
-            case GREEN_DAY:
-                return Component.literal("Green Day").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.DARK_GREEN);
-            default:
-                return Component.literal("unknown").withStyle(ChatFormatting.BOLD).withStyle(ChatFormatting.GRAY);
+            // Keulen wie in der Hungerleiste, grau, solange das Essen nicht reicht
+            float shade = mc.player.getFoodData().getFoodLevel() >= cost ? 1f : 0.45f;
+            RenderSystem.setShaderColor(shade, shade, shade, 1f);
+            RenderSystem.setShaderTexture(0, GuiComponent.GUI_ICONS_LOCATION);
+            for(int i = 0; i < (cost + 1) / 2; i++)
+            {
+                boolean half = i * 2 + 1 == cost;
+                GuiComponent.blit(poseStack, x + i * 8, y + 10, 16, 27, 9, 9, 256, 256);             // Umriss
+                GuiComponent.blit(poseStack, x + i * 8, y + 10, half ? 61 : 52, 27, 9, 9, 256, 256); // ganze oder halbe Keule
+            }
+            RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         }
-    }
+    };
 }

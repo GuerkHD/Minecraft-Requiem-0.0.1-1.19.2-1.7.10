@@ -35,16 +35,20 @@ public class MinecraftRequiem
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
 
-        ModConfiguredFeatures.register(modEventBus);
-        ModPlacedFeatures.register(modEventBus);
+        // Fehler 17: Erzader kommt aus data/minecraftrequiem/worldgen/*.json
 
         ModEffects.register(modEventBus);
+        net.guerkhd.minecraftrequiem.entity.ModEntities.ENTITY_TYPES.register(modEventBus);
+        net.guerkhd.minecraftrequiem.fluid.ModFluids.FLUID_TYPES.register(modEventBus);
+        net.guerkhd.minecraftrequiem.fluid.ModFluids.FLUIDS.register(modEventBus);
+        if(net.minecraftforge.fml.ModList.get().isLoaded("tconstruct")) net.guerkhd.minecraftrequiem.compat.tconstruct.TinkersCompat.register(modEventBus);
         ModSounds.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, MinecraftRequiemClientConfig.SPEC, "minecraftrequiem-client.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MinecraftRequiemCommonConfig.SPEC, "minecraftrequiem-common.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, net.guerkhd.minecraftrequiem.config.MinecraftRequiemServerConfig.SPEC, "minecraftrequiem-server.toml");
 
         MinecraftForge.EVENT_BUS.register(this);
     }

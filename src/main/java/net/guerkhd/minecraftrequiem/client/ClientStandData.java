@@ -62,4 +62,13 @@ public class ClientStandData
     {
         ClientStandData.maxY = maxY;
     }
+
+    public static void set(boolean standUser, boolean standActive, int standID, boolean bomb, double maxY)
+    {
+        ClientStandData.standUser = standUser;
+        ClientStandData.standActive = standActive;
+        ClientStandData.standID = standID;
+        ClientStandData.bomb = bomb;
+        ClientStandData.maxY = maxY;
+    }
 }

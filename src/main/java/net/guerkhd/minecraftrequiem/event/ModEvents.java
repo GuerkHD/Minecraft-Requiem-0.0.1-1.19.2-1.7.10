@@ -3,6 +3,7 @@ package net.guerkhd.minecraftrequiem.event;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.client.ClientStandData;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.item.Custom.StandArrowItem;
 import net.guerkhd.minecraftrequiem.item.ModItems;
@@ -34,6 +35,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -43,12 +45,22 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import net.guerkhd.minecraftrequiem.entity.StandEntity;
+import net.guerkhd.minecraftrequiem.stand.StandType;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CakeBlock;
+import net.minecraft.world.level.block.CandleCakeBlock;
+import net.minecraftforge.fml.LogicalSide;
+
 import java.util.List;
+
+import static net.guerkhd.minecraftrequiem.stand.StandMath.behind;
 
 @Mod.EventBusSubscriber(modid = MinecraftRequiem.MOD_ID)
 public class ModEvents
 {
-    private static int tick = 0;
     //private static double x = random() / 2;
     //private static double z = random() / 2;
 
@@ -64,19 +76,19 @@ public class ModEvents
         }
     }
 
+    //SNIPPET:03
     @SubscribeEvent
     public static void onPlayerCloned(PlayerEvent.Clone event)
     {
-        if(event.isWasDeath())
-        {
-            event.getOriginal().getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(oldStore ->
-            {
-                event.getOriginal().getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(newStore ->
-                {
-                    newStore.copyFrom(oldStore);
-                });
-            });
-        }
+        // Bei der Rückkehr aus dem End sind die Daten noch da (Forge-Doku), nur der Tod löscht sie.
+        if(!event.isWasDeath()) return;
+
+        Player original = event.getOriginal();
+        original.reviveCaps(); // die Caps des toten Spielers sind schon invalidiert
+        original.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(oldStore ->
+            event.getEntity().getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(newStore ->
+                newStore.copyFrom(oldStore)));
+        original.invalidateCaps();
     }
 
     @SubscribeEvent
@@ -92,14 +104,7 @@ public class ModEvents
         {
             if(event.getEntity() instanceof ServerPlayer player)
             {
-                player.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand ->
-                {
-                    ModMessages.sendToPlayer(new StandUserDataSyncS2CPacket(stand.getStandUser()), player);
-                    ModMessages.sendToPlayer(new StandActiveDataSyncS2CPacket(stand.getStandActive()), player);
-                    ModMessages.sendToPlayer(new StandIDDataSyncS2CPacket(stand.getStandID()), player);
-                    ModMessages.sendToPlayer(new StandBombDataSyncS2CPacket(stand.getBomb()), player);
-                    ModMessages.sendToPlayer(new StandMaxYDataSyncS2CPacket(stand.getMaxY()), player);
-                });
+                player.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand -> stand.sync(player));
             }
         }
     }
@@ -134,6 +139,16 @@ public class ModEvents
         }
     }
 
+    //SNIPPET:T1
+    @SubscribeEvent
+    public static void onLivingAttack(LivingAttackEvent event)
+    {
+        // Wer in der angehaltenen Zeit steht, trifft nichts: kein Schlag, kein Pfeil, kein Feuerball.
+        if(event.getSource().getEntity() instanceof LivingEntity attacker && attacker.hasEffect(ModEffects.TIME_STOP.get()))
+            event.setCanceled(true);
+    }
+    //END
+
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event)
     {
@@ -155,16 +170,61 @@ public class ModEvents
         }
     }
 
+    //SNIPPET:05a
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event)
     {
-        Player player = event.player;
+        if(event.phase != TickEvent.Phase.END || event.side != LogicalSide.SERVER) return;
+        ServerPlayer player = (ServerPlayer) event.player;
+        PlayerStand stand = player.getCapability(PlayerStandProvider.PLAYER_STAND).orElse(null);
+        if(stand == null) return;
 
-        if(!player.getLevel().isClientSide())
+        refreshThreeFreeze(player);
+        greenDay(player);
+        glowClosest(player);
+        checkBomb(player, stand);
+        refreshFireResistance(player, stand);
+        ensureStandEntity(player, stand);
+    }
+
+    //SNIPPET:11
+    private static void checkBomb(ServerPlayer player, PlayerStand stand)
+    {
+        // im (einmal pro Tick laufenden) Server-PlayerTick
+        if(stand.getBomb() && player.tickCount % 10 == 0)
         {
-            refreshThreeFreeze(player);
-            greenDay(player);
-            glowClosest(player);
+            boolean anyLeft = !player.level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(50),
+                    e -> BombEffect.isBombOf(e, player)).isEmpty();
+            if(!anyLeft) { stand.setBomb(false); stand.sync(player); }
+        }
+    }
+
+    //SNIPPET:14
+    private static void refreshFireResistance(ServerPlayer player, PlayerStand stand)
+    {
+        if(stand.getStandActive() && stand.getStandType() == StandType.MAGICIANS_RED)
+        {
+            MobEffectInstance fire = player.getEffect(MobEffects.FIRE_RESISTANCE);
+            if(fire == null || fire.getDuration() < 1200)
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 36000, 0, false, false, true));
+        }
+    }
+
+    //SNIPPET:24
+    // im Server-PlayerTick (Phase.END)
+    public static void ensureStandEntity(ServerPlayer player, PlayerStand stand)
+    {
+        boolean wanted = stand.getStandUser() && stand.getStandActive() && stand.getStandType().hasStandEntity();
+        StandEntity entity = stand.getStandEntity(); // transientes Feld, nicht in saveNBTData
+
+        if(!wanted) { if(entity != null) entity.discard(); stand.setStandEntity(null); return; }
+
+        if(entity == null || entity.isRemoved() || entity.level != player.level)
+        {
+            if(entity != null) entity.discard();
+            StandEntity fresh = StandEntity.create(player, stand.getStandType());
+            player.level.addFreshEntity(fresh);
+            stand.setStandEntity(fresh);
         }
     }
 
@@ -173,34 +233,39 @@ public class ModEvents
     {
         LivingEntity entity = event.getEntity();
 
-        boolean user = false;
-
         if(!entity.getLevel().isClientSide())
         {
             refreshBomb(entity);
-            moveStand(entity, user);
         }
+    }
 
-        tick++;
-        if(tick >= 20) tick = 0;
+    //SNIPPET:16
+    @SubscribeEvent
+    public static void onUseItemStart(LivingEntityUseItemEvent.Start event)
+    {
+        if(isConstipated(event.getEntity()) && event.getItem().isEdible()) event.setCanceled(true);
     }
 
     @SubscribeEvent
-    public static void onPlayerEat(LivingEntityUseItemEvent event)
+    public static void onUseItemTick(LivingEntityUseItemEvent.Tick event) // Verstopfung mitten im Essen
     {
-        if(event.getEntity() instanceof Player player && player.hasEffect(ModEffects.CONSTIPATION.get()) && event.getItem().isEdible())
+        if(isConstipated(event.getEntity()) && event.getItem().isEdible()) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
+    {
+        Block block = event.getLevel().getBlockState(event.getPos()).getBlock();
+        if(isConstipated(event.getEntity()) && (block instanceof CakeBlock || block instanceof CandleCakeBlock))
         {
             event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.FAIL);
         }
     }
 
-    @SubscribeEvent
-    public static void onItemUse(PlayerInteractEvent.RightClickItem event)
+    private static boolean isConstipated(LivingEntity entity)
     {
-        Item item = event.getItemStack().getItem();
-        Player player = event.getEntity();
-
-        if(!event.getLevel().isClientSide() && item instanceof StandArrowItem && player.experienceLevel < 30) player.hurt(DamageSource.MAGIC, Float.MAX_VALUE);
+        return entity instanceof Player && entity.hasEffect(ModEffects.CONSTIPATION.get());
     }
 
     private static int getStandID(Player player)
@@ -231,34 +296,6 @@ public class ModEvents
                 .orElse(player.getY());
     }
 
-    private static void moveStand(LivingEntity entity, boolean user)
-    {
-        if(isStand(entity))
-        {
-            List<Player> list = entity.getLevel().getEntitiesOfClass(Player.class, entity.getBoundingBox().inflate(50));
-            entity.clearFire();
-
-            for(Player player : list)
-            {
-                if(entity.getCustomName().equals(player.getName()))
-                {
-                    user = true;
-
-                    entity.move(MoverType.SELF, behindMove(player, entity, 0.5));
-
-                    if(tick == 0)
-                    {
-                        entity.setYRot(player.getYRot());
-                        entity.setXRot(player.getXRot());
-                        //x = random() / 2;
-                        //z = random() / 2;
-                    }
-                }
-            }
-            if(!user) entity.remove(Entity.RemovalReason.DISCARDED);
-        }
-    }
-
     private static void refreshBomb(LivingEntity entity)
     {
         if(entity.hasEffect(ModEffects.BOMB.get()))
@@ -267,7 +304,7 @@ public class ModEvents
 
             for(Player player : list)
             {
-                if(getBomb(player)) entity.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 20, 0, false, false, true));
+                if(keepsBombsAlive(player) && BombEffect.isBombOf(entity, player)) entity.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 20, 0, false, false, true));
             }
         }
 
@@ -277,27 +314,28 @@ public class ModEvents
         }
     }
 
+    //SNIPPET:12
+    private static boolean keepsBombsAlive(Player player)
+    {
+        return player.getCapability(PlayerStandProvider.PLAYER_STAND)
+                .map(s -> s.getStandUser() && s.getStandType() == StandType.KILLER_QUEEN && s.getBomb())
+                .orElse(false);
+    }
+
     private static void greenDay(Player player)
     {
         if(player.hasEffect(ModEffects.GREEN_DAY.get()))
         {
             double down = getMaxY(player) - player.getY();
-            int duration = player.getEffect(ModEffects.GREEN_DAY.get()).getDuration();
-
-            if(down > 0 && down <= 5)
+            //SNIPPET:13a
+            // ModEvents.greenDay: nur ersetzen, wenn sich die Stärke ändert
+            int amplifier = down > 0 ? (int) Math.min(5, Math.round(down)) : 0;
+            MobEffectInstance effect = player.getEffect(ModEffects.GREEN_DAY.get());
+            if(effect.getAmplifier() != amplifier)
             {
+                int duration = effect.getDuration();
                 player.removeEffect(ModEffects.GREEN_DAY.get());
-                player.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), duration, (int) Math.round(down), true, true, true));
-            }
-            else if(down > 0 && down > 5)
-            {
-                player.removeEffect(ModEffects.GREEN_DAY.get());
-                player.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), duration, 5, true, true, true));
-            }
-            else if(down <= 0)
-            {
-                player.removeEffect(ModEffects.GREEN_DAY.get());
-                player.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), duration, 0, true, true, true));
+                player.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), duration, amplifier, true, true, true));
             }
         }
     }
@@ -352,6 +390,7 @@ public class ModEvents
         {
             List<LivingEntity> list = entity.getLevel().getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(20));
             list.remove(player);
+            list.removeIf(e -> e instanceof StandEntity || isHeartAttack(e));
 
             if(!list.isEmpty()) getClosest(list, player).hurt(DamageSource.MAGIC, amount);
         }
@@ -364,6 +403,7 @@ public class ModEvents
         {
             List<LivingEntity> list = player.getLevel().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(20));
             list.remove(player);
+            list.removeIf(e -> e instanceof StandEntity || isHeartAttack(e));
 
             if(!list.isEmpty()) getClosest(list, player).addEffect(new MobEffectInstance(MobEffects.GLOWING, 10, 0, false, false));
         }
@@ -373,12 +413,12 @@ public class ModEvents
     {
         if(source instanceof ServerPlayer player && getStandID(player) == 7 && standIsActive(player) && !getBomb(player) && !isStand(entity))
         {
-            entity.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 20, 0, false, false, true));
+            BombEffect.place(entity, player);
 
             player.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand ->
             {
                 stand.setBomb(true);
-                ModMessages.sendToPlayer(new StandBombDataSyncS2CPacket(stand.getBomb()), player);
+                stand.sync(player);
             });
         }
     }
@@ -387,9 +427,10 @@ public class ModEvents
     {
         if(source instanceof LivingEntity entity && target instanceof ServerPlayer player && player.hasEffect(ModEffects.EPITAPH.get()))
         {
-            player.setXRot(entity.getXRot());
-            player.setYRot(entity.getYRot());
-            player.moveTo(behindTP(entity, player, 0));
+            //SNIPPET:09b
+            // King Crimson: hinter den Angreifer, mit dessen Blickrichtung
+            Vec3 behind = behind(entity, 1.5);
+            player.connection.teleport(behind.x, behind.y, behind.z, entity.getYRot(), entity.getXRot());
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1, false, false, false));
             event.setCanceled(true);
             if(player.hasEffect(ModEffects.EPITAPH.get())) player.removeEffect(ModEffects.EPITAPH.get());
@@ -412,13 +453,18 @@ public class ModEvents
         else return false;
     }
 
-    private static boolean isStand(LivingEntity entity)
+    /** Sheer Heart Attack, die unverwundbare Schildkroete aus AbilityC2SPacket. */
+    private static boolean isHeartAttack(Entity entity)
     {
-        if(entity instanceof Zombie stand && stand.hasCustomName() && stand.hasEffect(MobEffects.INVISIBILITY) && stand.isNoAi()) return true;
-        else return false;
+        return entity instanceof Turtle turtle && turtle.hasCustomName() && turtle.getCustomName().getString().equals("Sheer Heart Attack");
     }
 
-    private static void foodLeech(LivingEntity attacker, LivingEntity target, int food)
+    private static boolean isStand(LivingEntity entity)
+    {
+        return entity instanceof StandEntity;
+    }
+
+    public static void foodLeech(LivingEntity attacker, LivingEntity target, int food)
     {
         if(attacker instanceof Player attackerP)
         {

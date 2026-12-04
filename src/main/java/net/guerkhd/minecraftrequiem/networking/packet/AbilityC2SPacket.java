@@ -1,7 +1,10 @@
 package net.guerkhd.minecraftrequiem.networking.packet;
 
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.config.MinecraftRequiemServerConfig;
+import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
+import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
 import net.guerkhd.minecraftrequiem.stand.PlayerStandProvider;
@@ -26,6 +29,9 @@ import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.entity.EntityTeleportEvent;
@@ -64,6 +70,14 @@ public class AbilityC2SPacket
         {
             ServerPlayer player = context.getSender();
             ServerLevel level = player.getLevel();
+
+            //SNIPPET:C2
+            // Während der Abklingzeit tut die Taste nichts.
+            PlayerStand data = player.getCapability(PlayerStandProvider.PLAYER_STAND).orElse(null);
+            long now = level.getGameTime();
+            if(data == null || now < data.getNextAbility()) return;
+            data.setNextAbility(now + MinecraftRequiemServerConfig.ABILITY_COOLDOWN.get());
+            //END
             BlockPos respawnPos = player.getLevel().getSharedSpawnPos();
 
             StandType standType = getStandType(player);
@@ -77,8 +91,17 @@ public class AbilityC2SPacket
 
                     if(food >= cost)
                     {
-                        Vec3 theWorld = player.pick(20, 1f, false).getLocation();
-                        player.moveTo(theWorld);
+                        //SNIPPET:09a
+                        // The World: nicht in die getroffene Blockfläche teleportieren, sondern davor
+                        HitResult hit = player.pick(20, 1f, false);
+                        Vec3 target = hit.getLocation();
+                        if(hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK)
+                        {
+                            BlockPos feet = blockHit.getBlockPos().relative(blockHit.getDirection());
+                            if(blockHit.getDirection() == Direction.DOWN) feet = feet.below(); // an der Decke: Platz für den Kopf
+                            target = Vec3.atBottomCenterOf(feet);
+                        }
+                        player.teleportTo(target.x, target.y, target.z);
                         standSound(level, player, 0, true);
 
                         List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(10));
@@ -228,7 +251,7 @@ public class AbilityC2SPacket
                             play.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand ->
                             {
                                 stand.setMaxY(play.getY());
-                                ModMessages.sendToPlayer(new StandMaxYDataSyncS2CPacket(stand.getMaxY()), play);
+                                stand.sync(play);
                             });
 
                             play.addEffect(new MobEffectInstance(ModEffects.GREEN_DAY.get(), 500, 0, false, false, true));
@@ -300,9 +323,9 @@ public class AbilityC2SPacket
 
             for(LivingEntity ent : list)
             {
-                if(ent.hasEffect(ModEffects.BOMB.get()))
+                if(BombEffect.isBombOf(ent, player))
                 {
-                    ent.removeEffect(ModEffects.BOMB.get());
+                    BombEffect.remove(ent);
 
                     if(ent.hasCustomName() && ent.getCustomName().getString().equals("Sheer Heart Attack"))
                     {
@@ -321,7 +344,7 @@ public class AbilityC2SPacket
                 if(stand.getBomb())
                 {
                     stand.setBomb(false);
-                    ModMessages.sendToPlayer(new StandBombDataSyncS2CPacket(stand.getBomb()), player);
+                    stand.sync(player);
                 }
             });
         }
@@ -336,23 +359,23 @@ public class AbilityC2SPacket
 
     private void spawnHeartAttack(ServerLevel level, ServerPlayer player)
     {
-        Turtle heartAttack = heartAttack(level, inFront(player));
+        Turtle heartAttack = heartAttack(level, inFront(player), player);
         level.addFreshEntity(heartAttack);
 
         player.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand ->
         {
             stand.setBomb(true);
-            ModMessages.sendToPlayer(new StandBombDataSyncS2CPacket(stand.getBomb()), player);
+            stand.sync(player);
         });
     }
 
-    private Turtle heartAttack(ServerLevel level, Vec3 pos)
+    private Turtle heartAttack(ServerLevel level, Vec3 pos, ServerPlayer player)
     {
         Turtle turtle = new Turtle(EntityType.TURTLE, level);
 
         turtle.setPos(pos);
         turtle.setBaby(true);
-        turtle.addEffect(new MobEffectInstance(ModEffects.BOMB.get(), 20, 0, false, false));
+        BombEffect.place(turtle, player);
         turtle.setInvulnerable(true);
         turtle.setSilent(true);
         turtle.setNoAi(true);

@@ -1,8 +1,7 @@
 package net.guerkhd.minecraftrequiem.item.Custom;
 
-import net.guerkhd.minecraftrequiem.client.ClientStandData;
-import net.guerkhd.minecraftrequiem.networking.ModMessages;
-import net.guerkhd.minecraftrequiem.networking.packet.RemoverC2SPacket;
+import net.guerkhd.minecraftrequiem.stand.StandManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -17,15 +16,15 @@ public class StandRemoveArrowItem extends Item
         super(properties);
     }
 
+    //SNIPPET:18
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
     {
-        //if(!level.isClientSide && hand == InteractionHand.MAIN_HAND && ClientStandData.getStandUser())
-        //{
-        //    ModMessages.sendToServer(new RemoverC2SPacket());
-        //    player.getCooldowns().addCooldown(this, 20);
-        //}
+        ItemStack stack = player.getItemInHand(hand);
+        if(level.isClientSide()) return InteractionResultHolder.success(stack);
+        if(!StandManager.removeStand((ServerPlayer) player)) return InteractionResultHolder.fail(stack);
 
-        return super.use(level, player, hand);
+        if(!player.getAbilities().instabuild) stack.shrink(1);
+        return InteractionResultHolder.consume(stack);
     }
 }

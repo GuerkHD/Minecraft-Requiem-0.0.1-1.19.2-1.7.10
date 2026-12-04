@@ -53,11 +53,9 @@ public class StandC2SPacket
             ServerLevel level = player.getLevel();
             StandType standType = getStandType(player);
 
-            Zombie standEntity = initializeStand(level, player, standType);
 
             if(isStandUser(player) && !standIsActive(player))
             {
-                if(getStandType(player) != StandType.HIGHWAY_TO_HELL) level.addFreshEntity(standEntity);
 
                 level.playSound(null
                         , player.getOnPos()
@@ -69,8 +67,7 @@ public class StandC2SPacket
                 player.getCapability(PlayerStandProvider.PLAYER_STAND).ifPresent(stand ->
                 {
                     stand.activateStand();
-                    if(stand.getStandID() == 2) player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 36000, 0, false, false, true));
-                    ModMessages.sendToPlayer(new StandActiveDataSyncS2CPacket(stand.getStandActive()), player);
+                    stand.sync(player);
                 });
             }
             else if(isStandUser(player) && standIsActive(player))
@@ -87,15 +84,9 @@ public class StandC2SPacket
                     if(stand.getStandID() == 2) player.removeEffect(MobEffects.FIRE_RESISTANCE);
                     if(stand.getStandID() == 4 && level.isThundering()) level.setWeatherParameters(0, 0, false, false);
                     stand.deactivateStand();
-                    ModMessages.sendToPlayer(new StandActiveDataSyncS2CPacket(stand.getStandActive()), player);
+                    stand.sync(player);
                 });
 
-                List<Zombie> list = level.getEntitiesOfClass(Zombie.class, player.getBoundingBox().inflate(50));
-
-                for(Zombie stand : list)
-                {
-                    if(isStand(stand) && stand.getCustomName().equals(player.getName())) stand.remove(Entity.RemovalReason.DISCARDED);
-                }
             }
             else player.sendSystemMessage(Component.literal("Skill issue."));
         });

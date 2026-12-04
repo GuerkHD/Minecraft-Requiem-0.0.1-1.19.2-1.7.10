@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraftrequiem:requiem_arrow" },
+    { "item": "minecraft:milk_bucket" }
+  ],
+  "result": { "item": "minecraftrequiem:remover_arrow" }
+}

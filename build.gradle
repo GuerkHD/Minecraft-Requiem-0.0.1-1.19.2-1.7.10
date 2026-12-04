@@ -123,6 +123,7 @@ repositories {
     // flatDir {
     //     dir 'libs'
     // }
+    maven { url = 'https://modmaven.dev' }           // Tinkers' Construct, Mantle
 }
 
 dependencies {
@@ -130,6 +131,9 @@ dependencies {
     // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
     minecraft 'net.minecraftforge:forge:1.19.2-43.3.0'
+
+    compileOnly fg.deobf("slimeknights.mantle:Mantle:1.19.2-1.10.49")
+    compileOnly fg.deobf("slimeknights.tconstruct:TConstruct:1.19.2-3.8.5.63")
 
     // Real mod deobf dependency examples - these get remapped to your current mappings
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}:${jei_version}:api") // Adds JEI API as a compile dependency

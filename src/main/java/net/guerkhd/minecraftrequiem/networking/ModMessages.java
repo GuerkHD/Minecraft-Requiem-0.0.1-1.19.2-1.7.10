@@ -20,13 +20,16 @@ public class ModMessages
         return packetID++;
     }
 
+    //SNIPPET:06
+    private static final String PROTOCOL_VERSION = "2"; // bei jeder Paketänderung hochzählen
+
     public static void register()
     {
         SimpleChannel net = NetworkRegistry.ChannelBuilder
                 .named(new ResourceLocation(MinecraftRequiem.MOD_ID, "messages"))
-                .networkProtocolVersion(() -> "1.0")
-                .clientAcceptedVersions(s -> true)
-                .serverAcceptedVersions(s -> true)
+                .networkProtocolVersion(() -> PROTOCOL_VERSION)
+                .clientAcceptedVersions(PROTOCOL_VERSION::equals)
+                .serverAcceptedVersions(PROTOCOL_VERSION::equals)
                 .simpleChannel();
 
         INSTANCE = net;
@@ -36,46 +39,16 @@ public class ModMessages
                 .encoder(StandC2SPacket::toBytes)
                 .consumerMainThread(StandC2SPacket::handle)
                 .add();
-        net.messageBuilder(ArrowC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(ArrowC2SPacket::new)
-                .encoder(ArrowC2SPacket::toBytes)
-                .consumerMainThread(ArrowC2SPacket::handle)
-                .add();
-        net.messageBuilder(RemoverC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(RemoverC2SPacket::new)
-                .encoder(RemoverC2SPacket::toBytes)
-                .consumerMainThread(RemoverC2SPacket::handle)
-                .add();
         net.messageBuilder(AbilityC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
                 .decoder(AbilityC2SPacket::new)
                 .encoder(AbilityC2SPacket::toBytes)
                 .consumerMainThread(AbilityC2SPacket::handle)
                 .add();
 
-        net.messageBuilder(StandUserDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(StandUserDataSyncS2CPacket::new)
-                .encoder(StandUserDataSyncS2CPacket::toBytes)
-                .consumerMainThread(StandUserDataSyncS2CPacket::handle)
-                .add();
-        net.messageBuilder(StandActiveDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(StandActiveDataSyncS2CPacket::new)
-                .encoder(StandActiveDataSyncS2CPacket::toBytes)
-                .consumerMainThread(StandActiveDataSyncS2CPacket::handle)
-                .add();
-        net.messageBuilder(StandIDDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(StandIDDataSyncS2CPacket::new)
-                .encoder(StandIDDataSyncS2CPacket::toBytes)
-                .consumerMainThread(StandIDDataSyncS2CPacket::handle)
-                .add();
-        net.messageBuilder(StandBombDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(StandBombDataSyncS2CPacket::new)
-                .encoder(StandBombDataSyncS2CPacket::toBytes)
-                .consumerMainThread(StandBombDataSyncS2CPacket::handle)
-                .add();
-        net.messageBuilder(StandMaxYDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(StandMaxYDataSyncS2CPacket::new)
-                .encoder(StandMaxYDataSyncS2CPacket::toBytes)
-                .consumerMainThread(StandMaxYDataSyncS2CPacket::handle)
+        net.messageBuilder(StandDataSyncS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(StandDataSyncS2CPacket::new)
+                .encoder(StandDataSyncS2CPacket::toBytes)
+                .consumerMainThread(StandDataSyncS2CPacket::handle)
                 .add();
     }
 

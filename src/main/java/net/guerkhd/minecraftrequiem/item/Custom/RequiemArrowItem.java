@@ -2,7 +2,6 @@ package net.guerkhd.minecraftrequiem.item.Custom;
 
 import net.guerkhd.minecraftrequiem.client.ClientStandData;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
-import net.guerkhd.minecraftrequiem.networking.packet.ArrowC2SPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -20,12 +19,14 @@ public class RequiemArrowItem extends Item
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
     {
-        //if(!level.isClientSide && hand == InteractionHand.MAIN_HAND && !ClientStandData.getStandUser())
-        //{
-        //    ModMessages.sendToServer(new ArrowC2SPacket());
-        //    player.getCooldowns().addCooldown(this, 20);
-        //}
+        ItemStack stack = player.getItemInHand(hand);
+        if(level.isClientSide()) return InteractionResultHolder.success(stack);
 
-        return super.use(level, player, hand);
+        net.minecraft.server.level.ServerPlayer serverPlayer = (net.minecraft.server.level.ServerPlayer) player;
+        net.guerkhd.minecraftrequiem.stand.PlayerStand stand = serverPlayer.getCapability(net.guerkhd.minecraftrequiem.stand.PlayerStandProvider.PLAYER_STAND).orElse(null);
+        if(stand == null || stand.getStandUser()) return InteractionResultHolder.fail(stack);
+
+        net.guerkhd.minecraftrequiem.stand.StandManager.giveStand(serverPlayer, stand);
+        return InteractionResultHolder.consume(stack);
     }
 }

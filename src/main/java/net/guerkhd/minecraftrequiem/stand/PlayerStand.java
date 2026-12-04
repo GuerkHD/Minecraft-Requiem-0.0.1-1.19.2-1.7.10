@@ -1,6 +1,11 @@
 package net.guerkhd.minecraftrequiem.stand;
 
+import net.guerkhd.minecraftrequiem.entity.StandEntity;
+import net.guerkhd.minecraftrequiem.networking.ModMessages;
+import net.guerkhd.minecraftrequiem.networking.packet.StandDataSyncS2CPacket;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import org.jetbrains.annotations.Nullable;
 
 public class PlayerStand
 {
@@ -9,6 +14,12 @@ public class PlayerStand
     private int standID;
     private boolean bomb;
     private double maxY;
+    @Nullable private StandEntity standEntity; // transient: nicht in saveNBTData, nicht in copyFrom
+    //SNIPPET:C1
+    private long nextAbility; // ebenfalls transient: eine Sekunde muss keinen Relog überleben
+    public long getNextAbility() { return nextAbility; }
+    public void setNextAbility(long nextAbility) { this.nextAbility = nextAbility; }
+    //END
     //ID 0 = The World
     //ID 1 = D4C
     //ID 2 = Magicians Red
@@ -71,6 +82,16 @@ public class PlayerStand
     public void setMaxY(double maxY)
     {
         this.maxY = maxY;
+    }
+
+    public StandType getStandType() { return StandType.byId(standID); }
+
+    @Nullable public StandEntity getStandEntity() { return standEntity; }
+    public void setStandEntity(@Nullable StandEntity standEntity) { this.standEntity = standEntity; }
+
+    public void sync(ServerPlayer player)
+    {
+        ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY), player);
     }
 
     public void copyFrom(PlayerStand source)

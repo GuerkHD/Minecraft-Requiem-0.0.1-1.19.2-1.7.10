@@ -8,10 +8,13 @@ import net.guerkhd.minecraftrequiem.item.Custom.StandArrowItem;
 import net.guerkhd.minecraftrequiem.item.Custom.StandRemoveArrowItem;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.networking.packet.AbilityC2SPacket;
-import net.guerkhd.minecraftrequiem.networking.packet.ArrowC2SPacket;
-import net.guerkhd.minecraftrequiem.networking.packet.RemoverC2SPacket;
 import net.guerkhd.minecraftrequiem.networking.packet.StandC2SPacket;
 import net.guerkhd.minecraftrequiem.util.KeyBinding;
+import net.guerkhd.minecraftrequiem.entity.ModEntities;
+import net.guerkhd.minecraftrequiem.client.StandModel;
+import net.guerkhd.minecraftrequiem.client.StandRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
@@ -42,9 +45,12 @@ public class ClientEvents
             }
         }
 
+        //SNIPPET:05b
         @SubscribeEvent
         public static void onPlayerTick(TickEvent.PlayerTickEvent event)
         {
+            // Client: nur der eigene Spieler
+            if(event.phase != TickEvent.Phase.END || event.player != Minecraft.getInstance().player) return;
             if(ClientStandData.getStandID() == 3 && event.player.horizontalCollision && ClientStandData.getStandActive())
             {
                 Vec3 motion = event.player.getDeltaMovement();
@@ -52,20 +58,6 @@ public class ClientEvents
             }
         }
 
-        @SubscribeEvent
-        public static void onItemUse(PlayerInteractEvent.RightClickItem event)
-        {
-            Item item = event.getItemStack().getItem();
-            Player player = event.getEntity();
-
-            if(item instanceof RequiemArrowItem) ModMessages.sendToServer(new ArrowC2SPacket());
-            else if(item instanceof StandRemoveArrowItem) ModMessages.sendToServer(new RemoverC2SPacket());
-            else if(item instanceof StandArrowItem && player.experienceLevel >= 30)
-            {
-                ModMessages.sendToServer(new ArrowC2SPacket());
-                player.giveExperiencePoints(-1395);
-            }
-        }
     }
 
     @Mod.EventBusSubscriber(modid = MinecraftRequiem.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -82,6 +74,22 @@ public class ClientEvents
         public static void registerGuiOverlays(RegisterGuiOverlaysEvent event)
         {
             event.registerAboveAll("stand", StandHudOverlay.STAND_HUD);
+        }
+
+        //SNIPPET:25c
+        @SubscribeEvent
+        public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event)
+        {
+            event.registerLayerDefinition(StandModel.BASE, StandModel::base);
+            event.registerLayerDefinition(StandModel.D4C, StandModel::d4c);
+            event.registerLayerDefinition(StandModel.KILLER_QUEEN, StandModel::killerQueen);
+            event.registerLayerDefinition(StandModel.MAGICIANS_RED, StandModel::magiciansRed);
+        }
+
+        @SubscribeEvent
+        public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
+        {
+            event.registerEntityRenderer(ModEntities.STAND.get(), StandRenderer::new);
         }
     }
 }
