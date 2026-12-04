@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Raw Guerk is now called Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`.
+- Reworded names and config tooltips. Green Day's effect is now Green Day Mold, C-Moon's Reversed Gravity; in German,
+  Gold Infused Obsidian is now Golddurchsetzter Obsidian.
+
 ## 1.1.0-1.7.10 (2026-12-04)
 
 Same as the separate mods:

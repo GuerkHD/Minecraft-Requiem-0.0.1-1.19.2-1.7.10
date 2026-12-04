@@ -5,7 +5,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 /**
- * Mekanism: Enrichment Chamber (ore -> 2 Raw Guerk) and Crusher (ingot -> Raw Guerk), via IMC.
+ * Mekanism: Enrichment Chamber (ore -> 2 Guerk Dust) and Crusher (ingot -> Guerk Dust), via IMC.
  * Mekanism only handles its own metals automatically, so the recipes have to be sent.
  */
 class MekanismCompat

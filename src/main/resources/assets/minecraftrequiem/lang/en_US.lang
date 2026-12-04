@@ -78,7 +78,7 @@ config.minecraftrequiem.secondBombBlockDamage.tooltip=NONE: no block damage\nBRE
 config.minecraftrequiem.stands=Stands
 config.minecraftrequiem.stands.tooltip=How stands are displayed
 config.minecraftrequiem.onlyStandUsersSeeStands=Stand visibility
-config.minecraftrequiem.onlyStandUsersSeeStands.tooltip=If only stand users see stands\n(The server's setting takes priority)
+config.minecraftrequiem.onlyStandUsersSeeStands.tooltip=Whether only stand users can see stands\n(The server's setting takes priority)
 config.minecraftrequiem.standOpacity=Opacity
 config.minecraftrequiem.standOpacity.tooltip=Stand opacity\n(1.0 = solid)
 config.minecraftrequiem.potion_ids=Potion IDs
