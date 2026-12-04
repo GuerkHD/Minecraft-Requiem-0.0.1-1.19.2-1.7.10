@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.0-1.7.10 (2026-12-04)
 
-- The config can be changed in game: Mods, Gastrolithic Guerk, Config. The ore settings apply to newly generated
+- The config can be changed in the main menu: Mods, Gastrolithic Guerk, Config. The ore settings apply to newly generated
   chunks; potion ID and Tinkers' material ID need a restart.
 - Immersive Engineering is listed: its Crusher, Arc Furnace and Engineer's Hammer already handle Guerk through the ore
   dictionary.

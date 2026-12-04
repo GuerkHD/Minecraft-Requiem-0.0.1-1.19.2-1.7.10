@@ -6,12 +6,12 @@ and food.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.0.1.** A port of the Guerk part of the 1.19.2 version 1.0.2;
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.1.0.** A port of the Guerk part of the 1.19.2 version 1.0.2;
 what changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
-Put `gastrolithicguerk-1.0.1-1.7.10.jar` into the `mods` folder of every client and of the server.
+Put `gastrolithicguerk-1.1.0-1.7.10.jar` into the `mods` folder of every client and of the server.
 It was made for [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10),
 whose stands run on food, but each mod works without the other.
 
@@ -57,7 +57,7 @@ None of these are needed; each integration only runs if the mod is installed.
 
 ## Configuration
 
-`config/gastrolithicguerk-common.cfg`, also in game under Mods, Gastrolithic Guerk, Config:
+`config/gastrolithicguerk-common.cfg`, also in the main menu under Mods, Gastrolithic Guerk, Config:
 
 - `guerk_ore_spawn`: veins per chunk and blocks per vein (both 5).
 - `potion_ids`: Constipation's ID 75. Only change it if another mod uses it; client and server must match.
