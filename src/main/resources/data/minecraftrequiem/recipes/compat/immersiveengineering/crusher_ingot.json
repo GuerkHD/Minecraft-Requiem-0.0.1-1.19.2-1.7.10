@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:crusher",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "energy": 3000,
+  "input": {
+    "tag": "forge:ingots/guerk"
+  },
+  "result": {
+    "item": "minecraftrequiem:guerk_dust"
+  },
+  "secondaries": []
+}

@@ -355,8 +355,8 @@ public class BugReproTests
             own.setAccessible(true); tryClient.setAccessible(true);
             String version = (String) own.invoke(instance);
             boolean acceptsOwn = (boolean) tryClient.invoke(instance, version);
-            boolean acceptsOther = (boolean) tryClient.invoke(instance, "3");
-            report("f05", "Kanalversion " + version + "; Client mit derselben Version angenommen: " + acceptsOwn + ", Client mit \"3\" angenommen: " + acceptsOther);
+            boolean acceptsOther = (boolean) tryClient.invoke(instance, "2");
+            report("f05", "Kanalversion " + version + "; Client mit derselben Version angenommen: " + acceptsOwn + ", Client mit \"2\" angenommen: " + acceptsOther);
             check(helper, acceptsOwn && !acceptsOther, "Server nimmt fremde Kanalversion an");
         }
         catch(ReflectiveOperationException e) { helper.fail("Reflection: " + e); }

@@ -9,10 +9,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-//SNIPPET:07
 public class TimeStopEffect extends MobEffect
 {
-    /** Wo jedes eingefrorene Entity festgehalten wird, und wann zuletzt. Nur Server. */
+    /** Where each frozen entity is held, and when it last was. Server only. */
     private static final Map<LivingEntity, FrozenAt> FROZEN = new WeakHashMap<>();
     private record FrozenAt(Vec3 pos, long lastTick) { }
 
@@ -25,13 +24,13 @@ public class TimeStopEffect extends MobEffect
 
         long now = entity.level.getGameTime();
         FrozenAt frozen = FROZEN.get(entity);
-        // Ein neuer Zeitstopp (nicht seit dem letzten Tick laufend) beginnt an der aktuellen Position.
+        // A new time stop (not running since the last tick) starts at the current position.
         Vec3 pos = (frozen == null || now - frozen.lastTick() > 1) ? entity.position() : frozen.pos();
         FROZEN.put(entity, new FrozenAt(pos, now));
 
-        entity.teleportTo(pos.x, pos.y, pos.z); // bei Spielern mit Positionspaket
+        entity.teleportTo(pos.x, pos.y, pos.z); // for players with a position packet
         entity.setDeltaMovement(Vec3.ZERO);
-        entity.resetFallDistance();             // Hängen in der Luft zählt nicht als Fallen
+        entity.resetFallDistance();             // hanging in the air doesn't count as falling
         if(entity instanceof Mob mob) mob.getNavigation().stop();
     }
 

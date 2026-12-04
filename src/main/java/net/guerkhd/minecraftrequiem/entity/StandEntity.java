@@ -1,5 +1,7 @@
 package net.guerkhd.minecraftrequiem.entity;
 
+import net.guerkhd.minecraftrequiem.stand.PlayerStand;
+import net.guerkhd.minecraftrequiem.stand.StandMath;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -11,18 +13,20 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-import static net.guerkhd.minecraftrequiem.stand.StandMath.behind;
-
-//SNIPPET:22
+/**
+ * The visible stand: a body with the stand's own skin (StandRenderer) that floats behind its user.
+ * Used to be an invisible zombie in dyed leather armor with NoAI, NoGravity, Silent and Invulnerable.
+ */
 public class StandEntity extends Mob
 {
-    private static final EntityDataAccessor<Integer> DATA_TYPE =
-            SynchedEntityData.defineId(StandEntity.class, EntityDataSerializers.INT);
+    /** Which stand it is, so the client can pick the skin and model. */
+    private static final EntityDataAccessor<Integer> DATA_TYPE = SynchedEntityData.defineId(StandEntity.class, EntityDataSerializers.INT);
 
     @Nullable private UUID ownerId;
 
@@ -39,7 +43,10 @@ public class StandEntity extends Mob
         StandEntity stand = new StandEntity(ModEntities.STAND.get(), owner.level);
         stand.ownerId = owner.getUUID();
         stand.entityData.set(DATA_TYPE, standType.ordinal());
-        stand.moveTo(behind(owner, 1.5).add(0, 0.5, 0));
+        Vec3 spot = followSpot(owner);
+        stand.moveTo(spot.x, spot.y, spot.z, owner.getYRot(), owner.getXRot());
+        stand.setYHeadRot(owner.getYHeadRot());
+        stand.setYBodyRot(owner.getYRot());
         return stand;
     }
 
@@ -50,29 +57,111 @@ public class StandEntity extends Mob
         entityData.define(DATA_TYPE, StandType.UNKNOWN.ordinal());
     }
 
-    public StandType getStandType() { return StandType.byId(entityData.get(DATA_TYPE)); }
+    public StandType getStandType()
+    {
+        return StandType.byId(entityData.get(DATA_TYPE));
+    }
+
+    /** Echoes Act 3 is small. */
+    @Override
+    public boolean isBaby()
+    {
+        return getStandType() == StandType.ECHOES;
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key)
+    {
+        super.onSyncedDataUpdated(key);
+        if(DATA_TYPE.equals(key)) refreshDimensions();
+    }
 
     @Override
     public void tick()
     {
         super.tick();
-        if(level.isClientSide()) return;
-
-        Player owner = ownerId == null ? null : level.getPlayerByUUID(ownerId);
-        if(owner == null || !owner.isAlive()) { discard(); return; } // kein verwaister Stand
-
-        // Folgen: halber Weg pro Tick zum Punkt 1,5 Blöcke hinter dem Besitzer, nur nach Yaw (Fehler 21)
-        Vec3 target = behind(owner, 1.5).add(0, 0.5, 0);
-        setPos(position().add(target.subtract(position()).scale(0.5)));
-        setYRot(owner.getYRot());
-        yBodyRot = yHeadRot = owner.getYRot();
+        if(!level.isClientSide()) followOwner();
     }
 
-    // Nicht speichern, nicht treffbar, nicht schiebbar, nicht despawnen
-    @Override public boolean shouldBeSaved() { return false; }
-    @Override public boolean hurt(DamageSource source, float amount) { return false; }
-    @Override public boolean isPickable() { return false; }
-    @Override public boolean isPushable() { return false; }
-    @Override protected void doPush(Entity entity) { }
-    @Override public boolean removeWhenFarAway(double distance) { return false; }
+    private void followOwner()
+    {
+        Player owner = ownerId == null ? null : level.getPlayerByUUID(ownerId);
+        PlayerStand stand = owner != null ? PlayerStand.get(owner) : null;
+        if(owner == null || !owner.isAlive() || stand == null || !stand.getStandActive() || stand.getStandEntity() != this
+                || distanceToSqr(owner) > 50 * 50)
+        {
+            discard();
+            return;
+        }
+
+        clearFire();
+        // Half the way per tick to the spot behind the user, so it trails a little.
+        setPos(position().add(followSpot(owner).subtract(position()).scale(0.5)));
+        setYRot(owner.getYRot());
+        setXRot(owner.getXRot());
+        setYHeadRot(owner.getYHeadRot());
+        setYBodyRot(owner.getYRot());
+    }
+
+    /**
+     * 1.5 blocks behind the user and half a block up. Only the direction the user faces counts, not how far up or down
+     * they look: the look vector pulled the stand into the user (and in front of the camera) when looking down.
+     */
+    private static Vec3 followSpot(Player owner)
+    {
+        return StandMath.behind(owner, 1.5).add(0, 0.5, 0);
+    }
+
+    /**
+     * Highway to Hell is drawn above the hitbox; don't let it vanish at the screen edge.
+     */
+    @Override
+    public AABB getBoundingBoxForCulling()
+    {
+        return getStandType() == StandType.HIGHWAY_TO_HELL ? getBoundingBox().inflate(0.5).expandTowards(0, 1, 0) : super.getBoundingBoxForCulling();
+    }
+
+    // Everything below turns this into a harmless prop: not saved, not hit, not pushed, never despawned.
+
+    @Override
+    public boolean shouldBeSaved()
+    {
+        return false;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount)
+    {
+        return false;
+    }
+
+    @Override
+    public boolean isPickable()
+    {
+        return false;
+    }
+
+    @Override
+    public boolean isPushable()
+    {
+        return false;
+    }
+
+    @Override
+    protected void doPush(Entity entity) {    }
+
+    @Override
+    public void travel(Vec3 travelVector) {    }
+
+    @Override
+    public boolean removeWhenFarAway(double distance)
+    {
+        return false;
+    }
+
+    @Override
+    public boolean shouldShowName()
+    {
+        return false;
+    }
 }

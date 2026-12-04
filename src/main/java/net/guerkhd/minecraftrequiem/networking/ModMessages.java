@@ -20,8 +20,7 @@ public class ModMessages
         return packetID++;
     }
 
-    //SNIPPET:06
-    private static final String PROTOCOL_VERSION = "2"; // bei jeder Paketänderung hochzählen
+    private static final String PROTOCOL_VERSION = "3"; // count up whenever a packet changes
 
     public static void register()
     {
@@ -49,6 +48,16 @@ public class ModMessages
                 .decoder(StandDataSyncS2CPacket::new)
                 .encoder(StandDataSyncS2CPacket::toBytes)
                 .consumerMainThread(StandDataSyncS2CPacket::handle)
+                .add();
+        net.messageBuilder(StandFeedbackS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(StandFeedbackS2CPacket::new)
+                .encoder(StandFeedbackS2CPacket::toBytes)
+                .consumerMainThread(StandFeedbackS2CPacket::handle)
+                .add();
+        net.messageBuilder(StandSettingsS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(StandSettingsS2CPacket::new)
+                .encoder(StandSettingsS2CPacket::toBytes)
+                .consumerMainThread(StandSettingsS2CPacket::handle)
                 .add();
     }
 

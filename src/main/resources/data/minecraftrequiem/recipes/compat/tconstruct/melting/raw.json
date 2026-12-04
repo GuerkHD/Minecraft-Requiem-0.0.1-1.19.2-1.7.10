@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:ore_melting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "ingredient": {
+    "tag": "forge:raw_materials/guerk"
+  },
+  "rate": "metal",
+  "result": {
+    "amount": 90,
+    "fluid": "minecraftrequiem:molten_guerk"
+  },
+  "temperature": 500,
+  "time": 90
+}

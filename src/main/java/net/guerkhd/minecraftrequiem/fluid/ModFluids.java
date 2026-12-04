@@ -13,7 +13,6 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Consumer;
 
-//SNIPPET:31
 public class ModFluids
 {
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, MinecraftRequiem.MOD_ID);
@@ -38,7 +37,7 @@ public class ModFluids
     public static final RegistryObject<FlowingFluid> FLOWING_MOLTEN_GUERK = FLUIDS.register("flowing_molten_guerk",
             () -> new ForgeFlowingFluid.Flowing(ModFluids.PROPERTIES));
 
-    // Nach den RegistryObjects deklarieren; die Lambdas oben laufen erst bei der Registrierung.
+    // Declared after the RegistryObjects; the lambdas above only run when the registries fire.
     private static final ForgeFlowingFluid.Properties PROPERTIES =
             new ForgeFlowingFluid.Properties(MOLTEN_GUERK_TYPE, MOLTEN_GUERK, FLOWING_MOLTEN_GUERK);
 }

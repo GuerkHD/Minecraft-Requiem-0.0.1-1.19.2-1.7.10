@@ -15,7 +15,6 @@ import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.context.ToolHarvestContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-//SNIPPET:34
 public class HungryModifier extends Modifier implements MeleeHitModifierHook, BlockBreakModifierHook
 {
     @Override
@@ -24,7 +23,7 @@ public class HungryModifier extends Modifier implements MeleeHitModifierHook, Bl
         hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.BLOCK_BREAK);
     }
 
-    /** Jedes Guerk-Teil ist eine Stufe, jede Stufe 1/3 Chance: ab Stufe 3 klappt es immer. */
+    /** Every Guerk part is one level, every level a 1/3 chance: from level 3 on it always works. */
     private static boolean roll(ModifierEntry modifier, RandomSource random)
     {
         return random.nextInt(3) < modifier.getLevel();

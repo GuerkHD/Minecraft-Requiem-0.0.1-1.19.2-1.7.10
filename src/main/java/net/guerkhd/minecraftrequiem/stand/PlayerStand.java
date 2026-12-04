@@ -5,8 +5,12 @@ import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.networking.packet.StandDataSyncS2CPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Per-player stand data, attached as a capability (PlayerStandProvider).
+ */
 public class PlayerStand
 {
     private boolean standUser = false;
@@ -14,22 +18,28 @@ public class PlayerStand
     private int standID;
     private boolean bomb;
     private double maxY;
-    @Nullable private StandEntity standEntity; // transient: nicht in saveNBTData, nicht in copyFrom
-    //SNIPPET:C1
-    private long nextAbility; // ebenfalls transient: eine Sekunde muss keinen Relog überleben
-    public long getNextAbility() { return nextAbility; }
-    public void setNextAbility(long nextAbility) { this.nextAbility = nextAbility; }
-    //END
     //ID 0 = The World
     //ID 1 = D4C
-    //ID 2 = Magicians Red
+    //ID 2 = Magician's Red
     //ID 3 = C-Moon
     //ID 4 = Weather Report
-    //ID 5 = Echos Act 3
-    //ID 6 = Highway To Hell
+    //ID 5 = Echoes Act 3
+    //ID 6 = Highway to Hell
     //ID 7 = Killer Queen
     //ID 8 = King Crimson
     //ID 9 = Green Day
+
+    /** The summoned stand. Not saved; it gets respawned when missing. */
+    @Nullable private StandEntity standEntity;
+
+    /** Game time from which the ability key works again. Not saved: a cooldown of a second doesn't need to survive a relog. */
+    private long nextAbility;
+
+    @Nullable
+    public static PlayerStand get(Player player)
+    {
+        return player.getCapability(PlayerStandProvider.PLAYER_STAND).orElse(null);
+    }
 
     public boolean getStandUser()
     {
@@ -66,6 +76,11 @@ public class PlayerStand
         this.standID = standID;
     }
 
+    public StandType getStandType()
+    {
+        return StandType.byId(standID);
+    }
+
     public boolean getBomb()
     {
         return bomb;
@@ -84,11 +99,28 @@ public class PlayerStand
         this.maxY = maxY;
     }
 
-    public StandType getStandType() { return StandType.byId(standID); }
+    @Nullable
+    public StandEntity getStandEntity()
+    {
+        return standEntity;
+    }
+    public void setStandEntity(@Nullable StandEntity standEntity)
+    {
+        this.standEntity = standEntity;
+    }
 
-    @Nullable public StandEntity getStandEntity() { return standEntity; }
-    public void setStandEntity(@Nullable StandEntity standEntity) { this.standEntity = standEntity; }
+    public long getNextAbility()
+    {
+        return nextAbility;
+    }
+    public void setNextAbility(long nextAbility)
+    {
+        this.nextAbility = nextAbility;
+    }
 
+    /**
+     * Sends everything to the client in one packet (replaces the five *DataSyncS2CPacket classes).
+     */
     public void sync(ServerPlayer player)
     {
         ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY), player);

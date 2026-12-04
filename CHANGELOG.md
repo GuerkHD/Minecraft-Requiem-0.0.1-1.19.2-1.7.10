@@ -1,0 +1,49 @@
+# Changelog
+
+## Unreleased (1.19.2)
+
+The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where 1.19.2 allows it.
+
+### Guerk
+
+- **Guerk Dust** (Guerkstaub), `minecraftrequiem:guerk_dust`, next to Raw Guerk, as is usual in 1.19: the ore drops
+  Raw Guerk, ore crushers make Guerk Dust. Both smelt and blast into an ingot and are edible. Tags `forge:dusts/guerk`
+  and `forge:raw_materials/guerk`.
+- Crusher recipes, each only loaded with its mod, in the format of the mod's own metals:
+  - Mekanism: Enrichment Chamber (ore to 2 dust, 3 Raw Guerk to 4 dust), Crusher (ingot to dust)
+  - Thermal Expansion: Pulverizer (ore to 2 dust + 20 % gravel, Raw Guerk to 1.25 dust, ingot to dust)
+  - Immersive Engineering: Crusher (ore to 2 dust, Raw Guerk to 1 dust + 33 % a second one, ingot to dust)
+- Tinkers' Construct: Guerk is a tool material (stone tier, like the Guerk tools) with the trait Hungry, which the
+  Guerk parts already had: every Guerk part is a 1/3 chance that a hit steals half a shank and that a mined ore
+  restores half a shank. Molten Guerk melts from ore, Raw Guerk, dust, ingots, nuggets and blocks and casts into them.
+- Food Leech is shown like the vanilla attributes: `+1 Food Leech` below the attack speed.
+- Texture of Deepslate Guerk Ore in the Guerk palette.
+
+### Stands
+
+- A HUD instead of chat messages: the summoned stand's head, name and ability cost in the top left corner, grey while
+  there isn't enough food, flashing red when the ability fails for that reason. The costs shown are the server's.
+  Highway to Hell's cost is the damage its ability deals, shown as hearts, black if it would kill you.
+- Getting a stand shows a menacing ゴゴゴ in the stand's color instead of its name in chat. The Stand Remover Arrow
+  takes the stand with a sound and 2 hearts of magic damage. Without a stand, the summon key does nothing (it used to
+  write "Skill issue." into the chat).
+- Every stand is its own entity with its own skin instead of an invisible zombie in dyed leather armor; D4C, Killer
+  Queen and Magician's Red have ears, cat ears or a beak, Echoes Act 3 is small. Highway to Hell, invisible before, is
+  a purple bulb with four propeller-tipped stalks.
+- Stands and Sheer Heart Attack are half transparent, have no name tag, and only players with a stand see them.
+  Opacity (client) and visibility (server) can be configured.
+- Sheer Heart Attack is its own entity drawn as a baby turtle. It no longer grows up after 20 minutes, isn't hunted
+  by zombies and skeletons and shows no name.
+- The ability key works at most once a second; the cooldown can be configured.
+- Creatures frozen by The World can't attack either: no hits, arrows or fireballs.
+- Killer Queen's bombs remember who placed them; only that player keeps them alive and detonates them.
+- Green Day's effect shows green particles.
+- `/stand give <player> <stand|random>` and `/stand remove <player>` for operators.
+- Names as in the series: Echoes Act 3, 3 Freeze, Green Day Mold.
+
+### Config
+
+- `minecraftrequiem-common.toml`: ability costs and cooldown, Killer Queen's block damage, stand visibility.
+  `minecraftrequiem-client.toml`: stand opacity. The server config and the unused ore values are gone; the ore vein
+  is data (`data/minecraftrequiem/worldgen`).
+- Config screen in the mod list: Mods, Minecraft Requiem, Config.

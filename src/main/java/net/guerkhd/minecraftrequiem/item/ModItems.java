@@ -3,7 +3,7 @@ package net.guerkhd.minecraftrequiem.item;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.item.Custom.RequiemArrowItem;
 import net.guerkhd.minecraftrequiem.item.Custom.StandArrowItem;
-import net.guerkhd.minecraftrequiem.item.Custom.StandRemoveArrowItem;
+import net.guerkhd.minecraftrequiem.item.Custom.StandRemoverArrowItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -26,6 +26,12 @@ public class ModItems
             () -> new Item(new Item.Properties()
                     .food(Foods.RAW_GUERK)
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+    // Ore crushers make this out of Guerk Ore, Raw Guerk and ingots (data/*/recipes/compat).
+    public static final RegistryObject<Item> GUERK_DUST = ITEMS.register("guerk_dust",
+            () -> new Item(new Item.Properties()
+                    .food(Foods.GUERK_DUST)
+                    .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+
     public static final RegistryObject<Item> GUERK_NUGGET = ITEMS.register("guerk_nugget",
             () -> new Item(new Item.Properties()
                     .food(Foods.GUERK_NUGGET)
@@ -51,8 +57,8 @@ public class ModItems
                     .stacksTo(1)
                     .fireResistant()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
-    public static final RegistryObject<StandRemoveArrowItem> REMOVER_ARROW = ITEMS.register("remover_arrow",
-            () -> new StandRemoveArrowItem(new Item.Properties()
+    public static final RegistryObject<StandRemoverArrowItem> REMOVER_ARROW = ITEMS.register("remover_arrow",
+            () -> new StandRemoverArrowItem(new Item.Properties()
                     .stacksTo(1)
                     .fireResistant()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
@@ -85,11 +91,22 @@ public class ModItems
                 .fast()
                 .effect(() -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 0), 0.8f)
                 .build();
+        public static final FoodProperties GUERK_DUST = RAW_GUERK;
+
         public static final FoodProperties GUERK_NUGGET = new FoodProperties.Builder()
                 .nutrition(1)
                 .saturationMod(0.3f)
                 .fast()
                 .build();
+    }
+
+    /** Food a hit with a Guerk tool steals (ModEvents.foodLeech): half a shank. */
+    public static final int GUERK_FOOD_LEECH = 1;
+
+    public static boolean hasFoodLeech(ItemStack stack)
+    {
+        return stack.is(GUERK_SWORD.get()) || stack.is(GUERK_PICKAXE.get()) || stack.is(GUERK_AXE.get())
+                || stack.is(GUERK_SHOVEL.get()) || stack.is(GUERK_HOE.get());
     }
 
     public static void register(IEventBus eventBus)

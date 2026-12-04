@@ -19,15 +19,14 @@ public class GreenDayEffect extends MobEffect
         if(!plivingEntity.level.isClientSide())
         {
             LivingEntity entity = plivingEntity; int amplifier = pAmplifier;
-            //SNIPPET:13b
-            // GreenDayEffect.applyEffectTick
+            // Poison one level weaker than the mold, renewed while it lasts.
             MobEffectInstance poison = entity.getEffect(MobEffects.POISON);
             if(amplifier > 0)
             {
                 if(poison == null || poison.getAmplifier() < amplifier - 1)
                     entity.addEffect(new MobEffectInstance(MobEffects.POISON, 30, amplifier - 1));
             }
-            else if(poison != null && poison.getDuration() <= 30) // nur das eigene, kurze Gift beenden
+            else if(poison != null && poison.getDuration() <= 30) // only end its own short poison
             {
                 entity.removeEffect(MobEffects.POISON);
             }

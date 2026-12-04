@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:material",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "ingredient": {
+    "tag": "forge:storage_blocks/guerk"
+  },
+  "leftover": {
+    "count": 1,
+    "tag": "forge:ingots/guerk"
+  },
+  "material": "minecraftrequiem:guerk",
+  "needed": 1,
+  "value": 9
+}

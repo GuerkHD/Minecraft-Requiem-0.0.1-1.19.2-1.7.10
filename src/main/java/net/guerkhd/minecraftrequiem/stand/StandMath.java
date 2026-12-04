@@ -8,7 +8,7 @@ public final class StandMath
 {
     private StandMath() { }
 
-    /** Der Punkt `distance` Blöcke hinter einem Entity, unabhängig davon, wohin es nach oben oder unten schaut. */
+    /** The spot `distance` blocks behind an entity, no matter how far up or down it looks. */
     public static Vec3 behind(LivingEntity target, double distance)
     {
         float yaw = target.getYRot() * Mth.DEG_TO_RAD;

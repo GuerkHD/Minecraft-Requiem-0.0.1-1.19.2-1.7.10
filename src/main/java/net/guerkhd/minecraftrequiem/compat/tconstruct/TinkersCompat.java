@@ -5,10 +5,10 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
 
-/** Nur laden, wenn ModList.get().isLoaded("tconstruct"). */
+/** Only load when ModList.get().isLoaded("tconstruct"). */
 public class TinkersCompat
 {
-    // Registrierung, wie in TinkerModifiers
+    // Registered like in TinkerModifiers
     private static final ModifierDeferredRegister MODIFIERS = ModifierDeferredRegister.create(MinecraftRequiem.MOD_ID);
     public static final StaticModifier<HungryModifier> HUNGRY = MODIFIERS.register("hungry", HungryModifier::new);
 

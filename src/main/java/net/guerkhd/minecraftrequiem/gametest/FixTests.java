@@ -7,6 +7,7 @@ import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.PlayerStandProvider;
 import net.guerkhd.minecraftrequiem.stand.StandMath;
+import net.guerkhd.minecraftrequiem.stand.StandManager;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -91,16 +92,15 @@ public class FixTests
         s.makeStandUser(); s.setStandID(StandType.MAGICIANS_RED.ordinal()); s.activateStand(); s.setBomb(true);
         try
         {
-            Method checkBomb = ModEvents.class.getDeclaredMethod("checkBomb", ServerPlayer.class, PlayerStand.class);
-            Method fire = ModEvents.class.getDeclaredMethod("refreshFireResistance", ServerPlayer.class, PlayerStand.class);
-            checkBomb.setAccessible(true); fire.setAccessible(true);
+            Method checkBomb = net.guerkhd.minecraftrequiem.event.ModTickEvents.class.getDeclaredMethod("clearLostBomb", ServerPlayer.class, PlayerStand.class);
+            checkBomb.setAccessible(true);
             checkBomb.invoke(null, p, s);
-            report("f09", "Bombe ohne Ziel nach checkBomb: bomb=" + s.getBomb());
+            report("f09", "Bombe ohne Ziel nach clearLostBomb: bomb=" + s.getBomb());
             check(helper, !(s.getBomb()), "Bomben-Flag bleibt gesetzt");
-            fire.invoke(null, p, s);
+            StandManager.keepStandEffects(p, s);
             boolean first = p.hasEffect(MobEffects.FIRE_RESISTANCE);
             p.removeAllEffects(); // Milch
-            fire.invoke(null, p, s);
+            StandManager.keepStandEffects(p, s);
             boolean again = p.hasEffect(MobEffects.FIRE_RESISTANCE);
             report("f12", "Feuerresistenz: gesetzt=" + first + ", nach Milch wieder da=" + again);
             check(helper, first && again, "Feuerresistenz fehlt");
@@ -155,7 +155,7 @@ public class FixTests
         level.addNewPlayer(p); // damit StandEntity.tick seinen Besitzer findet
         PlayerStand s = stand(p);
         s.makeStandUser(); s.setStandID(StandType.THE_WORLD.ordinal()); s.activateStand();
-        ModEvents.ensureStandEntity(p, s);
+        StandManager.ensureStandEntity(p, s);
         StandEntity entity = s.getStandEntity();
         check(helper, entity != null && entity.isAlive(), "kein Stand-Entity");
 
@@ -174,7 +174,7 @@ public class FixTests
         {
             report("f20", "Stand nach dem Verschwinden des Besitzers entfernt: " + entity.isRemoved());
             check(helper, entity.isRemoved(), "verwaister Stand bleibt");
-            ModEvents.ensureStandEntity(p, s);
+            StandManager.ensureStandEntity(p, s);
             report("f20", "ensureStandEntity spawnt neu: " + (s.getStandEntity() != null && s.getStandEntity() != entity));
             check(helper, s.getStandEntity() != null && s.getStandEntity() != entity, "kein neuer Stand");
             helper.succeed();
@@ -205,9 +205,8 @@ public class FixTests
         Vec3 at = helper.absoluteVec(new Vec3(2.5, 1, 1.5));
         standEntity.moveTo(at);
         level.addFreshEntity(standEntity);
-        net.minecraft.world.entity.animal.Turtle sha = helper.spawn(EntityType.TURTLE, new Vec3(3.5, 1, 1.5));
-        sha.setBaby(true); sha.setNoAi(true); sha.setInvulnerable(true);
-        sha.setCustomName(net.minecraft.network.chat.Component.literal("Sheer Heart Attack"));
+        net.guerkhd.minecraftrequiem.entity.SheerHeartAttack sha = net.guerkhd.minecraftrequiem.entity.SheerHeartAttack.create(level, helper.absoluteVec(new Vec3(3.5, 1, 1.5)), 0f);
+        level.addFreshEntity(sha);
         net.minecraft.world.entity.animal.Pig pig = helper.spawn(EntityType.PIG, new Vec3(5.5, 1, 1.5));
         pig.setNoAi(true);
         float pig0 = pig.getHealth(), sha0 = sha.getHealth();
@@ -226,7 +225,7 @@ public class FixTests
         FakePlayer owner = standUser(helper, "requiem_owner18", StandType.THE_WORLD, 1.5);
         level.addNewPlayer(owner);
         PlayerStand s = stand(owner);
-        ModEvents.ensureStandEntity(owner, s);
+        StandManager.ensureStandEntity(owner, s);
         StandEntity entity = s.getStandEntity();
         helper.runAtTickTime(3605, () ->
         {
@@ -246,7 +245,7 @@ public class FixTests
         owner.setYRot(135); owner.setYHeadRot(135); owner.setXRot(80);
         level.addNewPlayer(owner);
         PlayerStand s = stand(owner);
-        ModEvents.ensureStandEntity(owner, s);
+        StandManager.ensureStandEntity(owner, s);
         StandEntity entity = s.getStandEntity();
         helper.runAtTickTime(20, () ->
         {

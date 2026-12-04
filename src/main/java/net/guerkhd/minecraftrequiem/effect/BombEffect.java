@@ -23,8 +23,7 @@ public class BombEffect extends MobEffect
         super.applyEffectTick(plivingEntity, pAmplifier);
     }
 
-    //SNIPPET:B1
-    /** Das Ziel merkt sich, wer die Bombe gelegt hat (in getPersistentData, wird mit dem Entity gespeichert). */
+    /** The target remembers who placed the bomb (in getPersistentData, saved with the entity). */
     private static final String BOMBER = "minecraftrequiem_bomber";
 
     public static void place(LivingEntity target, Player bomber)
@@ -44,7 +43,6 @@ public class BombEffect extends MobEffect
         target.removeEffect(ModEffects.BOMB.get());
         target.getPersistentData().remove(BOMBER);
     }
-    //END
 
     @Override
     public boolean isDurationEffectTick(int pDuration, int pAmplifier)

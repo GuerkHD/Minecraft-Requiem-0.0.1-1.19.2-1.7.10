@@ -12,7 +12,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-//SNIPPET:23
 @Mod.EventBusSubscriber(modid = MinecraftRequiem.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEntities
 {
@@ -25,13 +24,22 @@ public class ModEntities
                     .fireImmune()
                     .noSummon()
                     .clientTrackingRange(8)
-                    .updateInterval(1) // jeden Tick an Clients schicken, sonst ruckelt das Folgen
+                    .updateInterval(1) // every tick, otherwise following the user stutters
                     .build(new ResourceLocation(MinecraftRequiem.MOD_ID, "stand").toString()));
 
-    // MOD-Bus: jedes Mob braucht Attribute
+    // A baby turtle's size.
+    public static final RegistryObject<EntityType<SheerHeartAttack>> SHEER_HEART_ATTACK = ENTITY_TYPES.register("sheer_heart_attack",
+            () -> EntityType.Builder.<SheerHeartAttack>of(SheerHeartAttack::new, MobCategory.MISC)
+                    .sized(1.2f, 0.4f)
+                    .fireImmune()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .build(new ResourceLocation(MinecraftRequiem.MOD_ID, "sheer_heart_attack").toString()));
+
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event)
     {
-        event.put(ModEntities.STAND.get(), Mob.createMobAttributes().build());
+        event.put(STAND.get(), Mob.createMobAttributes().build());
+        event.put(SHEER_HEART_ATTACK.get(), Mob.createMobAttributes().build());
     }
 }
