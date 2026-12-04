@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0-1.7.10 (2026-12-04)
 
 Same as the separate mods:
 
@@ -8,9 +8,8 @@ Same as the separate mods:
 - Creatures frozen by The World can't attack either: no hits, arrows or fireballs. Before, they only stood still.
 - Killer Queen's bombs remember who placed them. Only that player keeps them alive and can detonate them; before,
   every Killer Queen user detonated every bomb within 50 blocks.
-- The config can be changed in game: Mods, Minecraft Requiem, Config. Costs and visibility apply right away, in
-  singleplayer and on a LAN host also for everyone else; the ore settings apply to newly generated chunks; potion IDs
-  and the Tinkers' material ID need a restart.
+- The config can be changed in the main menu: Mods, Minecraft Requiem, Config. The ore settings apply to newly
+  generated chunks; potion IDs and the Tinkers' material ID need a restart.
 - Immersive Engineering: its Crusher, Arc Furnace and Engineer's Hammer already handle Guerk through the ore dictionary.
 
 ## 1.0.1-1.7.10 (2026-12-01)
