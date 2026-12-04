@@ -49,9 +49,6 @@ public class MinecraftRequiemCommonConfig
 
     public static Configuration config;
 
-    /** Set on every (re)load; the server then sends the new settings to everyone on its next tick (ModTickEvents). */
-    public static volatile boolean settingsChanged;
-
     public static void load(File file)
     {
         config = new Configuration(file);
@@ -112,7 +109,6 @@ public class MinecraftRequiemCommonConfig
         }
 
         if(config.hasChanged()) config.save();
-        settingsChanged = true;
     }
 
     private static ModExplosion.BlockInteraction blockInteraction(String value, ModExplosion.BlockInteraction fallback)
