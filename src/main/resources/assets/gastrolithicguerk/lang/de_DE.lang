@@ -1,5 +1,5 @@
 item.gastrolithicguerk.guerk_ingot.name=Guerkbarren
-item.gastrolithicguerk.raw_guerk.name=Rohguerk
+item.gastrolithicguerk.raw_guerk.name=Guerkstaub
 item.gastrolithicguerk.guerk_nugget.name=Guerkklumpen
 
 item.gastrolithicguerk.guerk_sword.name=Guerkschwert
@@ -22,12 +22,12 @@ material.gastrolithicguerk.guerk=Guerk
 material.gastrolithicguerk.guerk.ability=Hungrig
 
 config.gastrolithicguerk.guerk_ore_spawn=Guerkerz
-config.gastrolithicguerk.guerk_ore_spawn.tooltip=Gilt für neu erzeugte Chunks
+config.gastrolithicguerk.guerk_ore_spawn.tooltip=Regeln für die Generierung von Guerkerz
 config.gastrolithicguerk.veinsPerChunk=Adern pro Chunk
-config.gastrolithicguerk.veinsPerChunk.tooltip=Wie viele Adern pro Chunk entstehen
+config.gastrolithicguerk.veinsPerChunk.tooltip=Wie viele Adern pro Chunk generiert werden
 config.gastrolithicguerk.veinSize=Adergröße
-config.gastrolithicguerk.veinSize.tooltip=Wie viele Blöcke eine Ader hat
-config.gastrolithicguerk.mod_compatibility=Andere Mods
+config.gastrolithicguerk.veinSize.tooltip=Wie viele Blöcke Erz pro Ader generiert werden
+config.gastrolithicguerk.mod_compatibility=Mod-Kompatibilität
 config.gastrolithicguerk.mod_compatibility.tooltip=Einstellungen für andere Mods
 config.gastrolithicguerk.tinkersMaterialId=Tinkers'-Material-ID
 config.gastrolithicguerk.tinkersMaterialId.tooltip=Muss eindeutig sein

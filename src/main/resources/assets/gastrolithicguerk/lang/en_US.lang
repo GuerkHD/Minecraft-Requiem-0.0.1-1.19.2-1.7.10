@@ -1,5 +1,5 @@
 item.gastrolithicguerk.guerk_ingot.name=Guerk Ingot
-item.gastrolithicguerk.raw_guerk.name=Raw Guerk
+item.gastrolithicguerk.raw_guerk.name=Guerk Dust
 item.gastrolithicguerk.guerk_nugget.name=Guerk Nugget
 
 item.gastrolithicguerk.guerk_sword.name=Guerk Sword
@@ -22,12 +22,12 @@ material.gastrolithicguerk.guerk=Guerk
 material.gastrolithicguerk.guerk.ability=Hungry
 
 config.gastrolithicguerk.guerk_ore_spawn=Guerk Ore
-config.gastrolithicguerk.guerk_ore_spawn.tooltip=Applies to newly generated chunks
+config.gastrolithicguerk.guerk_ore_spawn.tooltip=Rules for the generation of Guerk Ore
 config.gastrolithicguerk.veinsPerChunk=Veins per chunk
 config.gastrolithicguerk.veinsPerChunk.tooltip=How many veins spawn per chunk
 config.gastrolithicguerk.veinSize=Vein size
-config.gastrolithicguerk.veinSize.tooltip=How many blocks spawn per vein
-config.gastrolithicguerk.mod_compatibility=Other mods
+config.gastrolithicguerk.veinSize.tooltip=How many ore blocks spawn per vein
+config.gastrolithicguerk.mod_compatibility=Mod compatibility
 config.gastrolithicguerk.mod_compatibility.tooltip=Settings for other mods
 config.gastrolithicguerk.tinkersMaterialId=Tinkers' material ID
 config.gastrolithicguerk.tinkersMaterialId.tooltip=Must be unique
