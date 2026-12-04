@@ -19,7 +19,7 @@ import java.util.Random;
 
 /**
  * Tinkers' Construct:
- * - Molten Guerk: melting ore (2 ingots), Raw Guerk, nuggets, ingots and blocks in the smeltery and casting them back.
+ * - Molten Guerk: melting ore (2 ingots), Guerk Dust, nuggets, ingots and blocks in the smeltery and casting them back.
  *   Tinkers generates all of these from the ore dictionary once a fluid type called "Guerk" exists.
  * - Guerk as a tool material (stats like the stone tier of the vanilla Guerk tools) that can be cast into tool parts.
  * - Guerk parts give tools the ability Hungry: Food Leech on hits and half a shank per mined ore, a 1/3 chance per part.

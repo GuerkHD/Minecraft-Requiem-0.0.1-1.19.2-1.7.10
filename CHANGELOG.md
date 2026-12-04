@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Raw Guerk is now called Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`.
+- Reworded config names and tooltips.
+
 ## 1.1.0-1.7.10 (2026-12-04)
 
 - The config can be changed in the main menu: Mods, Gastrolithic Guerk, Config. The ore settings apply to newly generated

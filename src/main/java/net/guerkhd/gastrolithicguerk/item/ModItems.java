@@ -45,7 +45,7 @@ public class ModItems
         // 1.19 forge tags -> ore dictionary
         OreDictionary.registerOre("ingotGuerk", GUERK_INGOT);
         OreDictionary.registerOre("nuggetGuerk", GUERK_NUGGET);
-        // Raw Guerk is what crushers make out of the ore (2 per ore), so it takes the place of a dust.
+        // Crushers make 2 Guerk Dust per ore.
         OreDictionary.registerOre("dustGuerk", RAW_GUERK);
     }
 

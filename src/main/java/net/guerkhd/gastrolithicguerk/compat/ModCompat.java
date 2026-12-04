@@ -11,7 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
  * Support for other mods. None of them is required: every integration only runs if its mod is installed,
  * and all of them go through IMC messages or reflection, so the mod also builds and runs without them.
  *
- * The ore dictionary does most of the work: oreGuerk, ingotGuerk, nuggetGuerk, blockGuerk and dustGuerk (Raw Guerk).
+ * The ore dictionary does most of the work: oreGuerk, ingotGuerk, nuggetGuerk, blockGuerk and dustGuerk.
  * Thermal Expansion and Immersive Engineering need nothing else; their machines generate Guerk recipes on their own.
  */
 public class ModCompat
