@@ -23,7 +23,7 @@ public class ModRecipes
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_SHOVEL), "X", "#", "#", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_HOE), "XX", " #", " #", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
 
-        GameRegistry.addSmelting(ModItems.RAW_GUERK, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
+        GameRegistry.addSmelting(ModItems.GUERK_DUST, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
         GameRegistry.addSmelting(ModBlocks.GUERK_ORE, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
     }
 }

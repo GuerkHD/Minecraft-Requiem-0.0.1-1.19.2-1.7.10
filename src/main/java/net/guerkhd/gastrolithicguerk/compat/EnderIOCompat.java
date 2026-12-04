@@ -9,7 +9,7 @@ import net.guerkhd.gastrolithicguerk.GastrolithicGuerk;
  */
 class EnderIOCompat
 {
-    private static final String RAW_GUERK = "modID=\"" + GastrolithicGuerk.MOD_ID + "\" itemName=\"raw_guerk\"";
+    private static final String GUERK_DUST = "modID=\"" + GastrolithicGuerk.MOD_ID + "\" itemName=\"guerk_dust\"";
 
     static void init()
     {
@@ -18,13 +18,13 @@ class EnderIOCompat
                 + "<recipe name=\"GuerkOre\" energyCost=\"3600\">"
                 + "<input><itemStack oreDictionary=\"oreGuerk\" /></input>"
                 + "<output>"
-                + "<itemStack " + RAW_GUERK + " number=\"2\" />"
+                + "<itemStack " + GUERK_DUST + " number=\"2\" />"
                 + "<itemStack modID=\"minecraft\" itemName=\"cobblestone\" chance=\"0.15\" />"
                 + "</output>"
                 + "</recipe>"
                 + "<recipe name=\"GuerkIngot\" energyCost=\"2400\">"
                 + "<input><itemStack oreDictionary=\"ingotGuerk\" /></input>"
-                + "<output><itemStack " + RAW_GUERK + " /></output>"
+                + "<output><itemStack " + GUERK_DUST + " /></output>"
                 + "</recipe>"
                 + "</recipeGroup>"
                 + "</SAGMillRecipes>";

@@ -19,6 +19,6 @@ class RailcraftCompat
         Method addOutput = Class.forName("mods.railcraft.api.crafting.IRockCrusherRecipe").getMethod("addOutput", ItemStack.class, float.class);
 
         Object recipe = createNewRecipe.invoke(rockCrusher, ModCompat.ore(), true, false);
-        addOutput.invoke(recipe, ModCompat.rawGuerk(2), 1.0f);
+        addOutput.invoke(recipe, ModCompat.guerkDust(2), 1.0f);
     }
 }

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Raw Guerk is now called Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`.
+- Raw Guerk is now Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`; its ID is `gastrolithicguerk:guerk_dust`.
 - Reworded config names and tooltips.
 
 ## 1.1.0-1.7.10 (2026-12-04)
