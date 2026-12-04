@@ -75,9 +75,9 @@ public class ModCompat
         return new ItemStack(ModItems.GUERK_INGOT);
     }
 
-    static ItemStack rawGuerk(int amount)
+    static ItemStack guerkDust(int amount)
     {
-        return new ItemStack(ModItems.RAW_GUERK, amount);
+        return new ItemStack(ModItems.GUERK_DUST, amount);
     }
 
     static NBTTagCompound nbt(ItemStack stack)

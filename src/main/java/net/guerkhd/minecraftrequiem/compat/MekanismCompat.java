@@ -12,8 +12,8 @@ class MekanismCompat
 {
     static void init()
     {
-        sendRecipe("EnrichmentChamberRecipe", ModCompat.ore(), ModCompat.rawGuerk(2));
-        sendRecipe("CrusherRecipe", ModCompat.ingot(), ModCompat.rawGuerk(1));
+        sendRecipe("EnrichmentChamberRecipe", ModCompat.ore(), ModCompat.guerkDust(2));
+        sendRecipe("CrusherRecipe", ModCompat.ingot(), ModCompat.guerkDust(1));
     }
 
     private static void sendRecipe(String type, ItemStack input, ItemStack output)

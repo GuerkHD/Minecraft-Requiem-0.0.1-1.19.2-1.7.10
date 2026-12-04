@@ -20,7 +20,7 @@ class IC2Compat
         Constructor<?> oreDictInput = Class.forName("ic2.api.recipe.RecipeInputOreDict").getConstructor(String.class, int.class);
         Method addRecipe = Class.forName("ic2.api.recipe.IMachineRecipeManager").getMethod("addRecipe", recipeInput, NBTTagCompound.class, ItemStack[].class);
 
-        addRecipe.invoke(macerator, oreDictInput.newInstance("oreGuerk", 1), null, new ItemStack[]{ModCompat.rawGuerk(2)});
-        addRecipe.invoke(macerator, oreDictInput.newInstance("ingotGuerk", 1), null, new ItemStack[]{ModCompat.rawGuerk(1)});
+        addRecipe.invoke(macerator, oreDictInput.newInstance("oreGuerk", 1), null, new ItemStack[]{ModCompat.guerkDust(2)});
+        addRecipe.invoke(macerator, oreDictInput.newInstance("ingotGuerk", 1), null, new ItemStack[]{ModCompat.guerkDust(1)});
     }
 }

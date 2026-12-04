@@ -37,7 +37,7 @@ public class ModRecipes
         // New in the 1.7.10 version: the Remover Arrow had no recipe. The empty bucket goes back into the inventory, as with cake.
         GameRegistry.addShapelessRecipe(new ItemStack(ModItems.REMOVER_ARROW), ModItems.REQUIEM_ARROW, Items.milk_bucket);
 
-        GameRegistry.addSmelting(ModItems.RAW_GUERK, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
+        GameRegistry.addSmelting(ModItems.GUERK_DUST, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
         GameRegistry.addSmelting(ModBlocks.GUERK_ORE, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
     }
 }

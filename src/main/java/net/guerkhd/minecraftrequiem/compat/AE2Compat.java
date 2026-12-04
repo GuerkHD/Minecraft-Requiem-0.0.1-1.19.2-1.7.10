@@ -12,8 +12,8 @@ class AE2Compat
 {
     static void init()
     {
-        sendGrindable(ModCompat.ore(), ModCompat.rawGuerk(1), ModCompat.rawGuerk(1), 0.9f, 8);
-        sendGrindable(ModCompat.ingot(), ModCompat.rawGuerk(1), null, 0, 4);
+        sendGrindable(ModCompat.ore(), ModCompat.guerkDust(1), ModCompat.guerkDust(1), 0.9f, 8);
+        sendGrindable(ModCompat.ingot(), ModCompat.guerkDust(1), null, 0, 4);
     }
 
     private static void sendGrindable(ItemStack input, ItemStack output, ItemStack optional, float chance, int turns)

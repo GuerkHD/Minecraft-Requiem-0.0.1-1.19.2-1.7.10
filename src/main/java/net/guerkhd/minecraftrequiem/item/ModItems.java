@@ -18,7 +18,7 @@ public class ModItems
     public static final int GUERK_FOOD_LEECH = 1;
 
     public static Item GUERK_INGOT;
-    public static Item RAW_GUERK;
+    public static Item GUERK_DUST;
     public static Item GUERK_NUGGET;
 
     public static Item STAND_ARROW;
@@ -37,7 +37,7 @@ public class ModItems
     public static void register()
     {
         GUERK_INGOT = register("guerk_ingot", new GuerkFoodItem(Foods.GUERK_INGOT));
-        RAW_GUERK = register("raw_guerk", new GuerkFoodItem(Foods.RAW_GUERK));
+        GUERK_DUST = register("guerk_dust", new GuerkFoodItem(Foods.GUERK_DUST));
         GUERK_NUGGET = register("guerk_nugget", new GuerkFoodItem(Foods.GUERK_NUGGET));
 
         STAND_ARROW = register("stand_arrow", new StandArrowItem().setMaxStackSize(1));
@@ -55,8 +55,7 @@ public class ModItems
         // 1.19 forge tags -> ore dictionary
         OreDictionary.registerOre("ingotGuerk", GUERK_INGOT);
         OreDictionary.registerOre("nuggetGuerk", GUERK_NUGGET);
-        // Crushers make 2 Guerk Dust per ore.
-        OreDictionary.registerOre("dustGuerk", RAW_GUERK);
+        OreDictionary.registerOre("dustGuerk", GUERK_DUST);
     }
 
     public static boolean isGuerkTool(Item item)
@@ -87,7 +86,7 @@ public class ModItems
                 .nutrition(5)
                 .saturationMod(1.2f)
                 .build();
-        public static final FoodProperties RAW_GUERK = new FoodProperties.Builder()
+        public static final FoodProperties GUERK_DUST = new FoodProperties.Builder()
                 .nutrition(2)
                 .saturationMod(0.6f)
                 .fast()

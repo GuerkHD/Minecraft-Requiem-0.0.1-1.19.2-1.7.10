@@ -42,7 +42,7 @@ class ThaumcraftCompat
         registerEntity = api.getMethod("registerEntityTag", String.class, aspectList, Array.newInstance(entityNbtClass, 0).getClass());
 
         tag(ModBlocks.GUERK_ORE, "terra", 1, "metallum", 3, "fames", 1);
-        tag(ModItems.RAW_GUERK, "metallum", 3, "perditio", 1, "fames", 1);
+        tag(ModItems.GUERK_DUST, "metallum", 3, "perditio", 1, "fames", 1);
         tag(ModItems.GUERK_INGOT, "metallum", 4, "fames", 2);
         tag(ModItems.GUERK_NUGGET, "metallum", 1);
         tag(ModBlocks.GUERK_BLOCK, "metallum", 27, "fames", 13);
