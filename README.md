@@ -51,7 +51,7 @@ current stand) and `/stand remove <player>`.
 | C-Moon | everything within 15 blocks floats up for 2 seconds | 7 |
 | Weather Report | starts a thunderstorm; during one, strikes lightning where you look | 6 |
 | Echoes Act 3 | passive: every hit you land pins the target down (3 Freeze) | 12 per hit |
-| Highway to Hell | V hurts you (1 damage, with a sword or tool its attack damage + 1); any damage you take also hits the closest creature within 20 blocks, which is marked with purple particles | health |
+| Highway to Hell | V hurts you (1 damage, with a weapon or tool its attack damage + 1); any damage you take also hits the closest creature within 20 blocks, which is marked with purple particles | health |
 | Killer Queen | your next hit turns the target into a bomb, V detonates it. Sneak + V places Sheer Heart Attack, which V detonates as well. Only you can detonate your bombs. | 7 |
 | King Crimson | Epitaph for 5 seconds: the next hit is skipped and you land behind the attacker, with Strength II | 9 |
 | Green Day | players within 15 blocks are poisoned whenever they go below their current height, the deeper the stronger; monsters are poisoned | 12 |

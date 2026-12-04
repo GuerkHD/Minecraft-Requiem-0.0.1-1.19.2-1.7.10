@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Highway to Hell's ability also works with PvP off and no longer counts as a hit with the user's own weapon, which
+  could cost half a shank with a Guerk tool (Food Leech, Hungry). Every weapon counts, Tinkers' tools included, with
+  the attack damage of its tooltip + 1; before, only swords and tools did and Tinkers' tools dealt 1.
 - Reworded names and config tooltips. Green Day's effect is now Green Day Mold, C-Moon's Reversed Gravity; in German,
   Gold Infused Obsidian is now Golddurchsetzter Obsidian.
 
@@ -55,7 +58,7 @@ ore became its own mod, Gastrolithic Guerk. Worlds can't be carried over between
 - **Potion IDs** are configurable (70-74 and 76), because 1.7.10 has no effect registry.
 - **Fire resistant items** don't exist, so the arrows can burn in lava.
 - **Experience:** the Stand Arrow still takes the XP of 30 levels, which is 825 points in 1.7.10 (1395 in 1.19).
-- **Attack cooldown** came in 1.9, so Highway to Hell without a sword or tool always deals 1 damage.
+- **Attack cooldown** came in 1.9, so Highway to Hell with an empty hand always deals 1 damage.
 - The config is a Forge `.cfg` file, `config/minecraftrequiem-common.cfg`. The empty client config is gone.
 
 ### Fixed 1.19 bugs
