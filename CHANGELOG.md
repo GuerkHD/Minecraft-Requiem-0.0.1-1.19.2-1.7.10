@@ -18,6 +18,9 @@ The fixes from the guide, and everything the 1.7.10 version (1.2.0) added, where
   restores half a shank. Molten Guerk melts from ore, Raw Guerk, dust, ingots, nuggets and blocks and casts into them.
 - Food Leech is shown like the attack damage: `1 Food Leech` in dark green below the attack speed.
 - Texture of Deepslate Guerk Ore in the Guerk palette.
+- New texture for the Guerk Block: the drawing of the vanilla gold and diamond blocks in the Guerk Block's colors.
+- New texture for Gold Infused Obsidian: obsidian with the veins of crying obsidian, in the gold of gilded blackstone.
+- New texture for the Edible Block of Gold: the vanilla gold block, its darker half in the Guerk Block's colors.
 
 ### Stands
 
