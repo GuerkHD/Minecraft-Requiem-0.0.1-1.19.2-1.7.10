@@ -44,4 +44,9 @@ public class ModMessages
     {
         INSTANCE.sendTo(message, player);
     }
+
+    public static void sendToAll(IMessage message)
+    {
+        INSTANCE.sendToAll(message);
+    }
 }

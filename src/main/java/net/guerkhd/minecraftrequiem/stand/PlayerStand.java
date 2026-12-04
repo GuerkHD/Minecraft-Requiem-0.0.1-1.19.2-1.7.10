@@ -39,6 +39,9 @@ public class PlayerStand implements IExtendedEntityProperties
     /** The summoned stand. Not saved; it gets respawned when missing. */
     private EntityStand standEntity;
 
+    /** World time from which the ability key works again. Not saved: a cooldown of a second doesn't need to survive a relog. */
+    private long nextAbility;
+
     public PlayerStand(EntityPlayer player)
     {
         this.player = player;
@@ -119,6 +122,15 @@ public class PlayerStand implements IExtendedEntityProperties
     public void setStandEntity(EntityStand standEntity)
     {
         this.standEntity = standEntity;
+    }
+
+    public long getNextAbility()
+    {
+        return nextAbility;
+    }
+    public void setNextAbility(long nextAbility)
+    {
+        this.nextAbility = nextAbility;
     }
 
     public void copyFrom(PlayerStand source)

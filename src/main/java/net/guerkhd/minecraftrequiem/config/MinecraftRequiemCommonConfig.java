@@ -1,9 +1,13 @@
 package net.guerkhd.minecraftrequiem.config;
 
+import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.util.ModExplosion;
 import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MinecraftRequiemCommonConfig
 {
@@ -11,6 +15,9 @@ public class MinecraftRequiemCommonConfig
     private static final String KILLER_QUEEN = "killer_queen_bombs";
     private static final String POTIONS = "potion_ids";
     private static final String STANDS = "stands";
+
+    /** In the order the config screen shows them. */
+    public static final String[] CATEGORIES = {COSTS, KILLER_QUEEN, STANDS, POTIONS};
 
     private static final String[] BLOCK_INTERACTIONS = {"NONE", "BREAK", "DESTROY"};
 
@@ -23,6 +30,8 @@ public class MinecraftRequiemCommonConfig
     public static int KILLER_QUEEN_COST = 7;
     public static int KING_CRIMSON_COST = 9;
     public static int GREEN_DAY_COST = 12;
+
+    public static int ABILITY_COOLDOWN = 20;
 
     public static ModExplosion.BlockInteraction BOMB_DESTRUCTION = ModExplosion.BlockInteraction.NONE;
     public static ModExplosion.BlockInteraction HEART_ATTACK_DESTRUCTION = ModExplosion.BlockInteraction.BREAK;
@@ -38,12 +47,25 @@ public class MinecraftRequiemCommonConfig
     public static boolean ONLY_STAND_USERS_SEE_STANDS = true;
     public static float STAND_OPACITY = 0.5f;
 
+    public static Configuration config;
+
+    /** Set on every (re)load; the server then sends the new settings to everyone on its next tick (ModTickEvents). */
+    public static volatile boolean settingsChanged;
+
     public static void load(File file)
     {
-        Configuration config = new Configuration(file);
+        config = new Configuration(file);
         config.load();
+        sync();
+    }
 
-        config.setCategoryComment(COSTS, "Stand ability costs");
+    /**
+     * Reads all values. Also called when the config screen changed something.
+     */
+    public static void sync()
+    {
+        config.setCategoryComment(COSTS, "Stand ability costs and cooldown");
+        ABILITY_COOLDOWN = config.getInt("abilityCooldown", COSTS, 20, 0, 1200, "Ticks before the ability key works again. 20 ticks = 1 second.");
         THE_WORLD_COST = config.getInt("theWorldCost", COSTS, 6, 0, 20, "How much food The World's teleport costs.");
         D4C_COST = config.getInt("d4cCost", COSTS, 17, 0, 20, "How much food D4C's dimension jump costs.");
         MAGICIANS_RED_COST = config.getInt("fireballCost", COSTS, 5, 0, 20, "How much food Magician's Red's fireball costs.");
@@ -76,7 +98,21 @@ public class MinecraftRequiemCommonConfig
         STAND_OPACITY = (float) config.get(STANDS, "standOpacity", 0.5,
                 "How solid stands are drawn. 1.0 = solid.", 0.1, 1.0).getDouble(0.5);
 
+        // Screen order: the cooldown, then the stands by ID.
+        config.setCategoryPropertyOrder(COSTS, new ArrayList<String>(Arrays.asList("abilityCooldown", "theWorldCost", "d4cCost",
+                "fireballCost", "cMoonCost", "weatherReportCost", "act3Cost", "bombCost", "epitaphCost", "greenDayCost")));
+        config.setCategoryRequiresMcRestart(POTIONS, true);
+        for(String category : CATEGORIES)
+        {
+            config.setCategoryLanguageKey(category, "config." + MinecraftRequiem.MOD_ID + "." + category);
+            for(Property property : config.getCategory(category).getOrderedValues())
+            {
+                property.setLanguageKey("config." + MinecraftRequiem.MOD_ID + "." + property.getName());
+            }
+        }
+
         if(config.hasChanged()) config.save();
+        settingsChanged = true;
     }
 
     private static ModExplosion.BlockInteraction blockInteraction(String value, ModExplosion.BlockInteraction fallback)
