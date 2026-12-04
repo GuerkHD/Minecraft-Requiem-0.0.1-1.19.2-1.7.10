@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Reworded names and config tooltips. Green Day's effect is now Green Day Mold, C-Moon's Reversed Gravity; in German,
+  Gold Infused Obsidian is now Golddurchsetzter Obsidian.
+
 ## 1.1.0-1.7.10 (2026-12-04)
 
 - The ability key works at most once a second; the cooldown can be configured. During it, the key does nothing.
