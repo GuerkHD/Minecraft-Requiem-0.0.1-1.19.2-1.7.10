@@ -114,7 +114,8 @@ public class ConfigScreen extends Screen
     private static OptionInstance<Explosion.BlockInteraction> blockDamageOption(String name, ForgeConfigSpec.EnumValue<Explosion.BlockInteraction> value)
     {
         return new OptionInstance<>(KEY + name, tooltip(name),
-                (caption, interaction) -> Options.genericValueLabel(caption, Component.literal(interaction.name())),
+                // A cycle button puts the caption in front by itself.
+                (caption, interaction) -> Component.literal(interaction.name()),
                 new OptionInstance.Enum<>(Arrays.asList(Explosion.BlockInteraction.values()),
                         Codec.STRING.xmap(Explosion.BlockInteraction::valueOf, Explosion.BlockInteraction::name)),
                 value.get(), value::set);
