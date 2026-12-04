@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (1.19.2)
+## 1.1.0-1.19.2 (2026-12-04)
 
-The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where 1.19.2 allows it.
+The fixes from the guide, and everything the 1.7.10 version (1.2.0) added, where 1.19.2 allows it.
 
 ### Guerk
 
@@ -51,3 +51,7 @@ The fixes from the guide, and everything the 1.7.10 version (1.1.0) added, where
   is data (`data/minecraftrequiem/worldgen`).
 - Config screen in the mod list: Mods, Minecraft Requiem, Config.
 - Changes to the config file while a world runs reach the players right away, the HUD's costs included.
+
+### Build
+
+- The jar is called `minecraftrequiem-1.1.0-1.19.2.jar`; it used to be `minecraftrequien-...`.
