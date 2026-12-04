@@ -3,8 +3,12 @@ package net.guerkhd.minecraftrequiem.event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.EntitySheerHeartAttack;
+import net.guerkhd.minecraftrequiem.networking.ModMessages;
+import net.guerkhd.minecraftrequiem.networking.packet.StandSettingsS2CPacket;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandManager;
@@ -42,6 +46,19 @@ public class ModTickEvents
         refreshThreeFreeze(player, stand);
         greenDay(player, stand);
         glowClosest(player, stand);
+    }
+
+    /**
+     * The config screen changed something (in singleplayer or on a LAN host): costs and visibility to everyone.
+     */
+    @SubscribeEvent
+    public void onServerTick(TickEvent.ServerTickEvent event)
+    {
+        if(event.phase == TickEvent.Phase.END && MinecraftRequiemCommonConfig.settingsChanged)
+        {
+            MinecraftRequiemCommonConfig.settingsChanged = false;
+            ModMessages.sendToAll(StandSettingsS2CPacket.fromConfig());
+        }
     }
 
     @SubscribeEvent
@@ -88,7 +105,7 @@ public class ModTickEvents
         List<EntityLivingBase> list = player.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, player.boundingBox.expand(50, 50, 50));
         for(EntityLivingBase ent : list)
         {
-            if(ent.isPotionActive(ModEffects.BOMB)) return;
+            if(BombEffect.isBombOf(ent, player)) return;
         }
 
         stand.setBomb(false);

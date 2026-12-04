@@ -2,6 +2,7 @@ package net.guerkhd.minecraftrequiem.stand;
 
 import com.google.common.collect.Multimap;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.EntitySheerHeartAttack;
 import net.guerkhd.minecraftrequiem.entity.EntityStand;
@@ -37,6 +38,11 @@ public class StandAbilities
         WorldServer level = player.getServerForPlayer();
         PlayerStand stand = PlayerStand.get(player);
         if(stand == null || !stand.getStandUser() || !stand.getStandActive()) return;
+
+        // During the cooldown the key does nothing at all.
+        long now = level.getTotalWorldTime();
+        if(now < stand.getNextAbility()) return;
+        stand.setNextAbility(now + MinecraftRequiemCommonConfig.ABILITY_COOLDOWN);
 
         StandType standType = stand.getStandType();
         int food = player.getFoodStats().getFoodLevel();
@@ -305,9 +311,9 @@ public class StandAbilities
 
             for(EntityLivingBase ent : list)
             {
-                if(ent.isPotionActive(ModEffects.BOMB))
+                if(BombEffect.isBombOf(ent, player))
                 {
-                    ent.removePotionEffect(ModEffects.BOMB.id);
+                    BombEffect.remove(ent);
 
                     if(ent instanceof EntitySheerHeartAttack)
                     {
@@ -345,7 +351,7 @@ public class StandAbilities
         heartAttack.setLocationAndAngles(player.posX + view.xCoord * 2, player.posY, player.posZ + view.zCoord * 2, yaw, 0);
         heartAttack.rotationYawHead = yaw;
         heartAttack.renderYawOffset = yaw;
-        heartAttack.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
+        BombEffect.place(heartAttack, player);
         level.spawnEntityInWorld(heartAttack);
 
         stand.setBomb(true);

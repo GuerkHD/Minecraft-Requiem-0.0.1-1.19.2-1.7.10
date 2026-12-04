@@ -5,6 +5,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.guerkhd.minecraftrequiem.compat.TinkersCompat;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.effect.ModPotion;
 import net.guerkhd.minecraftrequiem.entity.EntityStand;
@@ -32,6 +33,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -77,6 +79,16 @@ public class ModEvents
             if(stand != null) stand.sync();
             ModMessages.sendToPlayer(StandSettingsS2CPacket.fromConfig(), player);
         }
+    }
+
+    /**
+     * Frozen in stopped time: no hits, arrows or fireballs. Holding the position alone let a zombie right next to you keep hitting.
+     */
+    @SubscribeEvent
+    public void onLivingAttack(LivingAttackEvent event)
+    {
+        Entity source = event.source.getEntity();
+        if(source instanceof EntityLivingBase && ((EntityLivingBase) source).isPotionActive(ModEffects.TIME_STOP)) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -186,7 +198,7 @@ public class ModEvents
 
             for(EntityPlayer player : list)
             {
-                if(getBomb(player)) entity.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
+                if(getBomb(player) && BombEffect.isBombOf(entity, player)) entity.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
             }
         }
     }
@@ -229,7 +241,7 @@ public class ModEvents
 
             if(stand != null && stand.getStandType() == StandType.KILLER_QUEEN && stand.getStandActive() && !stand.getBomb())
             {
-                entity.addPotionEffect(new PotionEffect(ModEffects.BOMB.id, 20, 0));
+                BombEffect.place(entity, player);
 
                 stand.setBomb(true);
                 stand.sync();

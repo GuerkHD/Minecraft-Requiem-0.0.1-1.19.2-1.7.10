@@ -1,13 +1,16 @@
 package net.guerkhd.minecraftrequiem.event;
 
+import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.minecraftrequiem.client.ClientStandData;
+import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.client.StandHudOverlay;
 import net.guerkhd.minecraftrequiem.compat.TinkersCompat;
+import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.networking.ModMessages;
 import net.guerkhd.minecraftrequiem.networking.packet.AbilityC2SPacket;
@@ -27,9 +30,15 @@ import java.util.List;
 @SideOnly(Side.CLIENT)
 public class ClientEvents
 {
-    /** FML event bus (input and ticks). */
+    /** FML event bus (input, ticks and the config screen). */
     public static class ClientFmlEvents
     {
+        @SubscribeEvent
+        public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event)
+        {
+            if(event.modID.equals(MinecraftRequiem.MOD_ID)) MinecraftRequiemCommonConfig.sync();
+        }
+
         @SubscribeEvent
         public void onKeyInput(InputEvent.KeyInputEvent event)
         {

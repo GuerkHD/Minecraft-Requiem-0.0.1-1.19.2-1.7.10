@@ -32,8 +32,9 @@ started with.
 
 ## Configuration
 
-Everything is in `config/minecraftrequiem-common.cfg`: stand costs, Killer Queen's block damage, how stands are shown,
-the potion IDs (70-76), Guerk Ore spawn and the Tinkers' Construct material ID (218).
+Everything is in `config/minecraftrequiem-common.cfg`, also in game under Mods, Minecraft Requiem, Config: stand costs
+and the cooldown of the ability key, Killer Queen's block damage, how stands are shown, the potion IDs (70-76), Guerk
+Ore spawn and the Tinkers' Construct material ID (218).
 
 ## Building
 

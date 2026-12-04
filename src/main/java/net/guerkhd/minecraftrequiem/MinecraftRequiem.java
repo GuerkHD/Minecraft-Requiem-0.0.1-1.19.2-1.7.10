@@ -26,7 +26,8 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
-@Mod(modid = MinecraftRequiem.MOD_ID, name = MinecraftRequiem.MOD_NAME, version = MinecraftRequiem.VERSION, dependencies = ModCompat.LOAD_AFTER)
+@Mod(modid = MinecraftRequiem.MOD_ID, name = MinecraftRequiem.MOD_NAME, version = MinecraftRequiem.VERSION, dependencies = ModCompat.LOAD_AFTER,
+        guiFactory = "net.guerkhd.minecraftrequiem.client.ModGuiFactory")
 public class MinecraftRequiem
 {
     public static final String MOD_ID = "minecraftrequiem";
