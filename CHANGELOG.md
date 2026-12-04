@@ -1,13 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.0-1.7.10 (2026-12-04)
 
 - The ability key works at most once a second; the cooldown can be configured. During it, the key does nothing.
 - Creatures frozen by The World can't attack either: no hits, arrows or fireballs. Before, they only stood still.
 - Killer Queen's bombs remember who placed them. Only that player keeps them alive and can detonate them; before,
   every Killer Queen user detonated every bomb within 50 blocks.
-- The config can be changed in game: Mods, Minecraft Requiem, Config. Costs and visibility apply right away, in
-  singleplayer and on a LAN host also for everyone else; potion IDs need a restart.
+- The config can be changed in the main menu: Mods, Minecraft Requiem, Config. Potion IDs need a restart.
 
 ## 1.0.1-1.7.10 (2026-12-01)
 

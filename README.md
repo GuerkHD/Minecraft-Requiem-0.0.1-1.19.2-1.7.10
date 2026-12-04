@@ -6,12 +6,12 @@ The stands use food and hunger as their main resource for their abilities.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.0.1.** A port of the 1.19.2 version 1.0.2; what changed is in
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.1.0.** A port of the 1.19.2 version 1.0.2; what changed is in
 [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
-Put `minecraftrequiem-1.0.1-1.7.10.jar` into the `mods` folder of every client and of the server.
+Put `minecraftrequiem-1.1.0-1.7.10.jar` into the `mods` folder of every client and of the server.
 The companion mod [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10),
 an edible ore that helps keeping the food bar up, is optional. Each mod works without the other.
 With Thaumcraft 4, the mod's items and block have aspects, and stand users can scan stands.
@@ -60,7 +60,7 @@ Food counts half shanks, so 6 is 3 shanks. In creative mode abilities are free. 
 
 ## Configuration
 
-`config/minecraftrequiem-common.cfg`, also in game under Mods, Minecraft Requiem, Config:
+`config/minecraftrequiem-common.cfg`, also in the main menu under Mods, Minecraft Requiem, Config:
 
 - `stand_ability_costs`: the food costs above and the cooldown of V (20 ticks = 1 second).
 - `killer_queen_bombs`: whether the explosions break blocks.
