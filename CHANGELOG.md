@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0-1.7.10 (2026-12-04)
 
 - Highway to Hell's ability also works with PvP off and no longer counts as a hit with the user's own weapon, which
   could cost half a shank with a Guerk tool (Food Leech, Hungry). Every weapon counts, Tinkers' tools included, with
