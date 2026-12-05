@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0-1.7.10 (2026-12-05)
 
 - Guerk armor (Guerkhelm, Guerkharnisch, Guerkbeinschutz, Guerkstiefel): as strong as chainmail, crafted from Guerk
   Ingots like iron armor and repaired with them.

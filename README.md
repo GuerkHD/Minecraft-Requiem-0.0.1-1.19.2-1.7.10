@@ -6,12 +6,12 @@ and food.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.2.0.** A port of the Guerk part of the 1.19.2 version 1.0.2;
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.3.0.** A port of the Guerk part of the 1.19.2 version 1.0.2;
 what changed is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
-Put `gastrolithicguerk-1.2.0-1.7.10.jar` into the `mods` folder of every client and of the server.
+Put `gastrolithicguerk-1.3.0-1.7.10.jar` into the `mods` folder of every client and of the server.
 It was made for [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10),
 whose stands run on food, but each mod works without the other.
 
