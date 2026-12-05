@@ -1,6 +1,5 @@
 package net.guerkhd.minecraftrequiem.stand;
 
-import com.google.common.collect.Multimap;
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
 import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
@@ -9,14 +8,13 @@ import net.guerkhd.minecraftrequiem.entity.EntityStand;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
 import net.guerkhd.minecraftrequiem.util.ModExplosion;
 import net.guerkhd.minecraftrequiem.util.TeleportHelper;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityLargeFireball;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -152,7 +150,7 @@ public class StandAbilities
                 // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
                 // Not as a player attack: that one is blocked with PvP off, and the user's own hit counted as one with a
                 // Guerk tool (Food Leech, Hungry).
-                player.attackEntityFrom(DamageSource.generic, highwayToHellDamage(player.getHeldItem()));
+                player.attackEntityFrom(DamageSource.generic, highwayToHellDamage(player));
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST;
@@ -278,58 +276,50 @@ public class StandAbilities
     }
 
     /**
-     * What Highway to Hell's ability deals to its user, and so to the target: as much as a hit with the held item, its
-     * tooltip's attack damage + 1; 1 with an empty hand or anything that isn't a weapon or tool. No effects, and
-     * enchantments only where the tooltip counts them. The HUD shows it as hearts.
+     * What Highway to Hell's ability deals to its user, and so to the target: what a left click with the held item would
+     * deal to the user if they could hit themselves, however the weapon works out its damage. The user hits a stand-in
+     * with their health instead (some weapons deal a share of it), which only notes the damage. A copy of the held item
+     * takes the hit, so it loses no durability or energy. No critical hit while falling: the ability is no jump attack.
+     * The HUD shows it as hearts (ModTickEvents.refreshHellDamage).
      */
-    public static float highwayToHellDamage(ItemStack held)
+    public static float highwayToHellDamage(EntityPlayerMP player)
     {
-        return held == null ? 1f : 1f + Math.max(getAttackDamage(held), getModWeaponDamage(held));
+        StandIn standIn = new StandIn(player);
+        int slot = player.inventory.currentItem;
+        ItemStack held = player.inventory.mainInventory[slot];
+        float fallDistance = player.fallDistance;
+
+        if(held != null) player.inventory.mainInventory[slot] = held.copy();
+        player.fallDistance = 0;
+        player.attackTargetEntityWithCurrentItem(standIn);
+        player.inventory.mainInventory[slot] = held;
+        player.fallDistance = fallDistance;
+        return standIn.damage;
     }
 
     /**
-     * Attack damage modifiers of an item, as in its tooltip.
+     * The user's stand-in for highwayToHellDamage: same health, and far below the world, so weapons that also hit what's
+     * around their target find nothing there.
      */
-    private static float getAttackDamage(ItemStack stack)
+    private static class StandIn extends EntityLiving
     {
-        float damage = 0;
-        Multimap<String, AttributeModifier> modifiers = stack.getAttributeModifiers();
+        private float damage;
 
-        for(AttributeModifier modifier : modifiers.get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName()))
+        StandIn(EntityPlayerMP player)
         {
-            if(modifier.getOperation() == 0) damage += (float) modifier.getAmount();
+            super(player.worldObj);
+            getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(player.getMaxHealth());
+            setHealth(player.getHealth());
+            setPosition(player.posX, -256, player.posZ);
         }
-        return damage;
-    }
 
-    /**
-     * Weapons that deal their damage themselves instead of through attack modifiers, as in their tooltip; 0 for anything
-     * else. Tinkers' Construct keeps it in NBT, scaled by the tool type (Cleaver 1.4, Rapier 0.8, ...). Draconic
-     * Evolution clears its weapons' modifiers and adds upgrades and Sharpness. GregTech's tools have no modifiers.
-     */
-    private static float getModWeaponDamage(ItemStack stack)
-    {
-        Item item = stack.getItem();
-        String mod = item.getClass().getName();
-        try
+        @Override
+        public boolean attackEntityFrom(DamageSource source, float amount)
         {
-            if(stack.hasTagCompound() && stack.getTagCompound().hasKey("InfiTool"))
-            {
-                int attack = stack.getTagCompound().getCompoundTag("InfiTool").getInteger("Attack");
-                return (int) (attack * (Float) item.getClass().getMethod("getDamageModifier").invoke(item));
-            }
-            if(mod.startsWith("com.brandon3055.draconicevolution."))
-            {
-                return (Float) Class.forName("com.brandon3055.draconicevolution.common.items.tools.baseclasses.ToolHandler")
-                        .getMethod("getBaseAttackDamage", ItemStack.class).invoke(null, stack);
-            }
-            if(mod.startsWith("gregtech."))
-            {
-                return (Float) item.getClass().getMethod("getToolCombatDamage", ItemStack.class).invoke(item, stack);
-            }
+            // Several hits at once only count with the strongest, like on anyone who was just hit.
+            damage = Math.max(damage, amount);
+            return false;
         }
-        catch(ReflectiveOperationException e) {    }
-        return 0;
     }
 
     private static int bomb(WorldServer level, EntityPlayerMP player, PlayerStand stand, int food, int cost)

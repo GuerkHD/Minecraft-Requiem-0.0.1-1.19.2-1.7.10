@@ -78,7 +78,7 @@ class ThaumcraftCompat
         all[0] = "spiritus";
         all[1] = 4;
         System.arraycopy(aspects, 0, all, 2, aspects.length);
-        entity("stand", type.name(), all);
+        entity(type.getEntityName(), type.name(), all);
     }
 
     /** Matches the "Stand" tag the entity writes to NBT. */

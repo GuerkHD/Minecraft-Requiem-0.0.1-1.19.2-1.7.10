@@ -3,7 +3,6 @@ package net.guerkhd.minecraftrequiem.client;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
-import net.guerkhd.minecraftrequiem.stand.StandAbilities;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -74,7 +73,7 @@ public class StandHudOverlay
 
         if(standType == StandType.HIGHWAY_TO_HELL)
         {
-            drawDamage(mc, textX, y + 10, StandAbilities.highwayToHellDamage(mc.thePlayer.getHeldItem()));
+            drawDamage(mc, textX, y + 10, ClientStandData.getHellDamage());
             return;
         }
 
