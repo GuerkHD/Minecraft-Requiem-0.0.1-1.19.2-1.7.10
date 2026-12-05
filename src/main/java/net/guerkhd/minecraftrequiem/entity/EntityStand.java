@@ -96,6 +96,9 @@ public class EntityStand extends EntityLiving
         super.onUpdate();
         // No AI turns the body, so it faces the same way as its user (rotationYaw is copied from them).
         renderYawOffset = rotationYaw;
+        // Health bar mods (Neat, Damage Indicators) show an entity's custom name, otherwise its type: "Stand". Clients
+        // that may see stands give it the stand's name; the server never sends it, so nobody else learns it.
+        if(worldObj.isRemote) setCustomNameTag(shownHere(this) ? getStandType().getHudName() : "");
 
         if(!worldObj.isRemote) followOwner();
     }

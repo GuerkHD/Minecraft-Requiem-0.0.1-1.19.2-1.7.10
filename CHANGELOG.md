@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Stands are called by their name in health bar mods (Neat, Damage Indicators) instead of "Stand", for players who
+  may see stands.
+- Highway to Hell also counts Draconic Evolution's and GregTech's weapons, with the attack damage of their tooltip + 1;
+  they dealt 1 before.
+
 ## 1.2.0-1.7.10 (2026-12-04)
 
 - Highway to Hell's ability also works with PvP off and no longer counts as a hit with the user's own weapon, which
