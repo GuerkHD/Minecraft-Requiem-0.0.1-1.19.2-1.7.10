@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Stands are called by their name in health bar mods (Neat, Jade) instead of "Stand", for players who may see stands.
+
 ## 1.1.0-1.19.2 (2026-12-04)
 
 The fixes from the guide, and everything the 1.7.10 version (1.2.0) added, where 1.19.2 allows it.

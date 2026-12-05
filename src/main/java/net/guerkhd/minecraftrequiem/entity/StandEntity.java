@@ -1,8 +1,10 @@
 package net.guerkhd.minecraftrequiem.entity;
 
+import net.guerkhd.minecraftrequiem.client.SeeThrough;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandMath;
 import net.guerkhd.minecraftrequiem.stand.StandType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -81,6 +83,9 @@ public class StandEntity extends Mob
     {
         super.tick();
         if(!level.isClientSide()) followOwner();
+        // Health bar mods (Neat, Jade) show an entity's custom name, otherwise its type: "Stand". Clients that may see
+        // stands give it the stand's name; the server never sends it, so nobody else learns it.
+        else setCustomName(SeeThrough.visibleToMe() ? Component.literal(getStandType().getHudName()) : null);
     }
 
     private void followOwner()
