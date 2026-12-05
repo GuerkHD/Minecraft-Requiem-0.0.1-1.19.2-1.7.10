@@ -4,10 +4,10 @@
 
 - Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names
   entities by type call it by its name instead of "Stand".
-- Highway to Hell deals what a left click with the held item would deal to its user, worked out by a test hit on a
-  stand-in with the user's health, so any weapon counts as it hits (Tinkers' Construct, Draconic Evolution,
-  GregTech, ...), with Strength, Weakness and Sharpness. The test hit costs the weapon no durability or energy, and
-  there is no critical hit. The server works it out and sends it to the HUD.
+- Highway to Hell's ability is a real hit with the held item on its user: the weapon works out its damage itself, as
+  with any left click, so every weapon counts (Tinkers' Construct, Draconic Evolution, GregTech, ...), crits and wear
+  included. Area damage hits nobody. The hit arrives as ordinary damage, so it also works with PvP off, and the arm
+  swings. The HUD shows the held item instead of hearts.
 
 ## 1.2.0-1.7.10 (2026-12-04)
 

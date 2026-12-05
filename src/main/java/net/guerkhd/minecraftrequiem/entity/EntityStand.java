@@ -8,8 +8,11 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.play.server.S0BPacketAnimation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -28,6 +31,8 @@ public abstract class EntityStand extends EntityLiving
     private static final int DATA_OWNER = 20;
 
     private final StandType standType;
+    /** Only on the copy that Highway to Hell's ability hits: the user, who takes the hit instead (hitUser). */
+    private EntityPlayer takesHit;
 
     protected EntityStand(World level, StandType standType)
     {
@@ -53,6 +58,28 @@ public abstract class EntityStand extends EntityLiving
         stand.renderYawOffset = owner.renderYawOffset;
         stand.setCanPickUpLoot(false);
         return stand;
+    }
+
+    /**
+     * Highway to Hell's ability: the user hits themselves with what they hold, a real hit that the weapon works out
+     * itself, crits and wear included. It lands on a copy of the stand outside the world, so area damage finds nobody
+     * there. The copy passes it on as ordinary damage: a player's attack on a player is refused with PvP off, and
+     * would have Guerk tools leech the user's own food.
+     */
+    public static void hitUser(EntityPlayerMP user)
+    {
+        EntityStand copy = new HighwayToHell(user.worldObj);
+        copy.takesHit = user;
+        // Weapons that add a share of their target's health (Draconic Evolution) get the user's.
+        copy.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(user.getMaxHealth());
+        copy.setHealth(user.getHealth());
+        copy.setPosition(user.posX, -256, user.posZ);
+
+        // The user's client swings the arm and tells the server, which shows it to the others, as with a click.
+        user.playerNetServerHandler.sendPacket(new S0BPacketAnimation(user, 0));
+        user.attackTargetEntityWithCurrentItem(copy);
+        // Dead, so the user's tamed wolves don't go after it.
+        copy.setDead();
     }
 
     @Override
@@ -163,13 +190,13 @@ public abstract class EntityStand extends EntityLiving
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount)
     {
-        return false;
+        return takesHit != null && takesHit.attackEntityFrom(DamageSource.generic, amount);
     }
 
     @Override
     public boolean isEntityInvulnerable()
     {
-        return true;
+        return takesHit == null;
     }
 
     /**
