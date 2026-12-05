@@ -16,6 +16,7 @@ import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityLargeFireball;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -278,12 +279,12 @@ public class StandAbilities
 
     /**
      * What Highway to Hell's ability deals to its user, and so to the target: as much as a hit with the held item, its
-     * tooltip's attack damage + 1; 1 with an empty hand or anything that isn't a weapon or tool. No enchantments or
-     * effects. The HUD shows it as hearts.
+     * tooltip's attack damage + 1; 1 with an empty hand or anything that isn't a weapon or tool. No effects, and
+     * enchantments only where the tooltip counts them. The HUD shows it as hearts.
      */
     public static float highwayToHellDamage(ItemStack held)
     {
-        return held == null ? 1f : 1f + getAttackDamage(held) + getTinkersAttackDamage(held);
+        return held == null ? 1f : 1f + Math.max(getAttackDamage(held), getModWeaponDamage(held));
     }
 
     /**
@@ -302,21 +303,33 @@ public class StandAbilities
     }
 
     /**
-     * Tinkers' Construct tools keep their attack damage in NBT instead, scaled by the tool type (getDamageModifier:
-     * Cleaver 1.4, Rapier 0.8, ...), as in their tooltip.
+     * Weapons that deal their damage themselves instead of through attack modifiers, as in their tooltip; 0 for anything
+     * else. Tinkers' Construct keeps it in NBT, scaled by the tool type (Cleaver 1.4, Rapier 0.8, ...). Draconic
+     * Evolution clears its weapons' modifiers and adds upgrades and Sharpness. GregTech's tools have no modifiers.
      */
-    private static float getTinkersAttackDamage(ItemStack stack)
+    private static float getModWeaponDamage(ItemStack stack)
     {
-        if(!stack.hasTagCompound() || !stack.getTagCompound().hasKey("InfiTool")) return 0;
-        int attack = stack.getTagCompound().getCompoundTag("InfiTool").getInteger("Attack");
+        Item item = stack.getItem();
+        String mod = item.getClass().getName();
         try
         {
-            return (int) (attack * (Float) stack.getItem().getClass().getMethod("getDamageModifier").invoke(stack.getItem()));
+            if(stack.hasTagCompound() && stack.getTagCompound().hasKey("InfiTool"))
+            {
+                int attack = stack.getTagCompound().getCompoundTag("InfiTool").getInteger("Attack");
+                return (int) (attack * (Float) item.getClass().getMethod("getDamageModifier").invoke(item));
+            }
+            if(mod.startsWith("com.brandon3055.draconicevolution."))
+            {
+                return (Float) Class.forName("com.brandon3055.draconicevolution.common.items.tools.baseclasses.ToolHandler")
+                        .getMethod("getBaseAttackDamage", ItemStack.class).invoke(null, stack);
+            }
+            if(mod.startsWith("gregtech."))
+            {
+                return (Float) item.getClass().getMethod("getToolCombatDamage", ItemStack.class).invoke(item, stack);
+            }
         }
-        catch(ReflectiveOperationException e)
-        {
-            return attack;
-        }
+        catch(ReflectiveOperationException e) {    }
+        return 0;
     }
 
     private static int bomb(WorldServer level, EntityPlayerMP player, PlayerStand stand, int food, int cost)
