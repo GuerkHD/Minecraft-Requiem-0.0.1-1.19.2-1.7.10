@@ -8,9 +8,7 @@ import net.guerkhd.minecraftrequiem.entity.EntityStand;
 import net.guerkhd.minecraftrequiem.sound.ModSounds;
 import net.guerkhd.minecraftrequiem.util.ModExplosion;
 import net.guerkhd.minecraftrequiem.util.TeleportHelper;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -19,7 +17,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChunkCoordinates;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.WorldServer;
 
@@ -147,10 +144,9 @@ public class StandAbilities
                 // Act 3 works on hit, see ModEvents.
                 break;
             case HIGHWAY_TO_HELL:
-                // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
-                // Not as a player attack: that one is blocked with PvP off, and the user's own hit counted as one with a
-                // Guerk tool (Food Leech, Hungry).
-                player.attackEntityFrom(DamageSource.generic, highwayToHellDamage(player));
+                // The user hits themselves (EntityStand.hitUser); like any damage they take, it's then reflected onto
+                // the closest entity (ModEvents).
+                EntityStand.hitUser(player);
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST;
@@ -273,53 +269,6 @@ public class StandAbilities
         fireball.motionZ = view.zCoord * 3;
         fireball.velocityChanged = true;
         level.spawnEntityInWorld(fireball);
-    }
-
-    /**
-     * What Highway to Hell's ability deals to its user, and so to the target: what a left click with the held item would
-     * deal to the user if they could hit themselves, however the weapon works out its damage. The user hits a stand-in
-     * with their health instead (some weapons deal a share of it), which only notes the damage. A copy of the held item
-     * takes the hit, so it loses no durability or energy. No critical hit while falling: the ability is no jump attack.
-     * The HUD shows it as hearts (ModTickEvents.refreshHellDamage).
-     */
-    public static float highwayToHellDamage(EntityPlayerMP player)
-    {
-        StandIn standIn = new StandIn(player);
-        int slot = player.inventory.currentItem;
-        ItemStack held = player.inventory.mainInventory[slot];
-        float fallDistance = player.fallDistance;
-
-        if(held != null) player.inventory.mainInventory[slot] = held.copy();
-        player.fallDistance = 0;
-        player.attackTargetEntityWithCurrentItem(standIn);
-        player.inventory.mainInventory[slot] = held;
-        player.fallDistance = fallDistance;
-        return standIn.damage;
-    }
-
-    /**
-     * The user's stand-in for highwayToHellDamage: same health, and far below the world, so weapons that also hit what's
-     * around their target find nothing there.
-     */
-    private static class StandIn extends EntityLiving
-    {
-        private float damage;
-
-        StandIn(EntityPlayerMP player)
-        {
-            super(player.worldObj);
-            getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(player.getMaxHealth());
-            setHealth(player.getHealth());
-            setPosition(player.posX, -256, player.posZ);
-        }
-
-        @Override
-        public boolean attackEntityFrom(DamageSource source, float amount)
-        {
-            // Several hits at once only count with the strongest, like on anyone who was just hit.
-            damage = Math.max(damage, amount);
-            return false;
-        }
     }
 
     private static int bomb(WorldServer level, EntityPlayerMP player, PlayerStand stand, int food, int cost)

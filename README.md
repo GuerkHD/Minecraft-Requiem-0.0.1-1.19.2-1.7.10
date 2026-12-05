@@ -37,7 +37,7 @@ current stand) and `/stand remove <player>`.
 - **G** summons and unsummons the stand, **V** uses its ability. Both can be changed under Controls, Minecraft Requiem.
 - While the stand is out, the top left corner shows its head, its name and what the ability costs, as hunger shanks.
   They turn grey while you can't afford it and flash red when the ability fails for lack of food. Highway to Hell
-  costs health instead: its hearts show the damage V deals, black if it would kill you.
+  costs health instead and shows what you hold, the item V hits you with.
 - Stands and Sheer Heart Attack are half transparent, have no name tag and, like in the series, are only visible to
   players who have a stand themselves.
 
@@ -51,7 +51,7 @@ current stand) and `/stand remove <player>`.
 | C-Moon | everything within 15 blocks floats up for 2 seconds | 7 |
 | Weather Report | starts a thunderstorm; during one, strikes lightning where you look | 6 |
 | Echoes Act 3 | passive: every hit you land pins the target down (3 Freeze) | 12 per hit |
-| Highway to Hell | V hurts you as much as a left click with what you hold would; any damage you take also hits the closest creature within 20 blocks, which is marked with purple particles | health |
+| Highway to Hell | V hits you with what you hold, like a left click; any damage you take also hits the closest creature within 20 blocks, which is marked with purple particles | health |
 | Killer Queen | your next hit turns the target into a bomb, V detonates it. Sneak + V places Sheer Heart Attack, which V detonates as well. Only you can detonate your bombs. | 7 |
 | King Crimson | Epitaph for 5 seconds: the next hit is skipped and you land behind the attacker, with Strength II | 9 |
 | Green Day | players within 15 blocks are poisoned whenever they go below their current height, the deeper the stronger; monsters are poisoned | 12 |

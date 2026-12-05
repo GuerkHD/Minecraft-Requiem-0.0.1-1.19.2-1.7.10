@@ -8,9 +8,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.util.MathHelper;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -27,7 +30,7 @@ public class StandHudOverlay
 {
     private static final int HEAD_SIZE = 16;   // the 8x8 face of the skin, doubled
     private static final int STAND_ICON_UV = 48; // Highway to Hell: a 16x16 icon in the bottom right corner of its texture
-    private static final int ICON_SIZE = 9;    // vanilla hunger and heart icons
+    private static final int ICON_SIZE = 9;    // vanilla hunger icons
     private static final long FAILED_FLASH_MS = 1000;
 
     private static final String GO = "ゴ"; // katakana GO, the sound effect from the series
@@ -42,6 +45,7 @@ public class StandHudOverlay
 
     private static final Map<StandType, ResourceLocation> SKINS = new EnumMap<StandType, ResourceLocation>(StandType.class);
     private static final Random SHAKE = new Random();
+    private static final RenderItem ITEM_RENDER = new RenderItem();
 
     public static void render(ScaledResolution resolution)
     {
@@ -73,7 +77,7 @@ public class StandHudOverlay
 
         if(standType == StandType.HIGHWAY_TO_HELL)
         {
-            drawDamage(mc, textX, y + 10, ClientStandData.getHellDamage());
+            drawHeldItem(mc, textX, y + 10);
             return;
         }
 
@@ -110,28 +114,20 @@ public class StandHudOverlay
     }
 
     /**
-     * Highway to Hell costs health, not food: the damage the ability deals to its user (and to the target) as hearts,
-     * like the health bar. Armor and Resistance soften the user's share, the target always gets all of it.
-     * Black (withered) hearts if the hit would kill the user.
+     * Highway to Hell costs health, not food: its ability hits the user with what they hold, so that's shown, as in the
+     * hotbar. Nothing with an empty hand.
      */
-    private static void drawDamage(Minecraft mc, int x, int y, float damage)
+    private static void drawHeldItem(Minecraft mc, int x, int y)
     {
-        int points = MathHelper.ceiling_float_int(damage);
-        boolean lethal = !mc.thePlayer.capabilities.isCreativeMode && damage >= mc.thePlayer.getHealth() + mc.thePlayer.getAbsorptionAmount();
-        int heart = lethal ? 124 : 52; // full heart; the half heart is right of it
+        ItemStack held = mc.thePlayer.getHeldItem();
+        if(held == null) return;
 
-        GL11.glColor4f(1f, 1f, 1f, 1f);
-        mc.getTextureManager().bindTexture(Gui.icons);
-
-        int hearts = (points + 1) / 2;
-        for(int i = 0; i < hearts; i++)
-        {
-            int iconX = x + i * 8;
-            boolean half = i * 2 + 1 == points;
-
-            Gui.func_146110_a(iconX, y, 16, 0, ICON_SIZE, ICON_SIZE, 256, 256);                            // outline
-            Gui.func_146110_a(iconX, y, half ? heart + 9 : heart, 0, ICON_SIZE, ICON_SIZE, 256, 256);  // full or half heart
-        }
+        RenderHelper.enableGUIStandardItemLighting();
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        ITEM_RENDER.renderItemAndEffectIntoGUI(mc.fontRenderer, mc.getTextureManager(), held, x, y);
+        ITEM_RENDER.renderItemOverlayIntoGUI(mc.fontRenderer, mc.getTextureManager(), held, x, y);
+        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        RenderHelper.disableStandardItemLighting();
     }
 
     /**
