@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1-1.19.2 (2026-12-05)
 
 - Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names
   entities by type call it by its name instead of "Stand".
