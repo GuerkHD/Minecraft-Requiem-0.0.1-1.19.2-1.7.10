@@ -14,6 +14,7 @@ public class ClientStandData
     private static int standID;
     private static boolean bomb;
     private static double maxY;
+    private static float hellDamage;
 
     // Until the server has sent its own: this installation's config.
     private static int[] costs = StandType.configCosts();
@@ -76,6 +77,15 @@ public class ClientStandData
     public static void setMaxY(double maxY)
     {
         ClientStandData.maxY = maxY;
+    }
+
+    public static float getHellDamage()
+    {
+        return hellDamage;
+    }
+    public static void setHellDamage(float hellDamage)
+    {
+        ClientStandData.hellDamage = hellDamage;
     }
 
     public static int[] getCosts()

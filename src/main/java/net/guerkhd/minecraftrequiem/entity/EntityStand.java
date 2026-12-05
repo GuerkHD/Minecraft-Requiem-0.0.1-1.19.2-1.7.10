@@ -6,6 +6,7 @@ import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -19,39 +20,39 @@ import net.minecraft.world.World;
  *
  * 1.19 used an invisible zombie in dyed leather armor with NoAI, NoGravity, Silent and Invulnerable. None of these
  * flags exist in 1.7.10, so this is a small entity of its own that does nothing but follow its user.
+ *
+ * Each stand is an entity type of its own (the subclasses at the end, see StandType.getEntityName).
  */
-public class EntityStand extends EntityLiving
+public abstract class EntityStand extends EntityLiving
 {
     private static final int DATA_OWNER = 20;
-    private static final int DATA_CHILD = 21;
-    /** Which stand it is, so the client can pick the skin. */
-    private static final int DATA_TYPE = 22;
 
-    public EntityStand(World level)
+    private final StandType standType;
+
+    protected EntityStand(World level, StandType standType)
     {
         super(level);
-        setSize(0.6F, 1.8F);
+        this.standType = standType;
+        setSize(isChild() ? 0.3F : 0.6F, isChild() ? 0.9F : 1.8F);
         this.isImmuneToFire = true;
         this.noClip = false;
         // Highway to Hell is drawn above the hitbox; don't let it vanish at the screen edge.
         this.ignoreFrustumCheck = true;
     }
 
-    public EntityStand(World level, EntityPlayer owner, StandType standType)
+    public static EntityStand create(EntityPlayer owner, StandType standType)
     {
-        this(level);
+        EntityStand stand = (EntityStand) EntityList.createEntityByName(MinecraftRequiem.MOD_ID + "." + standType.getEntityName(), owner.worldObj);
 
-        setOwnerName(owner.getCommandSenderName());
+        stand.setOwnerName(owner.getCommandSenderName());
         // Start on the spot behind the user: see followOwner for why the first move must not be needed.
         Vec3 behind = behindSpot(owner, 0.5);
-        setPosition(behind.xCoord, behind.yCoord, behind.zCoord);
-        rotationYaw = owner.rotationYaw;
-        rotationYawHead = owner.rotationYawHead;
-        renderYawOffset = owner.renderYawOffset;
-
-        dataWatcher.updateObject(DATA_TYPE, standType.ordinal());
-        if(standType == StandType.ECHOES) setChild(true);
-        setCanPickUpLoot(false);
+        stand.setPosition(behind.xCoord, behind.yCoord, behind.zCoord);
+        stand.rotationYaw = owner.rotationYaw;
+        stand.rotationYawHead = owner.rotationYawHead;
+        stand.renderYawOffset = owner.renderYawOffset;
+        stand.setCanPickUpLoot(false);
+        return stand;
     }
 
     @Override
@@ -59,8 +60,6 @@ public class EntityStand extends EntityLiving
     {
         super.entityInit();
         dataWatcher.addObject(DATA_OWNER, "");
-        dataWatcher.addObject(DATA_CHILD, (byte) 0);
-        dataWatcher.addObject(DATA_TYPE, StandType.UNKNOWN.ordinal());
     }
 
     public String getOwnerName()
@@ -75,19 +74,14 @@ public class EntityStand extends EntityLiving
 
     public StandType getStandType()
     {
-        return StandType.byId(dataWatcher.getWatchableObjectInt(DATA_TYPE));
+        return standType;
     }
 
-    public void setChild(boolean child)
-    {
-        dataWatcher.updateObject(DATA_CHILD, (byte) (child ? 1 : 0));
-        setSize(child ? 0.3F : 0.6F, child ? 0.9F : 1.8F);
-    }
-
+    /** Echoes is child-sized. */
     @Override
     public boolean isChild()
     {
-        return dataWatcher.getWatchableObjectByte(DATA_CHILD) == 1;
+        return standType == StandType.ECHOES;
     }
 
     @Override
@@ -96,9 +90,6 @@ public class EntityStand extends EntityLiving
         super.onUpdate();
         // No AI turns the body, so it faces the same way as its user (rotationYaw is copied from them).
         renderYawOffset = rotationYaw;
-        // Health bar mods (Neat, Damage Indicators) show an entity's custom name, otherwise its type: "Stand". Clients
-        // that may see stands give it the stand's name; the server never sends it, so nobody else learns it.
-        if(worldObj.isRemote) setCustomNameTag(shownHere(this) ? getStandType().getHudName() : "");
 
         if(!worldObj.isRemote) followOwner();
     }
@@ -277,4 +268,15 @@ public class EntityStand extends EntityLiving
     {
         return false;
     }
+
+    public static class TheWorld extends EntityStand { public TheWorld(World level) { super(level, StandType.THE_WORLD); } }
+    public static class D4C extends EntityStand { public D4C(World level) { super(level, StandType.D4C); } }
+    public static class MagiciansRed extends EntityStand { public MagiciansRed(World level) { super(level, StandType.MAGICIANS_RED); } }
+    public static class CMoon extends EntityStand { public CMoon(World level) { super(level, StandType.C_MOON); } }
+    public static class WeatherReport extends EntityStand { public WeatherReport(World level) { super(level, StandType.WEATHER_REPORT); } }
+    public static class Echoes extends EntityStand { public Echoes(World level) { super(level, StandType.ECHOES); } }
+    public static class HighwayToHell extends EntityStand { public HighwayToHell(World level) { super(level, StandType.HIGHWAY_TO_HELL); } }
+    public static class KillerQueen extends EntityStand { public KillerQueen(World level) { super(level, StandType.KILLER_QUEEN); } }
+    public static class KingCrimson extends EntityStand { public KingCrimson(World level) { super(level, StandType.KING_CRIMSON); } }
+    public static class GreenDay extends EntityStand { public GreenDay(World level) { super(level, StandType.GREEN_DAY); } }
 }

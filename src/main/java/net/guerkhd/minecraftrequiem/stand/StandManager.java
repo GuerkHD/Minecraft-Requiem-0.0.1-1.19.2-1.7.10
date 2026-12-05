@@ -158,7 +158,7 @@ public class StandManager
         {
             removeStandEntity(stand);
 
-            EntityStand standEntity = new EntityStand(player.worldObj, player, stand.getStandType());
+            EntityStand standEntity = EntityStand.create(player, stand.getStandType());
             if(player.worldObj.spawnEntityInWorld(standEntity)) stand.setStandEntity(standEntity);
         }
     }

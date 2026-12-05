@@ -39,6 +39,9 @@ public class PlayerStand implements IExtendedEntityProperties
     /** The summoned stand. Not saved; it gets respawned when missing. */
     private EntityStand standEntity;
 
+    /** What Highway to Hell's ability costs right now, for the HUD (ModTickEvents.refreshHellDamage). Not saved. */
+    private float hellDamage;
+
     /** World time from which the ability key works again. Not saved: a cooldown of a second doesn't need to survive a relog. */
     private long nextAbility;
 
@@ -124,6 +127,15 @@ public class PlayerStand implements IExtendedEntityProperties
         this.standEntity = standEntity;
     }
 
+    public float getHellDamage()
+    {
+        return hellDamage;
+    }
+    public void setHellDamage(float hellDamage)
+    {
+        this.hellDamage = hellDamage;
+    }
+
     public long getNextAbility()
     {
         return nextAbility;
@@ -149,7 +161,7 @@ public class PlayerStand implements IExtendedEntityProperties
     {
         if(player instanceof EntityPlayerMP)
         {
-            ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY), (EntityPlayerMP) player);
+            ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY, hellDamage), (EntityPlayerMP) player);
         }
     }
 

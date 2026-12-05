@@ -1,6 +1,7 @@
 package net.guerkhd.minecraftrequiem.stand;
 
 import net.guerkhd.minecraftrequiem.config.MinecraftRequiemCommonConfig;
+import net.guerkhd.minecraftrequiem.entity.EntityStand;
 import net.minecraft.util.EnumChatFormatting;
 
 /**
@@ -9,28 +10,30 @@ import net.minecraft.util.EnumChatFormatting;
  */
 public enum StandType
 {
-    //                 HUD name          color
-    THE_WORLD(        "The World",      EnumChatFormatting.GOLD),
-    D4C(              "D4C",            EnumChatFormatting.BLUE),
-    MAGICIANS_RED(    "Magician's Red",EnumChatFormatting.RED),
-    C_MOON(           "C-Moon",         EnumChatFormatting.DARK_GREEN),
-    WEATHER_REPORT(   "Weather Report", EnumChatFormatting.WHITE),
-    ECHOES(            "Echoes Act 3",   EnumChatFormatting.GREEN),
-    HIGHWAY_TO_HELL(  "Highway to Hell",EnumChatFormatting.DARK_PURPLE),
-    KILLER_QUEEN(     "Killer Queen",   EnumChatFormatting.LIGHT_PURPLE),
-    KING_CRIMSON(     "King Crimson",   EnumChatFormatting.DARK_RED),
-    GREEN_DAY(        "Green Day",      EnumChatFormatting.DARK_GREEN),
-    UNKNOWN(          "unknown",        EnumChatFormatting.GRAY);
+    //                 HUD name           color                            entity
+    THE_WORLD(        "The World",       EnumChatFormatting.GOLD,         EntityStand.TheWorld.class),
+    D4C(              "D4C",             EnumChatFormatting.BLUE,         EntityStand.D4C.class),
+    MAGICIANS_RED(    "Magician's Red",  EnumChatFormatting.RED,          EntityStand.MagiciansRed.class),
+    C_MOON(           "C-Moon",          EnumChatFormatting.DARK_GREEN,   EntityStand.CMoon.class),
+    WEATHER_REPORT(   "Weather Report",  EnumChatFormatting.WHITE,        EntityStand.WeatherReport.class),
+    ECHOES(           "Echoes Act 3",    EnumChatFormatting.GREEN,        EntityStand.Echoes.class),
+    HIGHWAY_TO_HELL(  "Highway to Hell", EnumChatFormatting.DARK_PURPLE,  EntityStand.HighwayToHell.class),
+    KILLER_QUEEN(     "Killer Queen",    EnumChatFormatting.LIGHT_PURPLE, EntityStand.KillerQueen.class),
+    KING_CRIMSON(     "King Crimson",    EnumChatFormatting.DARK_RED,     EntityStand.KingCrimson.class),
+    GREEN_DAY(        "Green Day",       EnumChatFormatting.DARK_GREEN,   EntityStand.GreenDay.class),
+    UNKNOWN(          "unknown",         EnumChatFormatting.GRAY,         null);
 
     public static final int STAND_COUNT = 10;
 
     private final String hudName;
     private final EnumChatFormatting color;
+    private final Class<? extends EntityStand> entityClass;
 
-    StandType(String hudName, EnumChatFormatting color)
+    StandType(String hudName, EnumChatFormatting color, Class<? extends EntityStand> entityClass)
     {
         this.hudName = hudName;
         this.color = color;
+        this.entityClass = entityClass;
     }
 
     public static StandType byId(int id)
@@ -53,7 +56,7 @@ public enum StandType
      */
     public String getSkinPath()
     {
-        return "textures/entity/stand/" + name().toLowerCase() + ".png";
+        return "textures/entity/stand/" + getEntityName() + ".png";
     }
 
     /**
@@ -89,7 +92,21 @@ public enum StandType
 
     public boolean hasStandEntity()
     {
-        return this != UNKNOWN;
+        return entityClass != null;
+    }
+
+    public Class<? extends EntityStand> getEntityClass()
+    {
+        return entityClass;
+    }
+
+    /**
+     * The entity type, as Sheer Heart Attack has its own: mods that name entities by type (health bars) show the stand's
+     * name instead of one shared "Stand". Also the lang key: entity.minecraftrequiem.killer_queen.name
+     */
+    public String getEntityName()
+    {
+        return name().toLowerCase();
     }
 
     /**

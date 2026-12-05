@@ -6,7 +6,16 @@ item.minecraftrequiem.remover_arrow.name=Stand-Entferner-Pfeil
 
 tile.minecraftrequiem.gold_infused_obsidian.name=Golddurchsetzter Obsidian
 
-entity.minecraftrequiem.stand.name=Stand
+entity.minecraftrequiem.the_world.name=The World
+entity.minecraftrequiem.d4c.name=D4C
+entity.minecraftrequiem.magicians_red.name=Magician's Red
+entity.minecraftrequiem.c_moon.name=C-Moon
+entity.minecraftrequiem.weather_report.name=Weather Report
+entity.minecraftrequiem.echoes.name=Echoes Act 3
+entity.minecraftrequiem.highway_to_hell.name=Highway to Hell
+entity.minecraftrequiem.killer_queen.name=Killer Queen
+entity.minecraftrequiem.king_crimson.name=King Crimson
+entity.minecraftrequiem.green_day.name=Green Day
 entity.minecraftrequiem.sheer_heart_attack.name=Sheer Heart Attack
 
 key.category.minecraftrequiem.stand=Minecraft Requiem
