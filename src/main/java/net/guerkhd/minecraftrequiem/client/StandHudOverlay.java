@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 import java.util.Random;
@@ -22,7 +22,7 @@ public class StandHudOverlay
 {
     private static final int HEAD_SIZE = 16;     // the 8x8 face of the skin, doubled
     private static final int STAND_ICON_UV = 48; // Highway to Hell: a 16x16 icon in the bottom right corner of its texture
-    private static final int ICON_SIZE = 9;      // vanilla hunger and heart icons
+    private static final int ICON_SIZE = 9;      // vanilla hunger icons
     private static final long FAILED_FLASH_MS = 1000;
 
     private static final String GO = "ゴ"; // katakana GO, the sound effect from the series
@@ -66,7 +66,7 @@ public class StandHudOverlay
 
         if(standType == StandType.HIGHWAY_TO_HELL)
         {
-            drawDamage(mc, poseStack, textX, y + 10, ClientStandData.getHellDamage());
+            drawHeldItem(mc, textX, y + 10);
             return;
         }
 
@@ -97,26 +97,14 @@ public class StandHudOverlay
     }
 
     /**
-     * Highway to Hell costs health, not food: the damage the ability deals to its user (and to the target) as hearts,
-     * like the health bar. Armor and Resistance soften the user's share, the target always gets all of it.
-     * Black (withered) hearts if the hit would kill the user.
+     * Highway to Hell costs health, not food: its ability hits the user with what they hold, so that's shown, as in the
+     * hotbar. Nothing with an empty hand.
      */
-    private static void drawDamage(Minecraft mc, PoseStack poseStack, int x, int y, float damage)
+    private static void drawHeldItem(Minecraft mc, int x, int y)
     {
-        int points = Mth.ceil(damage);
-        boolean lethal = !mc.player.getAbilities().invulnerable && damage >= mc.player.getHealth() + mc.player.getAbsorptionAmount();
-        int heart = lethal ? 124 : 52; // full heart; the half heart is right of it
-
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-        RenderSystem.setShaderTexture(0, GuiComponent.GUI_ICONS_LOCATION);
-        int hearts = (points + 1) / 2;
-        for(int i = 0; i < hearts; i++)
-        {
-            int iconX = x + i * 8;
-            boolean half = i * 2 + 1 == points;
-            GuiComponent.blit(poseStack, iconX, y, 16, 0, ICON_SIZE, ICON_SIZE, 256, 256);                        // outline
-            GuiComponent.blit(poseStack, iconX, y, half ? heart + 9 : heart, 0, ICON_SIZE, ICON_SIZE, 256, 256);  // full or half heart
-        }
+        ItemStack held = mc.player.getMainHandItem();
+        mc.getItemRenderer().renderAndDecorateItem(held, x, y);
+        mc.getItemRenderer().renderGuiItemDecorations(mc.font, held, x, y);
     }
 
     /**

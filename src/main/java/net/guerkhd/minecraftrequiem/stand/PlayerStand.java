@@ -32,9 +32,6 @@ public class PlayerStand
     /** The summoned stand. Not saved; it gets respawned when missing. */
     @Nullable private StandEntity standEntity;
 
-    /** What Highway to Hell's ability costs right now, for the HUD (ModTickEvents.refreshHellDamage). Not saved. */
-    private float hellDamage;
-
     /** Game time from which the ability key works again. Not saved: a cooldown of a second doesn't need to survive a relog. */
     private long nextAbility;
 
@@ -112,15 +109,6 @@ public class PlayerStand
         this.standEntity = standEntity;
     }
 
-    public float getHellDamage()
-    {
-        return hellDamage;
-    }
-    public void setHellDamage(float hellDamage)
-    {
-        this.hellDamage = hellDamage;
-    }
-
     public long getNextAbility()
     {
         return nextAbility;
@@ -135,7 +123,7 @@ public class PlayerStand
      */
     public void sync(ServerPlayer player)
     {
-        ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY, hellDamage), player);
+        ModMessages.sendToPlayer(new StandDataSyncS2CPacket(standUser, standActive, standID, bomb, maxY), player);
     }
 
     public void copyFrom(PlayerStand source)

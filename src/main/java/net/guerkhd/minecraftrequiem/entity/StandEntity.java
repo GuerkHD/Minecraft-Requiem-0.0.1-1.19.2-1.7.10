@@ -3,11 +3,13 @@ package net.guerkhd.minecraftrequiem.entity;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandMath;
 import net.guerkhd.minecraftrequiem.stand.StandType;
+import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -24,6 +26,8 @@ public class StandEntity extends Mob
 {
     private final StandType standType;
     @Nullable private UUID ownerId;
+    /** Only on the copy that Highway to Hell's ability hits: the user, who takes the hit instead (hitUser). */
+    @Nullable private ServerPlayer takesHit;
 
     public StandEntity(EntityType<? extends StandEntity> type, Level level, StandType standType)
     {
@@ -44,6 +48,29 @@ public class StandEntity extends Mob
         stand.setYHeadRot(owner.getYHeadRot());
         stand.setYBodyRot(owner.getYRot());
         return stand;
+    }
+
+    /**
+     * Highway to Hell's ability: the user hits themselves with what they hold, a real hit that the weapon works out
+     * itself, attack cooldown, crits and wear included. It lands on a copy of the stand outside the world, so sweeps and
+     * other area damage find nobody there. The copy passes it on as ordinary damage: a player's attack on a player is
+     * refused with PvP off, and would have Guerk tools leech the user's own food.
+     */
+    public static void hitUser(ServerPlayer user)
+    {
+        StandEntity copy = ModEntities.STANDS.get(StandType.HIGHWAY_TO_HELL).get().create(user.level);
+        copy.takesHit = user;
+        copy.setInvulnerable(false);
+        // Weapons that add a share of their target's health get the user's.
+        copy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(user.getMaxHealth());
+        copy.setHealth(user.getHealth());
+        copy.setPos(user.getX(), -256, user.getZ());
+
+        // The user's client swings the arm and tells the server, which shows it to the others, as with a click.
+        user.connection.send(new ClientboundAnimatePacket(user, ClientboundAnimatePacket.SWING_MAIN_HAND));
+        user.attack(copy);
+        // Removed, so the user's tamed wolves don't go after it.
+        copy.discard();
     }
 
     public StandType getStandType()
@@ -114,7 +141,7 @@ public class StandEntity extends Mob
     @Override
     public boolean hurt(DamageSource source, float amount)
     {
-        return false;
+        return takesHit != null && takesHit.hurt(DamageSource.GENERIC, amount);
     }
 
     @Override

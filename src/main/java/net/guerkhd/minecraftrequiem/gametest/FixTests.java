@@ -258,20 +258,32 @@ public class FixTests
         });
     }
 
-    // Highway to Hell: so viel wie ein voll aufgeladener Schlag auf den Nutzer, mit Effekten und Schaerfe; das HUD bekommt es vom Server.
+    // Highway to Hell: V ist ein echter, voll aufgeladener Schlag auf den Nutzer, der als gewoehnlicher Schaden ankommt.
     @GameTest(template = "empty")
-    public static void f22_hth_damage(GameTestHelper helper)
+    public static void f22_hth_hits_user(GameTestHelper helper)
     {
-        FakePlayer p = standUser(helper, "requiem_hth22", StandType.HIGHWAY_TO_HELL, 1.5);
+        float[] taken = {0};
+        boolean[] generic = {false};
+        FakePlayer p = new FakePlayer(helper.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "requiem_hth22"))
+        {
+            { attackStrengthTicker = 100; } // voll aufgeladen
+
+            @Override
+            public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount)
+            {
+                taken[0] += amount;
+                generic[0] = source == net.minecraft.world.damagesource.DamageSource.GENERIC;
+                return true;
+            }
+        };
         ItemStack sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
-        sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 2);
         p.setItemInHand(InteractionHand.MAIN_HAND, sword);
         // Eine FakePlayer tickt nicht, also uebernimmt sie die Werte des Schwerts nicht von selbst.
         p.getAttributes().addTransientAttributeModifiers(sword.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
-        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 0));
-        float damage = net.guerkhd.minecraftrequiem.stand.StandAbilities.highwayToHellDamage(p);
-        report("f22", "Diamantschwert, Schaerfe II, Staerke I: " + damage + " (1 + 6 + 3 + 1,5 = 11,5)");
-        check(helper, damage == 11.5f, "falscher Schaden " + damage);
+        StandEntity.hitUser(p);
+        report("f22", "Diamantschwert auf den Nutzer: " + taken[0] + " Schaden (erwartet 7), gewoehnlicher Schaden: " + generic[0]
+                + ", Schwert abgenutzt: " + (sword.getDamageValue() > 0));
+        check(helper, taken[0] == 7f && generic[0] && sword.getDamageValue() > 0, "falscher Schlag");
         helper.succeed();
     }
 }

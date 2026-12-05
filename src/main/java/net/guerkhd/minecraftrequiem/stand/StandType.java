@@ -77,7 +77,7 @@ public enum StandType
         costs[C_MOON.ordinal()] = MinecraftRequiemCommonConfig.C_MOON_COST.get();
         costs[WEATHER_REPORT.ordinal()] = MinecraftRequiemCommonConfig.WEATHER_REPORT_COST.get();
         costs[ECHOES.ordinal()] = MinecraftRequiemCommonConfig.ECHOES_ACT_3_COST.get();
-        costs[HIGHWAY_TO_HELL.ordinal()] = 0; // costs health, not food (StandAbilities.highwayToHellDamage)
+        costs[HIGHWAY_TO_HELL.ordinal()] = 0; // costs health, not food (StandEntity.hitUser)
         costs[KILLER_QUEEN.ordinal()] = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST.get();
         costs[KING_CRIMSON.ordinal()] = MinecraftRequiemCommonConfig.KING_CRIMSON_COST.get();
         costs[GREEN_DAY.ordinal()] = MinecraftRequiemCommonConfig.GREEN_DAY_COST.get();

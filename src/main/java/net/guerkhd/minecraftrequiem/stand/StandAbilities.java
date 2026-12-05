@@ -14,17 +14,13 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -161,10 +157,9 @@ public class StandAbilities
                 // Act 3 works on hit, see ModEvents.
                 break;
             case HIGHWAY_TO_HELL:
-                // Hurts the user; the damage is then reflected onto the closest entity (ModEvents).
-                // Not as a player attack: that one is blocked with PvP off, and the user's own hit counted as one with a
-                // Guerk tool (Food Leech).
-                player.hurt(DamageSource.GENERIC, highwayToHellDamage(player));
+                // The user hits themselves (StandEntity.hitUser); like any damage they take, it's then reflected onto
+                // the closest entity (ModEvents).
+                StandEntity.hitUser(player);
                 break;
             case KILLER_QUEEN:
                 cost = MinecraftRequiemCommonConfig.KILLER_QUEEN_COST.get();
@@ -322,19 +317,6 @@ public class StandAbilities
                 break;
             }
         }
-    }
-
-    /**
-     * What Highway to Hell's ability deals to its user, and so to the target: what a fully charged left click with the
-     * held item would deal to the user if they could hit themselves, worked out as the game does: the attack damage with
-     * all its modifiers (the item's, Strength, Weakness, ...) plus Sharpness. No critical hit: the ability is no jump
-     * attack. Weapons report their damage through the attack damage attribute, mods' weapons too.
-     * Not a test swing as in 1.7.10: that one plays the swing sound and resets the attack cooldown.
-     * Server only, the client knows neither the effects nor all modifiers: the HUD gets it sent (ModTickEvents.refreshHellDamage).
-     */
-    public static float highwayToHellDamage(ServerPlayer player)
-    {
-        return (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) + EnchantmentHelper.getDamageBonus(player.getMainHandItem(), player.getMobType());
     }
 
     private static int bomb(ServerLevel level, ServerPlayer player, PlayerStand stand, int food, int cost)

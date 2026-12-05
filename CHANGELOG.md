@@ -4,8 +4,10 @@
 
 - Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names
   entities by type call it by its name instead of "Stand".
-- Highway to Hell deals what a fully charged left click with the held item would deal to its user: the whole attack
-  damage with Strength, Weakness and every modifier, plus Sharpness. The server works it out and sends it to the HUD.
+- Highway to Hell's ability is a real hit with the held item on its user: the weapon works out its damage itself, as
+  with any left click, attack cooldown, crits and wear included. Sweeps and other area damage hit nobody. The hit
+  arrives as ordinary damage, so it also works with PvP off, and the arm swings. The HUD shows the held item instead
+  of hearts.
 
 ## 1.1.0-1.19.2 (2026-12-04)
 
