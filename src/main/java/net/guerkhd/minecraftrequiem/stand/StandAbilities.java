@@ -18,14 +18,13 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -326,18 +325,16 @@ public class StandAbilities
     }
 
     /**
-     * What Highway to Hell's ability deals to its user, and so to the target: the attack damage of the held item as its
-     * tooltip shows it, 1 with an empty hand or anything that isn't a weapon or tool. No enchantments, effects or
-     * attack cooldown. The HUD shows it as hearts.
+     * What Highway to Hell's ability deals to its user, and so to the target: what a fully charged left click with the
+     * held item would deal to the user if they could hit themselves, worked out as the game does: the attack damage with
+     * all its modifiers (the item's, Strength, Weakness, ...) plus Sharpness. No critical hit: the ability is no jump
+     * attack. Weapons report their damage through the attack damage attribute, mods' weapons too.
+     * Not a test swing as in 1.7.10: that one plays the swing sound and resets the attack cooldown.
+     * Server only, the client knows neither the effects nor all modifiers: the HUD gets it sent (ModTickEvents.refreshHellDamage).
      */
-    public static float highwayToHellDamage(Player player)
+    public static float highwayToHellDamage(ServerPlayer player)
     {
-        double damage = player.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
-        for(AttributeModifier modifier : player.getMainHandItem().getAttributeModifiers(EquipmentSlot.MAINHAND).get(Attributes.ATTACK_DAMAGE))
-        {
-            if(modifier.getOperation() == AttributeModifier.Operation.ADDITION) damage += modifier.getAmount();
-        }
-        return (float) damage;
+        return (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) + EnchantmentHelper.getDamageBonus(player.getMainHandItem(), player.getMobType());
     }
 
     private static int bomb(ServerLevel level, ServerPlayer player, PlayerStand stand, int food, int cost)

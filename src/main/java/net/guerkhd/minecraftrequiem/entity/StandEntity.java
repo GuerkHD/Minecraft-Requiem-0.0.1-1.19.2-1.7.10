@@ -1,13 +1,8 @@
 package net.guerkhd.minecraftrequiem.entity;
 
-import net.guerkhd.minecraftrequiem.client.SeeThrough;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.StandMath;
 import net.guerkhd.minecraftrequiem.stand.StandType;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -27,14 +22,14 @@ import java.util.UUID;
  */
 public class StandEntity extends Mob
 {
-    /** Which stand it is, so the client can pick the skin and model. */
-    private static final EntityDataAccessor<Integer> DATA_TYPE = SynchedEntityData.defineId(StandEntity.class, EntityDataSerializers.INT);
-
+    private final StandType standType;
     @Nullable private UUID ownerId;
 
-    public StandEntity(EntityType<? extends StandEntity> type, Level level)
+    public StandEntity(EntityType<? extends StandEntity> type, Level level, StandType standType)
     {
         super(type, level);
+        this.standType = standType;
+        refreshDimensions(); // Echoes is small (isBaby)
         setNoGravity(true);
         setInvulnerable(true);
         setSilent(true);
@@ -42,9 +37,8 @@ public class StandEntity extends Mob
 
     public static StandEntity create(ServerPlayer owner, StandType standType)
     {
-        StandEntity stand = new StandEntity(ModEntities.STAND.get(), owner.level);
+        StandEntity stand = ModEntities.STANDS.get(standType).get().create(owner.level);
         stand.ownerId = owner.getUUID();
-        stand.entityData.set(DATA_TYPE, standType.ordinal());
         Vec3 spot = followSpot(owner);
         stand.moveTo(spot.x, spot.y, spot.z, owner.getYRot(), owner.getXRot());
         stand.setYHeadRot(owner.getYHeadRot());
@@ -52,30 +46,16 @@ public class StandEntity extends Mob
         return stand;
     }
 
-    @Override
-    protected void defineSynchedData()
-    {
-        super.defineSynchedData();
-        entityData.define(DATA_TYPE, StandType.UNKNOWN.ordinal());
-    }
-
     public StandType getStandType()
     {
-        return StandType.byId(entityData.get(DATA_TYPE));
+        return standType;
     }
 
     /** Echoes Act 3 is small. */
     @Override
     public boolean isBaby()
     {
-        return getStandType() == StandType.ECHOES;
-    }
-
-    @Override
-    public void onSyncedDataUpdated(EntityDataAccessor<?> key)
-    {
-        super.onSyncedDataUpdated(key);
-        if(DATA_TYPE.equals(key)) refreshDimensions();
+        return standType == StandType.ECHOES;
     }
 
     @Override
@@ -83,9 +63,6 @@ public class StandEntity extends Mob
     {
         super.tick();
         if(!level.isClientSide()) followOwner();
-        // Health bar mods (Neat, Jade) show an entity's custom name, otherwise its type: "Stand". Clients that may see
-        // stands give it the stand's name; the server never sends it, so nobody else learns it.
-        else setCustomName(SeeThrough.visibleToMe() ? Component.literal(getStandType().getHudName()) : null);
     }
 
     private void followOwner()

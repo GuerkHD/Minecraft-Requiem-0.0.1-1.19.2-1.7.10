@@ -111,7 +111,7 @@ public class ClientEvents
         @SubscribeEvent
         public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
         {
-            event.registerEntityRenderer(ModEntities.STAND.get(), StandRenderer::new);
+            for(var stand : ModEntities.STANDS.values()) event.registerEntityRenderer(stand.get(), StandRenderer::new);
             event.registerEntityRenderer(ModEntities.SHEER_HEART_ATTACK.get(), SheerHeartAttackRenderer::new);
         }
     }

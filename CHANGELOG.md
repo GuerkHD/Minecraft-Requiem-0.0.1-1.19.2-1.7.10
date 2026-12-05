@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-- Stands are called by their name in health bar mods (Neat, Jade) instead of "Stand", for players who may see stands.
+- Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names
+  entities by type call it by its name instead of "Stand".
+- Highway to Hell deals what a fully charged left click with the held item would deal to its user: the whole attack
+  damage with Strength, Weakness and every modifier, plus Sharpness. The server works it out and sends it to the HUD.
 
 ## 1.1.0-1.19.2 (2026-12-04)
 

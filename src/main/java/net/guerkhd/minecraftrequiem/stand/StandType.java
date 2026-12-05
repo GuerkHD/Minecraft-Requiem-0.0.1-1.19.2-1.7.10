@@ -38,7 +38,7 @@ public enum StandType
     {
         this.hudName = hudName;
         this.color = color;
-        this.skin = new ResourceLocation(MinecraftRequiem.MOD_ID, "textures/entity/stand/" + name().toLowerCase(Locale.ROOT) + ".png");
+        this.skin = new ResourceLocation(MinecraftRequiem.MOD_ID, "textures/entity/stand/" + getEntityName() + ".png");
     }
 
     public static StandType byId(int id)
@@ -98,6 +98,15 @@ public enum StandType
     public boolean hasStandEntity()
     {
         return this != UNKNOWN;
+    }
+
+    /**
+     * The entity type, as Sheer Heart Attack has its own: mods that name entities by type (health bars) show the stand's
+     * name instead of one shared "Stand" (ModEntities.STANDS). Also the lang key: entity.minecraftrequiem.killer_queen
+     */
+    public String getEntityName()
+    {
+        return name().toLowerCase(Locale.ROOT);
     }
 
     /**

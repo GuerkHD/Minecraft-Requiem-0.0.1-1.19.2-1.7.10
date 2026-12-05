@@ -257,4 +257,21 @@ public class FixTests
             helper.succeed();
         });
     }
+
+    // Highway to Hell: so viel wie ein voll aufgeladener Schlag auf den Nutzer, mit Effekten und Schaerfe; das HUD bekommt es vom Server.
+    @GameTest(template = "empty")
+    public static void f22_hth_damage(GameTestHelper helper)
+    {
+        FakePlayer p = standUser(helper, "requiem_hth22", StandType.HIGHWAY_TO_HELL, 1.5);
+        ItemStack sword = new ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+        sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 2);
+        p.setItemInHand(InteractionHand.MAIN_HAND, sword);
+        // Eine FakePlayer tickt nicht, also uebernimmt sie die Werte des Schwerts nicht von selbst.
+        p.getAttributes().addTransientAttributeModifiers(sword.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 0));
+        float damage = net.guerkhd.minecraftrequiem.stand.StandAbilities.highwayToHellDamage(p);
+        report("f22", "Diamantschwert, Schaerfe II, Staerke I: " + damage + " (1 + 6 + 3 + 1,5 = 11,5)");
+        check(helper, damage == 11.5f, "falscher Schaden " + damage);
+        helper.succeed();
+    }
 }

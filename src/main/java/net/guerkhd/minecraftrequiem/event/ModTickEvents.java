@@ -5,6 +5,7 @@ import net.guerkhd.minecraftrequiem.effect.BombEffect;
 import net.guerkhd.minecraftrequiem.effect.ModEffects;
 import net.guerkhd.minecraftrequiem.entity.SheerHeartAttack;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
+import net.guerkhd.minecraftrequiem.stand.StandAbilities;
 import net.guerkhd.minecraftrequiem.stand.StandManager;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,6 +46,7 @@ public class ModTickEvents
         refreshThreeFreeze(player, stand);
         greenDay(player, stand);
         glowClosest(player, stand);
+        refreshHellDamage(player, stand);
     }
 
     @SubscribeEvent
@@ -103,6 +105,21 @@ public class ModTickEvents
         for(LivingEntity ent : list)
         {
             ent.addEffect(new MobEffectInstance(ModEffects.THREE_FREEZE.get(), 20, 0, false, false, true));
+        }
+    }
+
+    /**
+     * The HUD shows what Highway to Hell's ability costs. Only the server can work it out, so it sends it when it changes.
+     */
+    private static void refreshHellDamage(ServerPlayer player, PlayerStand stand)
+    {
+        if(stand.getStandType() != StandType.HIGHWAY_TO_HELL || !stand.getStandActive()) return;
+
+        float damage = StandAbilities.highwayToHellDamage(player);
+        if(damage != stand.getHellDamage())
+        {
+            stand.setHellDamage(damage);
+            stand.sync(player);
         }
     }
 

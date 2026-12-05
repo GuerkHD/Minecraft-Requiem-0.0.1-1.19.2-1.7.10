@@ -14,6 +14,7 @@ public class ClientStandData
     private static int standID;
     private static boolean bomb;
     private static double maxY;
+    private static float hellDamage;
 
     // Until the server has sent its own: this installation's config.
     private static int[] costs;
@@ -48,13 +49,19 @@ public class ClientStandData
         return maxY;
     }
 
-    public static void set(boolean standUser, boolean standActive, int standID, boolean bomb, double maxY)
+    public static float getHellDamage()
+    {
+        return hellDamage;
+    }
+
+    public static void set(boolean standUser, boolean standActive, int standID, boolean bomb, double maxY, float hellDamage)
     {
         ClientStandData.standUser = standUser;
         ClientStandData.standActive = standActive;
         ClientStandData.standID = standID;
         ClientStandData.bomb = bomb;
         ClientStandData.maxY = maxY;
+        ClientStandData.hellDamage = hellDamage;
     }
 
     public static int[] getCosts()

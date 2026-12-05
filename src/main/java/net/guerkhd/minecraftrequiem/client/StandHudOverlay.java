@@ -2,7 +2,6 @@ package net.guerkhd.minecraftrequiem.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.guerkhd.minecraftrequiem.stand.StandAbilities;
 import net.guerkhd.minecraftrequiem.stand.StandType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -67,7 +66,7 @@ public class StandHudOverlay
 
         if(standType == StandType.HIGHWAY_TO_HELL)
         {
-            drawDamage(mc, poseStack, textX, y + 10, StandAbilities.highwayToHellDamage(mc.player));
+            drawDamage(mc, poseStack, textX, y + 10, ClientStandData.getHellDamage());
             return;
         }
 
