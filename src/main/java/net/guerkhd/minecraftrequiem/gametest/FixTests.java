@@ -2,7 +2,6 @@ package net.guerkhd.minecraftrequiem.gametest;
 
 import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.entity.StandEntity;
-import net.guerkhd.minecraftrequiem.event.ModEvents;
 import net.guerkhd.minecraftrequiem.item.ModItems;
 import net.guerkhd.minecraftrequiem.stand.PlayerStand;
 import net.guerkhd.minecraftrequiem.stand.PlayerStandProvider;

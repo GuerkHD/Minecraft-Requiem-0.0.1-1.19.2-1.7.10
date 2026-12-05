@@ -41,7 +41,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.List;
 
 /**
  * Forge event bus handlers. Tick based handlers are in {@link ModTickEvents}, client only ones in {@link ClientEvents}.
