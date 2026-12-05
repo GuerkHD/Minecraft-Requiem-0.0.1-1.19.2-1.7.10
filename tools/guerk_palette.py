@@ -7,7 +7,8 @@ shades on purpose, five colors are too coarse for it), so they are left as they 
     python3 tools/guerk_palette.py fix      snaps those pixels to the closest palette color
     python3 tools/guerk_palette.py molten   generates the Molten Guerk fluid textures (Tinkers' Construct)
 
-Run from the repository root. Needs Pillow. White highlights (#FFFFFF) are left alone on purpose.
+Run from the repository root. Needs Pillow. White highlights (#FFFFFF) are left alone on purpose, and so is the Guerk
+Block's in-between shade #8F1B8E, which the armor model uses.
 """
 import json
 import math
@@ -35,6 +36,7 @@ def rgb(hex_color):
 
 
 PALETTE = [rgb(c) for c in GUERK]
+ALLOWED = PALETTE + [rgb('#8F1B8E')]
 
 
 def lab(color):
@@ -68,7 +70,7 @@ def off_palette(path):
     for y in range(image.height):
         for x in range(image.width):
             pixel = image.getpixel((x, y))
-            if pixel[3] == 0 or pixel[:3] in PALETTE: continue
+            if pixel[3] == 0 or pixel[:3] in ALLOWED: continue
             target, distance = closest(pixel)
             if distance <= MAX_DISTANCE:
                 entry = found.get(pixel[:3], (target, distance, 0))
@@ -94,7 +96,7 @@ def fix():
         for y in range(image.height):
             for x in range(image.width):
                 pixel = image.getpixel((x, y))
-                if pixel[3] == 0 or pixel[:3] in PALETTE: continue
+                if pixel[3] == 0 or pixel[:3] in ALLOWED: continue
                 target, distance = closest(pixel)
                 if distance <= MAX_DISTANCE: image.putpixel((x, y), target + (pixel[3],))
         image.save(path)
