@@ -13,7 +13,7 @@ The new ore and its corresponding items help with that.
 I created this mod as a fun little add-on to a modpack I'm going to play with friends and to start learning modding
 in general. Don't take it too seriously.
 
-**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.2.0.** A port of the 1.19.2 version 1.0.2.
+**Minecraft 1.7.10 · Forge 10.13.4.1614 · version 1.2.1.** A port of the 1.19.2 version 1.0.2.
 
 ## Which version to use
 
@@ -22,10 +22,10 @@ The two parts are also released as separate mods, and those are the recommended 
 - [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10): the ore, its food, tools and support for other mods
 - [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10): the stands
 
-This branch has both in one jar, like the 1.19 mod, with the same content and fixes as the separate mods in their
-version 1.2.0. Their READMEs explain the content; [CHANGELOG.md](CHANGELOG.md) lists what changed compared to 1.19.2.
+This branch has both in one jar, like the 1.19 mod, with the same content and fixes as the separate mods
+(Gastrolithic Guerk 1.2.0, Minecraft Requiem 1.2.1). Their READMEs explain the content; [CHANGELOG.md](CHANGELOG.md) lists what changed compared to 1.19.2.
 
-Don't mix the two: put either `minecraftrequiem-combined-1.2.0-1.7.10.jar` or both separate jars into the `mods`
+Don't mix the two: put either `minecraftrequiem-combined-1.2.1-1.7.10.jar` or both separate jars into the `mods`
 folder of every client and of the server. The item IDs differ (`minecraftrequiem:guerk_ingot` here,
 `gastrolithicguerk:guerk_ingot` in Gastrolithic Guerk), so a world keeps its Guerk items only with the version it was
 started with.
