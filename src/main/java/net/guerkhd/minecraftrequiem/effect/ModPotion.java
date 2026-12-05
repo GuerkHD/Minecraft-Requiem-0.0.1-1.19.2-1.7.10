@@ -59,11 +59,6 @@ public class ModPotion extends Potion
         }
     }
 
-    protected boolean hasIcon()
-    {
-        return true;
-    }
-
     @Override
     public boolean isReady(int duration, int amplifier)
     {
@@ -82,8 +77,6 @@ public class ModPotion extends Potion
     @SideOnly(Side.CLIENT)
     public void renderInventoryEffect(int x, int y, PotionEffect effect, Minecraft mc)
     {
-        if(!hasIcon()) return;
-
         mc.getTextureManager().bindTexture(icon);
         GL11.glColor4f(1f, 1f, 1f, 1f);
 
