@@ -5,18 +5,13 @@ import cpw.mods.fml.relauncher.SideOnly;
 import net.guerkhd.gastrolithicguerk.GastrolithicGuerk;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 /**
- * Base class for the mod's effects (1.19: MobEffect).
- *
- * Unlike 1.19, adding or removing potion effects from inside {@link Potion#performEffect} crashes 1.7.10
- * (ConcurrentModificationException), so the per-tick logic lives in {@link #livingTick}, which is called from
- * LivingUpdateEvent on both sides.
+ * Base class for the mod's effects (1.19: MobEffect), with their own icon.
  */
 public class ModPotion extends Potion
 {
@@ -27,16 +22,6 @@ public class ModPotion extends Potion
         super(id, isBadEffect, color);
         setPotionName("effect." + GastrolithicGuerk.MOD_ID + "." + name);
         this.icon = new ResourceLocation(GastrolithicGuerk.MOD_ID, "textures/mob_effect/" + name + ".png");
-    }
-
-    /**
-     * Called every tick on both sides for every living entity that has this effect.
-     */
-    public void livingTick(EntityLivingBase livingEntity, int amplifier) {    }
-
-    protected boolean hasIcon()
-    {
-        return true;
     }
 
     @Override
@@ -57,8 +42,6 @@ public class ModPotion extends Potion
     @SideOnly(Side.CLIENT)
     public void renderInventoryEffect(int x, int y, PotionEffect effect, Minecraft mc)
     {
-        if(!hasIcon()) return;
-
         mc.getTextureManager().bindTexture(icon);
         GL11.glColor4f(1f, 1f, 1f, 1f);
 
