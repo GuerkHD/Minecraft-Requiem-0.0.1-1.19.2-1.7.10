@@ -8,6 +8,11 @@ item.gastrolithicguerk.guerk_axe.name=Guerk Axe
 item.gastrolithicguerk.guerk_shovel.name=Guerk Shovel
 item.gastrolithicguerk.guerk_hoe.name=Guerk Hoe
 
+item.gastrolithicguerk.guerk_helmet.name=Guerk Helmet
+item.gastrolithicguerk.guerk_chestplate.name=Guerk Chestplate
+item.gastrolithicguerk.guerk_leggings.name=Guerk Leggings
+item.gastrolithicguerk.guerk_boots.name=Guerk Boots
+
 tile.gastrolithicguerk.guerk_block.name=Block of Guerk
 tile.gastrolithicguerk.guerk_ore.name=Guerk Ore
 

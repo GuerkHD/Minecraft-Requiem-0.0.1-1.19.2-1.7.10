@@ -23,6 +23,11 @@ public class ModRecipes
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_SHOVEL), "X", "#", "#", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_HOE), "XX", " #", " #", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
 
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_HELMET), "XXX", "X X", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_CHESTPLATE), "X X", "XXX", "XXX", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_LEGGINGS), "XXX", "X X", "X X", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_BOOTS), "X X", "X X", 'X', ModItems.GUERK_INGOT);
+
         GameRegistry.addSmelting(ModItems.GUERK_DUST, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
         GameRegistry.addSmelting(ModBlocks.GUERK_ORE, new ItemStack(ModItems.GUERK_INGOT), 0.7f);
     }

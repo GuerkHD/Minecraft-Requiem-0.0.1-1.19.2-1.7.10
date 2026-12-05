@@ -8,6 +8,11 @@ item.gastrolithicguerk.guerk_axe.name=Guerkaxt
 item.gastrolithicguerk.guerk_shovel.name=Guerkschaufel
 item.gastrolithicguerk.guerk_hoe.name=Guerkhacke
 
+item.gastrolithicguerk.guerk_helmet.name=Guerkhelm
+item.gastrolithicguerk.guerk_chestplate.name=Guerkharnisch
+item.gastrolithicguerk.guerk_leggings.name=Guerkbeinschutz
+item.gastrolithicguerk.guerk_boots.name=Guerkstiefel
+
 tile.gastrolithicguerk.guerk_block.name=Guerkblock
 tile.gastrolithicguerk.guerk_ore.name=Guerkerz
 

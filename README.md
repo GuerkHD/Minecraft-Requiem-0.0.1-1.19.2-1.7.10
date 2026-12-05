@@ -33,11 +33,13 @@ Food counts half shanks. The two blocks are eaten by holding right click into th
 **Guerk tools** (sword, pickaxe, axe, shovel, hoe) are as strong as stone tools and have **Food Leech**: every hit gives
 you 1 food and takes 1 from the player you hit.
 
+**Guerk armor** (helmet, chestplate, leggings, boots) is as strong as chainmail.
+
 **Constipation** stops all eating, cake included.
 
-Recipes are the usual ones: 9 nuggets make an ingot, 9 ingots a block and back, the tools are shaped like the vanilla
-ones, and ore or Guerk Dust smelt into an ingot. The ore dictionary names are `oreGuerk`, `ingotGuerk`, `nuggetGuerk`,
-`blockGuerk` and `dustGuerk`.
+Recipes are the usual ones: 9 nuggets make an ingot, 9 ingots a block and back, the tools and armor are shaped like the
+vanilla ones, and ore or Guerk Dust smelt into an ingot. The ore dictionary names are `oreGuerk`, `ingotGuerk`,
+`nuggetGuerk`, `blockGuerk` and `dustGuerk`.
 
 ## Other mods
 

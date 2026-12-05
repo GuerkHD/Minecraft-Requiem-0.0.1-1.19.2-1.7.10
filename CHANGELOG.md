@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Guerk armor (Guerkhelm, Guerkharnisch, Guerkbeinschutz, Guerkstiefel): as strong as chainmail, crafted from Guerk
+  Ingots like iron armor and repaired with them.
+
 ## 1.2.0-1.7.10 (2026-12-04)
 
 - Raw Guerk is now Guerk Dust (Guerkstaub), after its ore dictionary name `dustGuerk`; its ID is `gastrolithicguerk:guerk_dust`. Its
