@@ -4,10 +4,14 @@ import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.item.Custom.RequiemArrowItem;
 import net.guerkhd.minecraftrequiem.item.Custom.StandArrowItem;
 import net.guerkhd.minecraftrequiem.item.Custom.StandRemoverArrowItem;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -77,6 +81,31 @@ public class ModItems
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
     public static final RegistryObject<HoeItem> GUERK_HOE = ITEMS.register("guerk_hoe",
             () -> new HoeItem(Tiers.STONE, -1, -2, new Item.Properties()
+                    .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+
+    // Same stats as chainmail, like the tools stone. The name finds textures/models/armor/guerk_layer_1.png.
+    public static final ArmorMaterial GUERK_ARMOR = new ArmorMaterial()
+    {
+        @Override public int getDurabilityForSlot(EquipmentSlot slot) { return ArmorMaterials.CHAIN.getDurabilityForSlot(slot); }
+        @Override public int getDefenseForSlot(EquipmentSlot slot) { return ArmorMaterials.CHAIN.getDefenseForSlot(slot); }
+        @Override public int getEnchantmentValue() { return ArmorMaterials.CHAIN.getEnchantmentValue(); }
+        @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_IRON; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(GUERK_INGOT.get()); }
+        @Override public String getName() { return MinecraftRequiem.MOD_ID + ":guerk"; }
+        @Override public float getToughness() { return 0; }
+        @Override public float getKnockbackResistance() { return 0; }
+    };
+    public static final RegistryObject<ArmorItem> GUERK_HELMET = ITEMS.register("guerk_helmet",
+            () -> new ArmorItem(GUERK_ARMOR, EquipmentSlot.HEAD, new Item.Properties()
+                    .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+    public static final RegistryObject<ArmorItem> GUERK_CHESTPLATE = ITEMS.register("guerk_chestplate",
+            () -> new ArmorItem(GUERK_ARMOR, EquipmentSlot.CHEST, new Item.Properties()
+                    .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+    public static final RegistryObject<ArmorItem> GUERK_LEGGINGS = ITEMS.register("guerk_leggings",
+            () -> new ArmorItem(GUERK_ARMOR, EquipmentSlot.LEGS, new Item.Properties()
+                    .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
+    public static final RegistryObject<ArmorItem> GUERK_BOOTS = ITEMS.register("guerk_boots",
+            () -> new ArmorItem(GUERK_ARMOR, EquipmentSlot.FEET, new Item.Properties()
                     .tab(ModCreativeModeTab.MINECRAFTREQUIEM_TAB)));
 
     public static class Foods
