@@ -30,6 +30,11 @@ public class ModRecipes
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_SHOVEL), "X", "#", "#", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
         GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_HOE), "XX", " #", " #", 'X', ModItems.GUERK_INGOT, '#', Items.stick);
 
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_HELMET), "XXX", "X X", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_CHESTPLATE), "X X", "XXX", "XXX", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_LEGGINGS), "XXX", "X X", "X X", 'X', ModItems.GUERK_INGOT);
+        GameRegistry.addRecipe(new ItemStack(ModItems.GUERK_BOOTS), "X X", "X X", 'X', ModItems.GUERK_INGOT);
+
         GameRegistry.addRecipe(new ItemStack(ModItems.STAND_ARROW_TIP), " X ", "X#X", "XXX", 'X', ModBlocks.GOLD_INFUSED_OBSIDIAN, '#', Items.nether_star);
         GameRegistry.addRecipe(new ItemStack(ModItems.REQUIEM_ARROW_TIP), " X ", "X#X", "XYX", 'X', ModBlocks.GOLD_INFUSED_OBSIDIAN, '#', Items.nether_star, 'Y', enchantedGoldenApple.copy());
         GameRegistry.addRecipe(new ItemStack(ModItems.STAND_ARROW), "X", "#", "Y", 'X', ModItems.STAND_ARROW_TIP, '#', Items.stick, 'Y', Items.feather);

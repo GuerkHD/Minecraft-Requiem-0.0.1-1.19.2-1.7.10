@@ -22,7 +22,9 @@ GUERK = ['#660066', '#800080', '#BE29EC', '#D896FF', '#EFBBFF']
 
 TEXTURES = 'src/main/resources/assets/minecraftrequiem/textures'
 # Guerk textures added with the port. Add new ones here; other pixels in them (stone, sticks, ...) aren't touched.
-GUERK_TEXTURES = ['blocks/molten_guerk_still.png', 'blocks/molten_guerk_flow.png', 'items/guerk_dust.png']
+GUERK_TEXTURES = ['blocks/molten_guerk_still.png', 'blocks/molten_guerk_flow.png', 'items/guerk_dust.png',
+                  'items/guerk_helmet.png', 'items/guerk_chestplate.png', 'items/guerk_leggings.png', 'items/guerk_boots.png',
+                  'models/armor/guerk_layer_1.png', 'models/armor/guerk_layer_2.png']
 # Pixels further away than this (CIELAB delta E) from every palette color aren't Guerk (e.g. white highlights).
 MAX_DISTANCE = 15
 

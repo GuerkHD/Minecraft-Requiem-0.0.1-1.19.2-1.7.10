@@ -16,7 +16,7 @@ import java.lang.reflect.Method;
 /**
  * Thaumcraft 4: aspects for every item and block, so they can be scanned and smelted into essentia, and for the
  * stands and Sheer Heart Attack, which only stand users can scan (EntityStand.shownHere).
- * Thaumcraft adds the tool aspects (Telum, Perfodio, Instrumentum, Meto) to the tools by itself.
+ * Thaumcraft adds the tool aspects (Telum, Perfodio, Instrumentum, Meto) and Tutamen for armor by itself.
  * At most 50 in total per item, or the Alchemical Furnace won't take it.
  */
 class ThaumcraftCompat
@@ -51,6 +51,10 @@ class ThaumcraftCompat
         tag(ModItems.GUERK_AXE, "metallum", 9, "fames", 4, "arbor", 1);
         tag(ModItems.GUERK_SHOVEL, "metallum", 3, "fames", 1, "arbor", 1);
         tag(ModItems.GUERK_HOE, "metallum", 6, "fames", 3, "arbor", 1);
+        tag(ModItems.GUERK_HELMET, "metallum", 15, "fames", 7);
+        tag(ModItems.GUERK_CHESTPLATE, "metallum", 24, "fames", 12);
+        tag(ModItems.GUERK_LEGGINGS, "metallum", 21, "fames", 10);
+        tag(ModItems.GUERK_BOOTS, "metallum", 12, "fames", 6);
 
         tag(ModBlocks.GOLD_INFUSED_OBSIDIAN, "metallum", 12, "lucrum", 8, "terra", 2, "ignis", 2, "tenebrae", 1);
         tag(ModItems.STAND_ARROW_TIP, "spiritus", 8, "praecantatio", 8, "metallum", 8, "lucrum", 8);

@@ -5,11 +5,13 @@ import net.guerkhd.minecraftrequiem.MinecraftRequiem;
 import net.guerkhd.minecraftrequiem.food.FoodProperties;
 import net.guerkhd.minecraftrequiem.item.Custom.*;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.potion.Potion;
+import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.OreDictionary;
 
 public class ModItems
@@ -34,6 +36,13 @@ public class ModItems
     public static Item GUERK_SHOVEL;
     public static Item GUERK_HOE;
 
+    // Same stats as chainmail, like the tools stone.
+    public static final ItemArmor.ArmorMaterial GUERK_ARMOR = EnumHelper.addArmorMaterial("GUERK", 15, new int[]{2, 5, 4, 1}, 12);
+    public static Item GUERK_HELMET;
+    public static Item GUERK_CHESTPLATE;
+    public static Item GUERK_LEGGINGS;
+    public static Item GUERK_BOOTS;
+
     public static void register()
     {
         GUERK_INGOT = register("guerk_ingot", new GuerkFoodItem(Foods.GUERK_INGOT));
@@ -51,6 +60,12 @@ public class ModItems
         GUERK_AXE = register("guerk_axe", new ModAxeItem(Item.ToolMaterial.STONE));
         GUERK_SHOVEL = register("guerk_shovel", new ItemSpade(Item.ToolMaterial.STONE));
         GUERK_HOE = register("guerk_hoe", new ItemHoe(Item.ToolMaterial.STONE));
+
+        GUERK_ARMOR.customCraftingMaterial = GUERK_INGOT;
+        GUERK_HELMET = register("guerk_helmet", new ModArmorItem(GUERK_ARMOR, 0));
+        GUERK_CHESTPLATE = register("guerk_chestplate", new ModArmorItem(GUERK_ARMOR, 1));
+        GUERK_LEGGINGS = register("guerk_leggings", new ModArmorItem(GUERK_ARMOR, 2));
+        GUERK_BOOTS = register("guerk_boots", new ModArmorItem(GUERK_ARMOR, 3));
 
         // 1.19 forge tags -> ore dictionary
         OreDictionary.registerOre("ingotGuerk", GUERK_INGOT);

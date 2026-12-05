@@ -19,7 +19,7 @@ in general. Don't take it too seriously.
 
 The two parts are also released as separate mods, and those are the recommended download:
 
-- [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10): the ore, its food, tools and support for other mods
+- [Gastrolithic Guerk](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/gastrolithic-guerk-1.7.10): the ore, its food, tools, armor and support for other mods
 - [Minecraft Requiem](https://github.com/GuerkHD/Minecraft-Requiem-1.7.10-Port/tree/claude/minecraft-requiem-1.7.10): the stands
 
 This branch has both in one jar, like the 1.19 mod, with the same content and fixes as the separate mods

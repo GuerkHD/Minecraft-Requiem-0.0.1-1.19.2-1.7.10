@@ -13,6 +13,11 @@ item.minecraftrequiem.guerk_axe.name=Guerkaxt
 item.minecraftrequiem.guerk_shovel.name=Guerkschaufel
 item.minecraftrequiem.guerk_hoe.name=Guerkhacke
 
+item.minecraftrequiem.guerk_helmet.name=Guerkhelm
+item.minecraftrequiem.guerk_chestplate.name=Guerkharnisch
+item.minecraftrequiem.guerk_leggings.name=Guerkbeinschutz
+item.minecraftrequiem.guerk_boots.name=Guerkstiefel
+
 tile.minecraftrequiem.guerk_block.name=Guerkblock
 tile.minecraftrequiem.guerk_ore.name=Guerkerz
 tile.minecraftrequiem.gold_infused_obsidian.name=Golddurchsetzter Obsidian

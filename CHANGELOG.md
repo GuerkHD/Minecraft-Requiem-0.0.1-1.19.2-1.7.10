@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Guerk armor (Guerkhelm, Guerkharnisch, Guerkbeinschutz, Guerkstiefel): as strong as chainmail, crafted from Guerk
+  Ingots like iron armor and repaired with them.
+
 ## 1.2.1-1.7.10 (2026-12-05)
 
 - Every stand is an entity type of its own, like Sheer Heart Attack: health bar mods and anything else that names

@@ -13,6 +13,11 @@ item.minecraftrequiem.guerk_axe.name=Guerk Axe
 item.minecraftrequiem.guerk_shovel.name=Guerk Shovel
 item.minecraftrequiem.guerk_hoe.name=Guerk Hoe
 
+item.minecraftrequiem.guerk_helmet.name=Guerk Helmet
+item.minecraftrequiem.guerk_chestplate.name=Guerk Chestplate
+item.minecraftrequiem.guerk_leggings.name=Guerk Leggings
+item.minecraftrequiem.guerk_boots.name=Guerk Boots
+
 tile.minecraftrequiem.guerk_block.name=Block of Guerk
 tile.minecraftrequiem.guerk_ore.name=Guerk Ore
 tile.minecraftrequiem.gold_infused_obsidian.name=Gold Infused Obsidian
